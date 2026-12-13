@@ -100,6 +100,7 @@ img.av{object-fit:cover;padding:0;background:var(--sf)}
 .foot{font-size:13px;color:var(--mut);text-align:center;margin-top:20px}
 .gold{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px 0}
 @media(prefers-reduced-motion:no-preference){.mic.live{animation:pl 1.2s infinite}@keyframes pl{50%{opacity:.75}}}
+html,body{overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
@@ -627,6 +628,16 @@ render();
 
 if(SESS){pull();flush()}else loadMembers();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+/* pull down to refresh */
+(function(){let y0=null,dy=0;const ind=document.createElement("div");ind.id="ptr";ind.style.cssText="position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:50;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .15s";document.body.appendChild(ind);
+ const busy=()=>document.getElementById("ov")&&document.getElementById("ov").innerHTML.trim();
+ addEventListener("touchstart",e=>{y0=(scrollY<=0&&!busy()&&e.touches.length===1)?e.touches[0].clientY:null;dy=0},{passive:true});
+ addEventListener("touchmove",e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0){ind.style.transform="translate(-50%,-60px)";return}const d=Math.min(dy/2,70);ind.textContent=dy>140?"↻ "+X("छोड़ें — refresh होगा","Release to refresh"):"↓ "+X("नीचे खींचें","Pull to refresh");ind.style.transform="translate(-50%,"+(d-50)+"px)"},{passive:true});
+ addEventListener("touchend",()=>{if(y0===null)return;const go=dy>140;y0=null;if(!go){ind.style.transform="translate(-50%,-60px)";return}
+  ind.textContent="↻ "+X("refresh हो रहा है…","Refreshing…");ind.style.transform="translate(-50%,12px)";
+  if(!navigator.onLine){toast(X("इंटरनेट नहीं है","No internet"));ind.style.transform="translate(-50%,-60px)";return}
+  Promise.resolve(flush()).catch(()=>{}).then(()=>navigator.serviceWorker&&navigator.serviceWorker.getRegistration()).then(r=>r&&r.update()).catch(()=>{}).finally(()=>setTimeout(()=>location.reload(),400))},{passive:true});
+})();
 }
 </script>
 </body>
