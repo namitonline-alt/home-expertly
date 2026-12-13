@@ -20,11 +20,9 @@ Deno.serve(async (req) => {
     const { data, error } = await sb.rpc("hx_notify_targets", { p_token: token, p_for: to || "all" });
     if (error) return json({ error: error.message }, 403);
     webpush.setVapidDetails("https://home-expertly.vercel.app", data.pub, data.priv);
-    const title = (kind === "msg" ? "✉️ " : "💬 ") + (data.from || "Techno X");
-    const payload = JSON.stringify({
-      title, body: String(text).slice(0, 180),
-      url: kind === "msg" ? "/#msgs" : "/#chat", tag: kind === "msg" ? "hx-msg" : "hx-chat",
-    });
+    const META: Record<string, [string, string, string]> = { chat: ["💬 ", "/#chat", "hx-chat"], msg: ["✉️ ", "/#msgs", "hx-msg"], task: ["📋 ", "/#tasks", "hx-task"], ann: ["📢 ", "/#home", "hx-ann"] };
+    const m = META[kind] || META.chat;
+    const payload = JSON.stringify({ title: m[0] + (data.from || "Home Expertly"), body: String(text).slice(0, 180), url: m[1], tag: m[2] });
     let sent = 0, dropped = 0;
     await Promise.all((data.subs || []).map(async (s: any) => {
       try { await webpush.sendNotification(s, payload, { TTL: 3600, urgency: "high" }); sent++; }
