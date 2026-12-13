@@ -654,8 +654,18 @@ document.addEventListener("change",e=>{if(e.target.id!=="iRevImg")return;const f
 function goBack(){const h=HS();if(/~/.test(h)||NAVN>0)history.back();else go("home")}
 
 /* ---------- SOS ---------- */
-function sos(){navPush("s");const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.phone);
- ov.innerHTML=`<div class="sheet sosv"><div class="f"><h2 style="color:var(--sos);margin:0">🆘 SOS</h2><p class="lead" style="margin:0">${X("जिसे फ़ोन करना है उस पर दबाएँ।","Tap who to call.")}</p>
+let SOSLINK="",SOST=null;
+function sos(){navPush("s");const ov=document.getElementById("ov");let n=3;SOSLINK="";
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{SOSLINK="https://maps.google.com/?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6)},()=>{},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ const draw=()=>{ov.innerHTML=`<div class="sheet sosv"><div class="f" style="text-align:center"><h2 style="color:var(--sos);margin:0">🆘 SOS</h2><div style="font-size:96px;font-weight:800;color:var(--sos);line-height:1.1">${n}</div><p class="lead" style="margin:0">${X("सेकंड में सबको alert जाएगा और पहले नंबर पर call लगेगा","seconds: alert to everyone and a call to the first number")}</p><button class="btn" id="sosnow" style="background:var(--sos);border-color:var(--sos);font-size:20px;padding:16px">🆘 ${X("अभी भेजें","Send now")}</button><button class="btn g" id="soscan" style="font-size:20px;padding:16px">✕ ${X("रद्द करें","Cancel")}</button></div></div>`;
+  document.getElementById("soscan").onclick=()=>{clearInterval(SOST);ov.innerHTML=""};document.getElementById("sosnow").onclick=()=>{clearInterval(SOST);sosFire()}};
+ draw();clearInterval(SOST);SOST=setInterval(()=>{if(!ov.querySelector("#soscan")){clearInterval(SOST);return}n--;if(n<=0){clearInterval(SOST);sosFire()}else draw()},1000)}
+function sosFire(){const who=ME?tx(pn(ME)):"",nums=S.sos.filter(s=>s.phone),id=uid();
+ const send=()=>put("chat",{id,by:ME,ann:true,sos:true,text:X("🆘 मदद चाहिए! — ","🆘 I need help! — ")+who+(SOSLINK?"\n📍 "+SOSLINK:""),ts:Date.now()});
+ send();flush&&flush();if(!SOSLINK)setTimeout(()=>{if(SOSLINK){send();flush&&flush()}},8000);
+ sosSheet(true);if(nums[0])setTimeout(()=>{location.href="tel:+"+waNum(nums[0].phone)},400)}
+function sosSheet(sent){const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.phone);
+ ov.innerHTML=`<div class="sheet sosv"><div class="f"><h2 style="color:var(--sos);margin:0">🆘 SOS</h2>${sent?`<div class="card" style="background:#dff1e6;margin:0">✅ ${SOSLINK?X("घर में सबको alert भेज दिया (लोकेशन के साथ)","Alert sent to everyone at home (with location)"):X("घर में सबको alert भेज दिया। लोकेशन मिलते ही वह भी जाएगी।","Alert sent to everyone at home. Location follows once found.")}</div>`:""}<p class="lead" style="margin:0">${X("जिसे फ़ोन करना है उस पर दबाएँ।","Tap who to call.")}</p>
  ${nums.map((s,i)=>`<a class="sosbig${i?" l":""}" href="tel:+${waNum(s.phone)}">📞 <span style="flex:1">${esc(tx(s.name))}</span>${esc(s.phone)}</a>`).join("")||`<div class="card">${X("अभी कोई SOS नंबर नहीं। सेटिंग्स में गेट और परिवार के नंबर डालें।","No SOS numbers yet. Add gate and family numbers in settings.")}</div>`}
  ${S.hcare.filter(h=>h.kind==="doc"&&h.phone).map(h=>`<a class="sosbig l" href="tel:+${waNum(h.phone)}">🩺 <span style="flex:1">${esc(tx(h.name))}</span>${esc(h.phone)}</a>`).join("")}
  <a class="sosbig l" href="tel:${reg().pol}">🚨 <span style="flex:1">${X("पुलिस / इमरजेंसी","Police / emergency")}</span>${reg().pol}</a>${reg().amb!==reg().pol?`<a class="sosbig l" href="tel:${reg().amb}">🚑 <span style="flex:1">${X("एम्बुलेंस","Ambulance")}</span>${reg().amb}</a>`:""}
@@ -664,7 +674,7 @@ function sos(){navPush("s");const ov=document.getElementById("ov"),nums=S.sos.fi
  ${nums.length?`<a class="btn k" id="ssms" href="#">SMS: ${X("सभी SOS नंबरों पर लोकेशन","location to all SOS numbers")}</a>`:""}
  <button class="btn" id="schat">💬 ${X("घर की चैट में लोकेशन भेजें","Send location in home chat")}</button>
  <button class="btn g" id="sx">${X("बंद करें","Close")}</button></div></div>`;document.getElementById("sx").onclick=()=>ov.innerHTML="";
- let link="";const who=ME?tx(pn(ME)):"";
+ let link=SOSLINK||"";const who=ME?tx(pn(ME)):"";
  const msg=()=>X("🆘 मदद चाहिए! — ","🆘 I need help! — ")+who+(link?"\n📍 "+link:"")+" (Home Expertly)";
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  const ph=nums.map(s=>String(s.phone).replace(/[^\d+]/g,""));
@@ -871,7 +881,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.13-o";
+const APPV="2026.12.13-p";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
