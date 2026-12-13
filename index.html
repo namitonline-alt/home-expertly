@@ -661,10 +661,10 @@ function sos(){const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.pho
 
 /* ---------- sheets ---------- */
 function sheet(kind,arg){
- const ov=document.getElementById("ov");let f="";
+ drawer(false);const ov=document.getElementById("ov");let f="";
  const ppl=(sel,all)=>`<select id="${sel}">${all?`<option value="all">${X("सबके लिए","Everyone")}</option>`:""}${S.people.filter(p=>!all||p.id!==ME).map(p=>`<option value="${p.id}">${esc(nmL(p))}</option>`).join("")}</select>`;
  const inp=(id,lab,attrs)=>`<label>${lab}<input id="${id}" ${attrs||""}></label>`;
- const photo=`<label>${X("📷 फोटो (चाहें तो)","📷 Photo (optional)")}<input id="s0" type="file" accept="image/*" capture="environment"></label><img id="pv" alt="" style="display:none;width:100%;border-radius:12px">`;
+ const photo=`<label>${X("📷 फोटो (चाहें तो)","📷 Photo (optional)")}<input id="s0" type="file" accept="image/*"></label><img id="pv" alt="" style="display:none;width:100%;border-radius:12px">`;
  const T=S.team.find(x=>x.id===PID);
  const pending=S.items.filter(i=>i.list===LIST&&!i.done);
  if(MEDAPPS[kind]){const a=MEDAPPS[kind],pm=S.items.filter(i=>!i.done&&i.list==="m");f=`<h3 style="margin:0">💊 ${a[0]} — ${X("हर दवाई खोलें और cart में डालें","open each medicine and add to cart")}</h3>${pm.map(i=>`<a class="it" href="${a[1](i.name)}" style="text-decoration:none;color:inherit"><span class="i">💊</span><span class="t"><b>${esc(tx(i.name))}</b></span><span class="btn" style="background:${a[2]};color:#fff;border-color:${a[2]}">${X("खोलें","Open")} ›</span></a>`).join("")||`<div class="card">${X("दवाई की लिस्ट खाली है","Medicine list is empty")}</div>`}<p class="lead" style="font-size:13px;margin:0">${X("Prescription वाली दवाई के लिए उस ऐप में पर्चे की फोटो डालनी होगी।","Prescription medicines need a photo of the prescription in that app.")}</p>`}
@@ -842,7 +842,7 @@ const h0=location.hash.slice(1);if(VIEWS[h0])VIEW=h0;
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.13-i";
+const APPV="2026.12.13-j";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
