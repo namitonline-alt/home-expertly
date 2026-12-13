@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home Expertly</title>
+<title>Techno X</title>
 <meta name="claude:search" content="A calm white and aqua bilingual Hindi and English home app prototype for one household. Members sign in with their name and a PIN, keep grocery, medicine and household lists by voice with Blinkit and Zepto buttons, get medicine-time reminders, book Uber rides to saved places, press SOS to call saved emergency numbers, and log guests and attendance at the gate. A family-only locked folder holds bills, school fees, spending, a savings guide and each team member's pay, advances and pending amounts.">
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1f3a68"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1f3a68"><link rel="icon" href="/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ html,body{overscroll-behavior-y:contain}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">Home Expertly<small id="sub">हमारा घर, हम सब साथ</small></div><button class="pill sosb" id="sos">SOS</button><button class="pill" id="lang">EN</button><button class="pill" id="me">👤</button></header>
+<header><div class="brand" style="display:flex;align-items:center;gap:10px"><img src="/logo-96.png" alt="" width="40" height="40" style="border-radius:50%;flex:none"><span>Techno X<small id="sub">हमारा घर, हम सब साथ</small></span></div><button class="pill sosb" id="sos">SOS</button><button class="pill" id="lang">EN</button><button class="pill" id="me">👤</button></header>
 <main id="main"><p>लोड हो रहा है… / Loading…</p></main>
 </div>
 <nav><div class="in" id="nav"></div></nav>
@@ -352,7 +352,7 @@ function vSignup(){return`<h3>🏠 ${X("अपना घर बनाएँ","Cr
  <label>${X("देश","Country")}<select id="su4">${Object.entries(REGIONS).map(([k,r])=>`<option value="${k}">${X(r.n,r.e)}</option>`).join("")}</select></label>
  <button class="btn">${X("घर बनाएँ","Create home")}</button> <button type="button" class="btn g" id="noSignup">${X("वापस","Back")}</button></form>`}
 function installHint(){const st=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;if(st)return"";const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- return`<div class="card" style="font-size:14px">📲 ${ios?X("iPhone पर link हमेशा Safari में खुलता है। अगर ऐप home screen पर लगा ली है, तो Safari बंद करके home screen वाले <b>Home Expertly</b> icon से खोलें (पहली बार वहाँ भी कोड और PIN डालना होगा)।","On iPhone, links always open in Safari. If you added the app to the home screen, close Safari and open the <b>Home Expertly</b> icon instead (enter code and PIN once there too)."):X("ऐप install करें: ⋮ मेन्यू → “Install app”। फिर link सीधे ऐप में खुलेगा।","Install the app: ⋮ menu → “Install app”. Links will then open in the app.")}</div>`}
+ return`<div class="card" style="font-size:14px">📲 ${ios?X("iPhone पर link हमेशा Safari में खुलता है। अगर ऐप home screen पर लगा ली है, तो Safari बंद करके home screen वाले <b>Techno X</b> icon से खोलें (पहली बार वहाँ भी कोड और PIN डालना होगा)।","On iPhone, links always open in Safari. If you added the app to the home screen, close Safari and open the <b>Techno X</b> icon instead (enter code and PIN once there too)."):X("ऐप install करें: ⋮ मेन्यू → “Install app”। फिर link सीधे ऐप में खुलेगा।","Install the app: ⋮ menu → “Install app”. Links will then open in the app.")}</div>`}
 function vLogin(){
  if(!HCODE)return`<h2>${X("नमस्ते 🙏","Welcome 🙏")}</h2><p class="lead">${X("अपने घर का कोड डालें। ये कोड घर के किसी सदस्य से WhatsApp link में मिलेगा।","Enter your home code. A family member can share it as a WhatsApp link.")}</p><form class="row" id="fCode"><input id="iCode" placeholder="${X("घर का कोड","Home code")}" autocomplete="off" autocapitalize="characters"><button class="btn">${X("आगे","Next")}</button></form>
  <div class="gold"></div>${SIGNUP?vSignup():`<h3>🏠 ${X("नया घर जोड़ना है?","Setting up a new home?")}</h3><p class="lead" style="font-size:15px">${X("30 दिन free। कोई card नहीं चाहिए।","30 days free. No card needed.")}</p><button class="btn" id="goSignup">+ ${X("अपना घर बनाएँ","Create your home")}</button>`}`;
@@ -367,7 +367,7 @@ function welcomeCard(){if(!ls.get("newhome",false)||!isFam())return"";const link
  return`<div class="card" style="border:2px solid var(--pri)"><b style="font-size:18px">🎉 ${X("आपका घर बन गया!","Your home is ready!")}</b>
  <p style="margin:6px 0">${X("आपके घर का कोड","Your home code")}: <b style="font-size:26px;letter-spacing:3px">${esc(HCODE)}</b></p>
  <p class="lead" style="font-size:14px;margin:0 0 8px">${X("ये कोड संभाल कर रखें। घर के लोगों को नीचे वाला link भेजें, उन्हें कोड डालना नहीं पड़ेगा। पहले Settings में उनके नाम जोड़ें।","Keep this code safe. Send the link below to your family; they won't need to type the code. First add their names in Settings.")}</p>
- <div class="btns"><a class="btn k" href="https://wa.me/?text=${enc(X("हमारे घर की ऐप Home Expertly 🏠 — ये link खोलें, अपना नाम चुनें और PIN डालें (पहली बार 1234): ","Our home app Home Expertly 🏠 — open this link, pick your name and enter your PIN (first time 1234): ")+link)}">WhatsApp ➜</a><button class="btn b" data-go="settings">👥 ${X("लोग जोड़ें","Add people")}</button><button class="btn g" id="welcomeOk">✔ ${X("ठीक है","Got it")}</button></div></div>`}
+ <div class="btns"><a class="btn k" href="https://wa.me/?text=${enc(X("हमारे घर की ऐप Techno X 🏠 — ये link खोलें, अपना नाम चुनें और PIN डालें (पहली बार 1234): ","Our home app Techno X 🏠 — open this link, pick your name and enter your PIN (first time 1234): ")+link)}">WhatsApp ➜</a><button class="btn b" data-go="settings">👥 ${X("लोग जोड़ें","Add people")}</button><button class="btn g" id="welcomeOk">✔ ${X("ठीक है","Got it")}</button></div></div>`}
 function vHome(){
  const mm=myMsgs(),md=medsNow(),sk=stockDue(),bl=isFam()?S.bills.filter(billDue):[],it=S.items.filter(i=>!i.done).length,fx=S.fixes.filter(f=>f.status!=="fixed").length;
  const ban=[];
@@ -491,7 +491,7 @@ function vSettings(){return`<div class="lock">🔒 ${X("परिवार","Fam
  <h3>🆘 ${X("SOS नंबर (पहला नंबर सबसे ऊपर)","SOS numbers (first one on top)")}</h3><div class="list">${S.sos.map(s=>`<div class="it"><span class="i">📞</span><span class="t"><b>${esc(tx(s.name))}</b><span>${s.phone?esc(s.phone):X("नंबर डालें","Add number")}</span></span><button class="sm" data-sosedit="${s.id}" aria-label="edit">✏️</button><button class="sm" data-del="sos:${s.id}" aria-label="delete">🗑️</button></div>`).join("")}</div><p></p><button class="btn g" data-sheet="sosadd">+ ${X("SOS नंबर जोड़ें","Add SOS number")}</button>
  <h3>${X("महीने की आमदनी (बचत गाइड के लिए)","Monthly income (for savings guide)")}</h3><form class="row" id="fInc"><input id="iInc" type="number" inputmode="numeric" value="${esc(cfg().income||"")}" placeholder="₹"><button class="btn">${X("सेव","Save")}</button></form>
 <h3>${X("घर का link","Home link")}</h3><p class="lead" style="font-size:14px">${X("ये link घर के लोगों को WhatsApp पर भेजें। खोलकर वो अपना नाम और PIN डालेंगे।","Send this link to people at home. They open it and enter their name and PIN.")}</p>
- <div class="btns"><a class="btn k" href="https://wa.me/?text=${enc(X("हमारे घर की ऐप Home Expertly 🏠 — ये link खोलें, अपना नाम चुनें और PIN डालें (पहली बार 1234): ","Our home app Home Expertly 🏠 — open this link, pick your name and enter your PIN (first time 1234): ")+location.origin+"/?h="+HCODE)}">WhatsApp ➜</a><button class="btn g" id="cpLink">📋 ${X("link copy करें","Copy link")}</button></div>
+ <div class="btns"><a class="btn k" href="https://wa.me/?text=${enc(X("हमारे घर की ऐप Techno X 🏠 — ये link खोलें, अपना नाम चुनें और PIN डालें (पहली बार 1234): ","Our home app Techno X 🏠 — open this link, pick your name and enter your PIN (first time 1234): ")+location.origin+"/?h="+HCODE)}">WhatsApp ➜</a><button class="btn g" id="cpLink">📋 ${X("link copy करें","Copy link")}</button></div>
  <p class="lead" style="font-size:13px;margin-top:8px">${X("घर का कोड","Home code")}: <b>${esc(HCODE)}</b></p>`}
 function vMore(){return vMoreX()+`<div class="gold"></div><h3>📲 ${X("फोन पर ऐप की तरह","Install on your phone")}</h3><p class="lead" style="font-size:15px">${X("Chrome में ⋮ मेन्यू → “Add to Home screen” / “Install app” दबाएँ। iPhone में Safari → Share → “Add to Home Screen”।","Chrome: ⋮ menu → “Add to Home screen” / “Install app”. iPhone Safari: Share → “Add to Home Screen”.")}</p><button class="btn g" id="logout">↩ ${X("बाहर निकलें / दूसरा व्यक्ति","Log out / switch person")}</button>`}
 function vMoreX(){const I=[["🗓️",X("छुट्टियों का कैलेंडर","Leave calendar"),X("टीम की छुट्टी पहले से सबको पता","Team days off known in advance")],["🧒",X("बच्चों की पिक-अप","Kids' pickup"),X("स्कूल से निकले — परिवार को सूचना","Notify family when kids leave school")],["🪪",X("ज़रूरी कागज़","Document vault"),X("वारंटी, बिल, पॉलिसी एक जगह","Warranties, bills, policies in one place")],["🎂",X("जन्मदिन और त्योहार","Birthdays & festivals"),X("याद और तैयारी की लिस्ट","Reminders and prep lists")],["🧓",X("बड़ों की देखभाल","Elder care"),X("दवाई ली या नहीं — बाहर से भी पता","Know if medicine was taken, even when away")],["🛍️",X("Techno+ दुकान से सीधा ऑर्डर","Direct order to Techno+ shops"),X("लिस्ट सीधे दुकान के बिलिंग में","List goes straight into the shop's billing")]];
@@ -523,7 +523,7 @@ function sos(){const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.pho
  <button class="btn" id="schat">💬 ${X("घर की चैट में लोकेशन भेजें","Send location in home chat")}</button>
  <button class="btn g" id="sx">${X("बंद करें","Close")}</button></div></div>`;document.getElementById("sx").onclick=()=>ov.innerHTML="";
  let link="";const who=ME?tx(pn(ME)):"";
- const msg=()=>X("🆘 मदद चाहिए! — ","🆘 I need help! — ")+who+(link?"\n📍 "+link:"")+" (Home Expertly)";
+ const msg=()=>X("🆘 मदद चाहिए! — ","🆘 I need help! — ")+who+(link?"\n📍 "+link:"")+" (Techno X)";
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  const ph=nums.map(s=>String(s.phone).replace(/[^\d+]/g,""));
  const upd=()=>{const w=document.getElementById("swa");if(!w)return;w.href="https://wa.me/?text="+enc(msg());const m=document.getElementById("ssms");if(m)m.href=ios?"sms:/open?addresses="+ph.join(",")+"&body="+enc(msg()):"sms:"+ph.join(",")+"?body="+enc(msg())};
