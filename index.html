@@ -332,7 +332,7 @@ function finalText(txt){
  if(onFinal==="spend"){const m=txt.match(/(\d[\d,]*)/);if(!m){toast(X("रकम भी बोलें, जैसे “200 सब्ज़ी”","Say an amount too"));return}const amt=m[1].replace(/,/g,""),note=txt.replace(m[0],"").replace(/रुपये|रुपए|rupees|₹/gi,"").trim()||"—";addSpend(amt,catOf(note),note);toast("➕ "+rs(amt)+" "+note)}
 }
 
-const CATALOG=[["g","🌾","किराना","Pantry",["आटा","चावल","बासमती चावल","अरहर दाल","मूंग दाल","चना दाल","उड़द दाल","मसूर दाल","राजमा","छोले","पोहा","सूजी","बेसन","मैदा","दलिया / ओट्स","चीनी","गुड़","नमक","सरसों का तेल","रिफाइंड तेल","देसी घी","चाय पत्ती","कॉफी","बिस्कुट","नमकीन","ब्रेड","नूडल्स / मैगी","पास्ता","कॉर्नफ्लेक्स","शहद","जैम","सॉस / केचप","अचार","पापड़","बादाम","काजू","किशमिश"]],
+const CATALOG=[["g","🌾","आटा / चावल","Flour & rice",["आटा","चावल","बासमती चावल","पोहा","सूजी","बेसन","मैदा","दलिया / ओट्स","साबूदाना"]],["g","🫘","दालें","Dals & pulses",["अरहर दाल","मूंग दाल","चना दाल","उड़द दाल","मसूर दाल","साबुत मूंग","राजमा","छोले","काला चना","लोबिया"]],["g","🫙","तेल / घी / चीनी","Oil, ghee & sugar",["चीनी","गुड़","नमक","सरसों का तेल","रिफाइंड तेल","देसी घी","शहद"]],["g","☕","चाय / नाश्ता","Tea & snacks",["चाय पत्ती","कॉफी","बिस्कुट","नमकीन","ब्रेड","नूडल्स / मैगी","पास्ता","कॉर्नफ्लेक्स","जैम","सॉस / केचप","अचार","पापड़"]],["g","🥜","ड्राई फ्रूट","Dry fruits",["बादाम","काजू","किशमिश","अखरोट","पिस्ता","खजूर","मखाना"]],
 ["g","🌶️","मसाले","Spices",["हल्दी","लाल मिर्च","धनिया पाउडर","जीरा","गरम मसाला","राई","अजवाइन","हींग","काली मिर्च","इलायची","लौंग","दालचीनी","तेज पत्ता","कसूरी मेथी","चाट मसाला","सौंफ"]],
 ["g","🥛","दूध और डेयरी","Dairy",["दूध","दही","पनीर","मक्खन","चीज़","क्रीम","छाछ"]],
 ["g","🍗","अंडा / नॉन-वेज","Eggs & non-veg",["अंडे","चिकन","मटन","मछली","प्रॉन / झींगा","कीमा","चिकन सॉसेज","चिकन मसाला","मीट मसाला","फिश फ्राई मसाला"]],
@@ -346,7 +346,7 @@ const CATALOG=[["g","🌾","किराना","Pantry",["आटा","चाव
 ["h","🧒","बच्चे","Kids",["डायपर","बेबी वाइप्स","बेबी साबुन / तेल","स्कूल स्टेशनरी","टिफ़िन पेपर"]],
 ["m","🩹","दवाई / फर्स्ट-एड","Medicine & first aid",["पैरासिटामोल (Dolo / Crocin)","ORS","बैंड-एड","डेटॉल / सैवलॉन","कॉटन","बाम","एंटासिड (Eno / Digene)","खाँसी की दवा","Vicks","थर्मामीटर","विटामिन"]],
 ["h","💡","बिजली और बाकी","Electrical & misc",["बल्ब / LED","बैटरी (AA / AAA)","एक्सटेंशन बोर्ड","टेप","फ्यूज़"]]];
-let CG=0;
+let CG=-1;
 /* veg / egg / non-veg: household food choice (visible to everyone, set by family) */
 const food=()=>((S.prefs||[]).find(x=>x.id==="food")||{}).v||"nv";
 const isEggN=n=>/अंड|ऑमलेट|egg|omelet/i.test(n);
@@ -394,12 +394,15 @@ function showNear(kind){const box=document.getElementById("nearOut");if(!box)ret
 const nearQ=w=>"https://www.google.com/maps/search/"+enc(w+(city()?" in "+city():" near me"));
 function areaBar(){const fam=isFam();const loc=`<div class="btns" style="margin:4px 0">${fam?`<button class="btn g" id="locArea">📍 ${X("मेरी location से चुनें","Use my location")}</button>`:""}${city()?`<span class="lead" style="font-size:14px;align-self:center">📍 ${esc(city())}</span>`:""}</div>`;if(regK()!=="IN")return loc;return loc+`<div class="tabs"><button class="${area()?"":"on"}" ${fam?'data-area=""':"disabled"}>🇮🇳 ${X("पूरा भारत","All India")}</button>${Object.entries(AREAS).map(([k,a])=>`<button class="${area()===k?"on":""}" ${fam?`data-area="${k}"`:"disabled"}>${X(a.n,a.e)}</button>`).join("")}</div>`}
 function foodBar(){const f=food(),fam=isFam();return`<div class="tabs">${FOODS.map(o=>`<button class="${f===o[0]?"on":""}" ${fam?`data-food="${o[0]}"`:"disabled"}>${o[1]} ${X(o[2],o[3])}</button>`).join("")}</div>${fam?"":`<p class="lead" style="font-size:13px">${X("घर का खाना: परिवार ने चुना है।","Home food choice: set by family.")}</p>`}`}
-function vCheck(){const VC=VCAT();if(CG>=VC.length)CG=0;const g=VC[CG],pend=new Set(S.items.filter(i=>!i.done).map(i=>norm(i.name)));
- return`<h2>📋 ${X("घर की पूरी चेकलिस्ट","Full home checklist")}</h2><p class="lead">${X("जो खत्म है उस पर दबाएँ — सीधा लिस्ट में जुड़ जाएगा। दोबारा दबाएँ तो हट जाएगा।","Tap what's running out — it goes straight to the list. Tap again to remove.")}</p>
- ${foodBar()}
- <div class="tabs">${VC.map((c,i)=>`<button class="${CG===i?"on":""}" data-cg="${i}">${c[1]} ${X(c[2],c[3])}</button>`).join("")}</div>
- <div class="chk">${g[4].map(n=>`<button class="${pend.has(norm(n))?"on":""}" data-ck="${esc(n)}"><span class="bx">${pend.has(norm(n))?"✔":""}</span>${esc(tx(n))}</button>`).join("")}</div><p></p>
- <div class="btns"><button class="btn" data-go="list">🛒 ${X("लिस्ट देखें","See list")} (${S.items.filter(i=>!i.done).length})</button></div>`}
+function ckCustom(g){const r=S.prefs.find(x=>x.id==="ck_"+g[2]);return r&&Array.isArray(r.v)?r.v:[]}
+function vCheck(){const VC=VCAT();if(CG>=VC.length)CG=-1;const pend=new Set(S.items.filter(i=>!i.done).map(i=>norm(i.name))),cnt=S.items.filter(i=>!i.done).length;
+ const top=`<h2>📋 ${X("क्या चाहिए? चुनें","What do you need? Pick")}</h2>${foodBar()}<form class="row" id="fCk" style="margin-bottom:10px"><input id="iCk" placeholder="✏️ ${X("कुछ और? नाम लिखें","Something else? Type a name")}" autocomplete="off" style="font-size:17px"><button class="btn">+ ${X("जोड़ें","Add")}</button></form>`;
+ const foot=`<div class="btns" style="margin-top:12px"><button class="btn" data-go="list" style="flex:1;font-size:18px;padding:14px">🛒 ${X("लिस्ट देखें","See list")} (${cnt})</button></div>`;
+ if(CG<0)return top+`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${VC.map((c,i)=>{const n=[...c[4],...ckCustom(c)].filter(x=>pend.has(norm(x))).length;return`<button data-cg="${i}" style="position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px;font:inherit;font-size:14px;font-weight:600;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:32px">${c[1]}</span>${X(c[2],c[3])}${n?`<span class="badge">${n}</span>`:""}</button>`}).join("")}</div>`+foot;
+ const g=VC[CG],all=[...g[4],...ckCustom(g).filter(x=>!g[4].some(y=>norm(y)===norm(x)))];
+ return top+`<button class="btn g" data-cg="-1" style="margin-bottom:10px">‹ ${X("सारी चीज़ें","All groups")}</button><h3 style="margin:0 0 8px">${g[1]} ${X(g[2],g[3])}</h3><p class="lead" style="margin:0 0 8px;font-size:13px">${X("जो चाहिए उस पर दबाएँ, लिस्ट में जुड़ जाएगा। दोबारा दबाएँ तो हट जाएगा।","Tap what you need, it goes to the list. Tap again to remove.")}</p>
+ <div class="chk">${all.map(n=>`<button class="${pend.has(norm(n))?"on":""}" data-ck="${esc(n)}"><span class="bx">${pend.has(norm(n))?"✔":""}</span>${icon(n,g[1])} ${esc(tx(n))}</button>`).join("")}</div>
+ <form class="row" id="fCkAdd" style="margin-top:10px"><input id="iCkAdd" placeholder="+ ${X("इसमें नई चीज़ जोड़ें (जैसे","Add a new item here (e.g.")} ${g[2]==="फल"?X("कीवी","kiwi"):X("कोई नाम","a name")})" autocomplete="off"><button class="btn g">+ ${X("जोड़ें","Add")}</button></form>`+foot}
 /* ---------- views ---------- */
 let VIEW="home",NQ="",OPEN=null,EXM="this",SHOWEASY=false,GTAB="g",PID=null;
 let SIGNUP=false;
@@ -554,7 +557,7 @@ function vList(){
  const big="flex:1;font-size:20px;padding:18px 10px;border-radius:18px";
  return`<h2>${isM?"💊 "+X("दवाई लानी है","Medicines to buy"):"🛒 "+X("सामान","Shopping list")}</h2>
  <div class="seg" style="margin-bottom:12px"><button class="${!isM?"on":""}" data-list="g">🛒 ${X("सामान","Items")} <b>${gc}</b></button><button class="${isM?"on":""}" data-list="m">💊 ${X("दवाई","Medicines")} <b>${mc}</b></button></div>
- <div class="btns" style="margin:0 0 6px;flex-wrap:nowrap"><button class="btn ${listening&&onFinal==="list"?"live":""}" data-mic="list" style="${big}">🎤 ${listening&&onFinal==="list"?X("सुन रहा हूँ…","Listening…"):X("बोलें","Speak")}</button><button class="btn" data-sheet="qadd" style="${big}">➕ ${X("जोड़ें","Add")}</button></div>
+ <div class="btns" style="margin:0 0 6px;flex-wrap:nowrap"><button class="btn ${listening&&onFinal==="list"?"live":""}" data-mic="list" style="${big}">🎤 ${listening&&onFinal==="list"?X("सुन रहा हूँ…","Listening…"):X("बोलें","Speak")}</button><button class="btn" ${isM?`data-sheet="qadd"`:`data-go="check"`} style="${big}">➕ ${X("जोड़ें","Add")}</button></div>
  ${(listening||heardTxt)&&onFinal==="list"?`<div class="heard">${X("सुना","Heard")}: <b id="heard">${esc(heardTxt)}</b></div>`:`<p class="lead" style="font-size:13px;margin:2px 0 10px">${X("बोलें: “दूध और ब्रेड चाहिए”","Say: “need milk and bread”")}</p>`}
  <div class="list">${a.length?a.map(i=>`<div class="it" style="padding:12px"><span class="i" style="font-size:30px">${icon(i.name,isM?"💊":"🛒")}</span><span class="t"><b style="font-size:19px">${esc(tx(i.name))}</b><span>${esc(pn(i.by))} · ${ago(i.ts)}</span></span>${i.by===ME?`<button class="sm" data-del="items:${i.id}" aria-label="delete" style="opacity:.6">✕</button>`:""}<button class="btn" data-tick="${i.id}" style="background:#dff1e6;color:#1d6b3e;border-color:#bfe3cc;font-weight:700;white-space:nowrap">✔ ${X("आ गया","Got it")}</button></div>`).join(""):`<div class="card" style="text-align:center;font-size:18px">${X("सब है! 🎉 कुछ चाहिए तो ➕ दबाएँ","All stocked! 🎉 Tap ➕ to add")}</div>`}</div>
  ${b.length?`<button class="card" data-lseg="${LSEG==="b"?"a":"b"}" style="width:100%;text-align:left;border:0;font:inherit;color:var(--mut,#6b726e);margin-top:10px">✔ ${X("आ गया","Got")} (${b.length}) ${LSEG==="b"?"▴":"▾"}</button>${LSEG==="b"?`<div class="list">${b.map(itemRow).join("")}</div>`:""}`:""}
@@ -916,9 +919,9 @@ document.addEventListener("click",e=>{
   DEVU=res.member;ls.set("devuser",DEVU);UNBIND=false;SESS={token:res.token,me:res.member};ls.set("sess",SESS);ME=res.member;PICK=null;VIEW="home";setTimeout(()=>savePushSub(false),1500);loadHome();SINCE="1970-01-01T00:00:00Z";pull().then(render);flush()}).catch(e=>{toast(/lock/i.test(e.message)?X("बहुत बार गलत PIN — 5 मिनट बाद कोशिश करें","Too many tries — wait 5 minutes"):/internet|fetch/i.test(e.message)?X("इंटरनेट नहीं है","No internet"):X("PIN गलत है","Wrong PIN"));render()})}render();return}
  if(d.go){go(d.go);return}
  if(d.list){LIST=d.list;render();return}
- if(d.cg){CG=Number(d.cg);render();return}
+ if(d.cg!==undefined){CG=Number(d.cg);render();scrollTo(0,0);return}
  if(d.food){if(!isFam())return;put("prefs",{id:"food",v:d.food});toast(X("घर का खाना बदल गया","Home food choice saved"));return}
- if(d.ck){const n=d.ck,ex=S.items.find(i=>!i.done&&norm(i.name)===norm(n));if(ex)del("items",ex.id);else put("items",{id:uid(),list:VCAT()[CG][0],name:n,by:ME,ts:Date.now()});return}
+ if(d.ck){const n=d.ck,ex=S.items.find(i=>!i.done&&norm(i.name)===norm(n));if(ex)del("items",ex.id);else put("items",{id:uid(),list:(VCAT()[CG]||["g"])[0],name:n,by:ME,ts:Date.now()});return}
  if(d.gtab){GTAB=d.gtab;render();return}
  if(d.exm){EXM=d.exm;render();return}
  if(d.open!==undefined){const was=OPEN;OPEN=d.open||null;if(OPEN&&!was)navPush("o");else if(!OPEN&&HS().includes("~o")){history.back()}render();scrollTo(0,0);return}
@@ -970,7 +973,7 @@ document.addEventListener("click",e=>{
  if(b.id==="cpLink"){navigator.clipboard.writeText(location.origin+"/?h="+HCODE).then(()=>toast("📋 ✔")).catch(()=>toast(location.origin+"/?h="+HCODE));return}
 });
 document.addEventListener("input",e=>{if(e.target.id==="iFind"){NQ=e.target.value;render()}if(e.target.id==="iSrch"){SQ=e.target.value;const o=document.getElementById("srOut");if(o)o.innerHTML=srchOut()}});
-document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.preventDefault();if(f.id==="fRev")return;
+document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.preventDefault();if(f.id==="fRev"||f.id==="fCk"||f.id==="fCkAdd")return;
  if(f.id==="fSign"){const g=id=>document.getElementById(id).value.trim();if(!/^\d{4}$/.test(g("su3"))){toast(X("PIN 4 अंकों का हो","PIN must be 4 digits"));return}
   const btn=f.querySelector("button");btn.disabled=true;
   rpc("hx_signup",{p_home:g("su1"),p_name:g("su2"),p_pin:g("su3"),p_country:g("su4"),p_phone:g("su5")}).then(res=>{if(!res||res.error)throw new Error(res&&res.error||"err");
@@ -982,13 +985,14 @@ document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.
  if(f.id==="fInc"){put("cfg",{...cfg(),income:Number(v)||0});toast("✔");return}
  if(!v||f.id==="fFind")return;inp.value="";
  if(f.id==="fAdd")voiceList(v,LIST);if(f.id==="fFix")put("fixes",{id:uid(),name:v,by:ME,ts:Date.now(),status:"open"});if(f.id==="fChat")put("chat",{id:uid(),by:ME,text:v,ts:Date.now(),...(CHATTO?{to:CHATTO}:{})})});
+document.addEventListener("submit",e=>{if(e.target.id==="fCk"){e.preventDefault();const t=document.getElementById("iCk").value.trim();if(t){voiceList(t);document.getElementById("iCk").value=""}return}if(e.target.id==="fCkAdd"){e.preventDefault();const t=document.getElementById("iCkAdd").value.trim(),g=VCAT()[CG];if(t&&g){const cur=ckCustom(g);if(!cur.some(x=>norm(x)===norm(t)))put("prefs",{id:"ck_"+g[2],v:[...cur,t]});put("items",{id:uid(),list:g[0],name:t,by:ME,ts:Date.now()});toast("➕ "+t)}return}});
 document.addEventListener("submit",e=>{if(e.target.id!=="fRev")return;e.preventDefault();const t=document.getElementById("iRev").value.trim();if(!STARS&&!t&&!REVIMG){toast(X("पहले ⭐ चुनें","Pick stars first"));return}put("reviews",{id:uid(),by:ME,stars:STARS||0,text:t,ts:Date.now(),...(REVIMG?{img:REVIMG}:{})});REVT="";REVIMG="";STARS=0;render();toast(X("धन्यवाद 🙏 आपका review मिल गया","Thank you 🙏 review received"))});
 const h0=location.hash.slice(1).split("~")[0];if(VIEWS[h0])VIEW=h0;if(/~/.test(location.hash))history.replaceState(null,"","#"+(h0||"home"));
 new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTML&&!SKIPOBS&&HS().includes("~s"))history.back()}).observe(document.getElementById("ov"),{childList:true});
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.13-v";
+const APPV="2026.12.13-w";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
