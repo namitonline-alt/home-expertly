@@ -126,7 +126,7 @@ html[data-th="sprezza"]{--pri:light-dark(#0C2B22,#9cc5b6);--pri2:light-dark(#e6e
 <script>
 {
 let L=(()=>{try{return localStorage.getItem("hx3_lang")||"hi"}catch(e){return"hi"}})();
-const LAVAIL=["hi","en","es","fr"];
+const LAVAIL=["hi","en","es","fr","pt","id","sw","zh"];
 const LANGS=[["hi","हिंदी","hi-IN"],["en","English","en-IN"],["pa","ਪੰਜਾਬੀ","pa-IN"],["gu","ગુજરાતી","gu-IN"],["mr","मराठी","mr-IN"],["bn","বাংলা","bn-IN"],["ta","தமிழ்","ta-IN"],["te","తెలుగు","te-IN"],["kn","ಕನ್ನಡ","kn-IN"],["ml","മലയാളം","ml-IN"],["ur","اردو","ur-IN"],["or","ଓଡ଼ିଆ","or-IN"],["ne","नेपाली","ne-NP"],["ar","العربية","ar-AE"],["es","Español","es-ES"],["fr","Français","fr-FR"],["pt","Português","pt-BR"],["id","Bahasa Indonesia","id-ID"],["sw","Kiswahili","sw-KE"],["zh","中文","zh-CN"]];
 if(!LANGS.some(x=>x[0]===L)||!LAVAIL.includes(L))L="hi";
 const HIB=()=>L==="hi"||L==="mr"||L==="ne";
