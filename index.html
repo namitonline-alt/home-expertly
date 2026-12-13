@@ -166,7 +166,7 @@ const av=(n,s)=>{const p=typeof S!=="undefined"&&S.people?S.people.find(x=>x.nam
 const COLS=["people","team","items","meds","bills","spend","notes","howto","chat","fixes","stock","guests","att","places","sos","shops","cfg","prefs","hcare","reviews","reports","tasks"];
 const S={};const local=ls.get("data",null);for(const c of COLS)S[c]=(local&&local[c])||[];
 const persist=()=>ls.set("data",S);
-let listening=false,heardTxt="",onFinal=null;
+let listening=false,heardTxt="",onFinal=null,REVT="",REVIMG="";
 let OUT=ls.get("out",[]);const saveOut=()=>ls.set("out",OUT);
 let SESS=ls.get("sess",null),SINCE=ls.get("since","1970-01-01T00:00:00Z"),MEMBERS=[],flushing=false;
 let HCODE=new URLSearchParams(location.search).get("h")||ls.get("code","");if(HCODE)ls.set("code",HCODE);
@@ -318,6 +318,7 @@ const micB=(t,label)=>`<button class="mic ${listening&&onFinal===t?"live":""}" d
 function finalText(txt){
  if(onFinal==="list")voiceList(txt,LIST);
  if(onFinal==="home")voiceList(txt);
+ if(onFinal==="rev"){const e=document.getElementById("iRev");REVT=((e?e.value:REVT)+" "+txt).trim();if(e)e.value=REVT}
  if(onFinal==="fix")put("fixes",{id:uid(),name:txt,by:ME,ts:Date.now(),status:"open"});
  if(onFinal==="yt"){const u=ytQ(txt);if(!window.open(u,"_blank"))location.href=u;return}if(onFinal==="chat")put("chat",{id:uid(),by:ME,text:txt,ts:Date.now(),...(CHATTO?{to:CHATTO}:{})});
  if(onFinal==="spend"){const m=txt.match(/(\d[\d,]*)/);if(!m){toast(X("रकम भी बोलें, जैसे “200 सब्ज़ी”","Say an amount too"));return}const amt=m[1].replace(/,/g,""),note=txt.replace(m[0],"").replace(/रुपये|रुपए|rupees|₹/gi,"").trim()||"—";addSpend(amt,catOf(note),note);toast("➕ "+rs(amt)+" "+note)}
@@ -459,7 +460,7 @@ function vHome(){
  ${todayCard()}<div class="stats"><div><b>${it}</b><span>${X("लाना है","To buy")}</span></div><div><b>${todo}</b><span>${X("बाकी काम","To do")}</span></div><div><b>${isFam()?rs(spentIn(MK)):mm.length}</b><span>${isFam()?X("इस महीने खर्च","Spent this month"):X("नए संदेश","New messages")}</span></div></div>
  ${ban.map(([i,t,v])=>`<button class="note-b" data-go="${v}"><span class="i">${i}</span><span>${esc(t)}</span></button>`).join("")}
  <button class="srbar" data-go="search">🔍 <span>${X("खोजें — कोई भी चीज़ या option","Search — anything in the app")}</span></button>
- <div class="btns" style="margin:0 0 10px"><button class="btn" data-sheet="task" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("काम सौंपें","Assign a job")}</button><button class="btn b" data-go="list" style="flex:1;font-size:17px;padding:14px 10px">🛒 ${X("सामान जोड़ें","Add items")}</button></div>
+ <div class="btns" style="margin:0 0 10px"><button class="btn" data-sheet="task" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("काम सौंपें","Assign a job")}</button><button class="btn b" data-go="list" style="flex:1;font-size:17px;padding:14px 10px">🛒 ${X("सामान जोड़ें","Add items")}</button></div><button class="note-b" data-go="review" style="margin-bottom:10px"><span class="i">⭐</span><span><b>${X("अपनी राय दें","Give feedback")}</b> — ${X("ऐप में क्या अच्छा है, क्या बदलें? (लिखकर, बोलकर या screenshot)","What's good, what to change? (type, speak or screenshot)")}</span></button>
  ${micB("home",X("बोलिए — लिस्ट में जोड़ें","Speak — add to list"))}
  <div class="tiles">${[tile("tasks","✅",X("काम / सौंपें","Jobs / assign"),tasksToday(false).filter(t=>!tDone(t,TODAY)).length),tile("list","🛒",X("लिस्ट","Lists"),it),tile("check","📋",X("पूरी चेकलिस्ट","Checklist")),tile("meds","💊",X("दवाइयाँ","Medicines"),md.length+medLow().length),tile("ride","🚕",X("सफ़र / Uber","Rides")),tile("place","📍",X("कहाँ रखा है","Where kept")),tile("msgs","📌",X("संदेश","Messages"),mm.length),tile("howto","📖",X("कैसे करें","How-to")),tile("gate","🚪",X("गेट","Gate")),tile("stock","🫙",X("महीने का सामान","Staples"),sk.length),tile("fix","🔧",X("मरम्मत","Repairs"),fx)].join("")}</div>
  ${isFam()?`<div class="gold"></div><div class="lock">🔒 ${X("सिर्फ़ परिवार के लिए","Family only")}</div><div class="tiles">${[tile("bills","🧾",X("महीने के खर्चे","Monthly expenses"),bl.length,1),tile("spend","💸",X("खर्चे","Spending"),0,1),tile("save","🌱",X("बचत गाइड","Savings guide"),0,1),tile("team","🤝",X("पगार और हाज़िरी","Team accounts"),0,1),tile("settings","⚙️",X("सेटिंग्स","Settings"),0,1)].join("")}</div>`:""}
@@ -605,7 +606,7 @@ const VIEWS={search:vSearch,home:vHome,check:vCheck,list:vList,meds:vMeds,ride:v
 
 function drawer(open){const el=document.getElementById("drw");if(!open||!ME){const was=el.className;el.className="";el.innerHTML="";if(was&&!NAVING&&HS().includes("~d"))history.back();return}navPush("d");
  const it=(v,i,t)=>`<button data-go="${v}" class="${VIEW===v?"on":""}"><span style="font-size:20px;width:26px;text-align:center">${i}</span>${t}</button>`;
- el.innerHTML=`<div class="pn" role="dialog" aria-label="menu"><div style="display:flex;align-items:center;gap:10px;padding:4px 8px 10px">${av(pn(ME))}<div><b>${esc(pn(ME))}</b><br><span class="lead" style="font-size:12px">${esc((HOME&&HOME.name)||"Home Expertly")}</span></div></div><button data-pedit="${ME}"><span style="font-size:20px;width:26px;text-align:center">👤</span>${X("मेरी प्रोफ़ाइल — फोटो, नंबर","My profile — photo, number")}</button>${it("search","🔍",X("खोजें","Search"))}<button id="rf2"><span style="font-size:20px;width:26px;text-align:center">🔄</span>${X("Refresh / नया version","Refresh / update")}</button>
+ el.innerHTML=`<div class="pn" role="dialog" aria-label="menu"><div style="display:flex;align-items:center;gap:10px;padding:4px 8px 10px">${av(pn(ME))}<div><b>${esc(pn(ME))}</b><br><span class="lead" style="font-size:12px">${esc((HOME&&HOME.name)||"Home Expertly")}</span></div></div><button data-pedit="${ME}"><span style="font-size:20px;width:26px;text-align:center">👤</span>${X("मेरी प्रोफ़ाइल — फोटो, नंबर","My profile — photo, number")}</button>${it("search","🔍",X("खोजें","Search"))}${it("review","⭐",X("अपनी राय / सुझाव दें","Give feedback"))}<button id="rf2"><span style="font-size:20px;width:26px;text-align:center">🔄</span>${X("Refresh / नया version","Refresh / update")}</button>
  ${it("home","🏠",X("घर","Home"))}${it("tasks","📋",X("काम","Jobs"))}${it("list","🛒",X("लिस्ट","Lists"))}${it("check","📋",X("पूरी चेकलिस्ट","Checklist"))}${it("meds","💊",X("दवाइयाँ","Medicines"))}${it("chat","💬",X("बातें","Chat"))}${it("call","📞",X("कॉल","Call"))}${it("msgs","📌",X("संदेश","Messages"))}${it("ride","🚕",X("सफ़र / Uber","Rides"))}${it("place","📍",X("कहाँ रखा है","Where kept"))}${it("howto","📖",X("कैसे करें / रेसिपी","How-to / recipes"))}${it("gate","🚪",X("गेट","Gate"))}${it("stock","🫙",X("महीने का सामान","Staples"))}${it("fix","🔧",X("मरम्मत","Repairs"))}${it("more","✨",X("और","More"))}
  ${isFam()?`<h4>🔒 ${X("सिर्फ़ परिवार","FAMILY ONLY")}</h4>${it("bills","🧾",X("महीने के खर्चे","Monthly expenses"))}${it("spend","💸",X("खर्चे","Spending"))}${it("save","🌱",X("बचत गाइड","Savings guide"))}${it("team","🤝",X("पगार और हाज़िरी","Team accounts"))}${it("settings","🏡",X("घर की सेटिंग्स","Home settings"))}`:""}
  <h4>${X("ऐप","APP")}</h4>${it("appset","⚙️",X("ऐप सेटिंग (रंग, भाषा, notification)","App settings (colour, language, alerts)"))}${it("review","⭐",X("Review और सुझाव","Reviews & feedback"))}
@@ -619,8 +620,8 @@ let STARS=0;
 function vReview(){const r=S.reviews.slice().sort((a,b)=>b.ts-a.ts),avg=r.length?(r.reduce((a,x)=>a+Number(x.stars||0),0)/r.length).toFixed(1):"–";
  return`<h2>⭐ ${X("Review और सुझाव","Reviews & feedback")}</h2><p class="lead">${X("ऐप कैसी लगी? क्या अच्छा है, क्या बदलना है — बताइए। हम हर सुझाव पढ़ते हैं।","How do you like the app? Tell us what is good and what to change. We read every note.")}</p>
  <div class="card"><div style="font-size:34px;letter-spacing:4px">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-label="${n} star" style="background:none;border:0;font-size:34px;padding:0 2px;color:${n<=STARS?"#f2b01e":"var(--line)"}">★</button>`).join("")}</div>
- <form id="fRev" class="row" style="margin-top:8px"><input id="iRev" placeholder="${X("अपनी राय लिखें…","Write your thoughts…")}" autocomplete="off"><button class="btn">${X("भेजें","Send")}</button></form></div>
- <h3>${X("सबके reviews","All reviews")} · ★ ${avg} (${r.length})</h3><div class="list">${r.map(x=>`<div class="it">${av(pn(x.by),"s")}<span class="t"><b><span style="color:#f2b01e">${"★".repeat(x.stars||0)}</span><span style="color:var(--line)">${"★".repeat(5-(x.stars||0))}</span> · ${esc(pn(x.by))}</b><span>${esc(tx(x.text||""))} · ${ago(x.ts)}</span></span></div>`).join("")||`<div class="card">${X("अभी कोई review नहीं। पहला review आप दें!","No reviews yet. Be the first!")}</div>`}</div>`}
+ <form id="fRev" style="margin-top:8px"><textarea id="iRev" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)" placeholder="${X("अपनी राय लिखें… क्या अच्छा लगा, क्या दिक्कत आई","Write your thoughts… what you liked, what went wrong")}">${esc(REVT)}</textarea>${micB("rev",X("या बोलकर बताएँ","Or say it"))}<label class="btn g" style="display:block;text-align:center;margin-top:8px">📷 ${X("Screenshot / फोटो जोड़ें (चाहें तो)","Add screenshot / photo (optional)")}<input type="file" id="iRevImg" accept="image/*" hidden></label><img id="revPv" src="${REVIMG}" style="max-width:100%;border-radius:10px;margin-top:8px;${REVIMG?"":"display:none"}"><button class="btn" style="width:100%;margin-top:10px;font-size:17px">${X("भेजें","Send")}</button></form></div>
+ <h3>${X("सबके reviews","All reviews")} · ★ ${avg} (${r.length})</h3><div class="list">${r.map(x=>`<div class="it">${av(pn(x.by),"s")}<span class="t"><b><span style="color:#f2b01e">${"★".repeat(x.stars||0)}</span><span style="color:var(--line)">${"★".repeat(5-(x.stars||0))}</span> · ${esc(pn(x.by))}</b><span>${esc(tx(x.text||""))} · ${ago(x.ts)}</span>${x.img?`<img src="${x.img}" style="max-width:160px;border-radius:8px;margin-top:4px">`:""}</span></div>`).join("")||`<div class="card">${X("अभी कोई review नहीं। पहला review आप दें!","No reviews yet. Be the first!")}</div>`}</div>`}
 function render(){
  const f=document.activeElement,keep=f&&f.id&&f.tagName==="INPUT"&&f.type!=="file"?{id:f.id,v:f.value}:null;
  document.documentElement.lang=L;document.getElementById("lang").textContent=ME?"🌐 "+(L==="hi"?"हिं":L.toUpperCase()):(L==="hi"?"EN":"हिं");document.getElementById("sub").textContent=X("हमारा घर, हम सब साथ","Our home, all of us together");
@@ -642,6 +643,8 @@ function onNav(){const h=HS(),v=h.split("~")[0]||"home",ov=document.getElementBy
  if(VIEWS[v]&&v!==VIEW){VIEW=v;OPEN=null;NAVN=Math.max(0,NAVN-1);r=true;scrollTo(0,0)}
  if(r)render()}
 addEventListener("popstate",onNav);
+document.addEventListener("input",e=>{if(e.target.id==="iRev")REVT=e.target.value});
+document.addEventListener("change",e=>{if(e.target.id!=="iRevImg")return;const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);REVIMG=c.toDataURL("image/jpeg",.6);const pv=document.getElementById("revPv");if(pv){pv.src=REVIMG;pv.style.display="block"}URL.revokeObjectURL(u)};im.src=u});
 function goBack(){const h=HS();if(/~/.test(h)||NAVN>0)history.back();else go("home")}
 
 /* ---------- SOS ---------- */
@@ -848,13 +851,13 @@ document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.
  if(f.id==="fInc"){put("cfg",{...cfg(),income:Number(v)||0});toast("✔");return}
  if(!v||f.id==="fFind")return;inp.value="";
  if(f.id==="fAdd")voiceList(v,LIST);if(f.id==="fFix")put("fixes",{id:uid(),name:v,by:ME,ts:Date.now(),status:"open"});if(f.id==="fChat")put("chat",{id:uid(),by:ME,text:v,ts:Date.now(),...(CHATTO?{to:CHATTO}:{})})});
-document.addEventListener("submit",e=>{if(e.target.id!=="fRev")return;e.preventDefault();const t=document.getElementById("iRev").value.trim();if(!STARS&&!t){toast(X("पहले ⭐ चुनें","Pick stars first"));return}put("reviews",{id:uid(),by:ME,stars:STARS||0,text:t,ts:Date.now()});STARS=0;toast(X("धन्यवाद 🙏 आपका review मिल गया","Thank you 🙏 review received"))});
+document.addEventListener("submit",e=>{if(e.target.id!=="fRev")return;e.preventDefault();const t=document.getElementById("iRev").value.trim();if(!STARS&&!t&&!REVIMG){toast(X("पहले ⭐ चुनें","Pick stars first"));return}put("reviews",{id:uid(),by:ME,stars:STARS||0,text:t,ts:Date.now(),...(REVIMG?{img:REVIMG}:{})});REVT="";REVIMG="";STARS=0;render();toast(X("धन्यवाद 🙏 आपका review मिल गया","Thank you 🙏 review received"))});
 const h0=location.hash.slice(1).split("~")[0];if(VIEWS[h0])VIEW=h0;if(/~/.test(location.hash))history.replaceState(null,"","#"+(h0||"home"));
 new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTML&&!SKIPOBS&&HS().includes("~s"))history.back()}).observe(document.getElementById("ov"),{childList:true});
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.13-l";
+const APPV="2026.12.13-m";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
