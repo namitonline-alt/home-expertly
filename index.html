@@ -316,6 +316,11 @@ function vLogin(){
  return`${installHint()}<h2>${X("नमस्ते 🙏","Welcome 🙏")}</h2><p class="lead">${X("यह हम सबका घर है। अपनी फोटो या नाम पर दबाएँ।","This is everyone's home. Tap your photo or name.")}</p>
  <p class="lead" style="font-size:13px">${X("घर","Home")}: <b>${esc(HCODE)}</b> · <button class="sm" id="chCode" style="display:inline">${X("दूसरा कोड","Change code")}</button></p><div class="ppl">${MEMBERS.map(p=>`<button data-pick="${esc(p.id)}">${p.img?`<img class="av" src="${esc(p.img)}" alt="">`:`<span class="av" style="background:${colr(p.name)}">${esc(String(tx(p.name)).charAt(0))}</span>`}${esc(tx(p.name))}</button>`).join("")||`<p class="lead">${navigator.onLine?X("लोड हो रहा है…","Loading…"):X("पहली बार login के लिए इंटरनेट चाहिए","Internet needed for first login")}</p>`}</div>`}
 function tile(v,ic,label,n,f){return`<button class="tile${f?" f":""}" data-go="${v}">${n?`<span class="badge">${n}</span>`:""}<span class="ic">${ic}</span>${label}</button>`}
+function welcomeCard(){if(!ls.get("newhome",false)||!isFam())return"";const link=location.origin+"/?h="+HCODE;
+ return`<div class="card" style="border:2px solid var(--pri)"><b style="font-size:18px">🎉 ${X("आपका घर बन गया!","Your home is ready!")}</b>
+ <p style="margin:6px 0">${X("आपके घर का कोड","Your home code")}: <b style="font-size:26px;letter-spacing:3px">${esc(HCODE)}</b></p>
+ <p class="lead" style="font-size:14px;margin:0 0 8px">${X("ये कोड संभाल कर रखें। घर के लोगों को नीचे वाला link भेजें, उन्हें कोड डालना नहीं पड़ेगा। पहले Settings में उनके नाम जोड़ें।","Keep this code safe. Send the link below to your family; they won't need to type the code. First add their names in Settings.")}</p>
+ <div class="btns"><a class="btn k" href="https://wa.me/?text=${enc(X("हमारे घर की ऐप Home Expertly 🏠 — ये link खोलें, अपना नाम चुनें और PIN डालें (पहली बार 1234): ","Our home app Home Expertly 🏠 — open this link, pick your name and enter your PIN (first time 1234): ")+link)}">WhatsApp ➜</a><button class="btn b" data-go="settings">👥 ${X("लोग जोड़ें","Add people")}</button><button class="btn g" id="welcomeOk">✔ ${X("ठीक है","Got it")}</button></div></div>`}
 function vHome(){
  const mm=myMsgs(),md=medsNow(),sk=stockDue(),bl=isFam()?S.bills.filter(billDue):[],it=S.items.filter(i=>!i.done).length,fx=S.fixes.filter(f=>f.status!=="fixed").length;
  const ban=[];
@@ -324,7 +329,7 @@ function vHome(){
  if(bl.length)ban.push(["🧾",X("इस महीने बाकी","Due this month")+": "+bl.map(b=>tx(b.name)).join(" · "),"bills"]);
  if(sk.length)ban.push(["🫙",X("खत्म होने वाला होगा","May be running out")+": "+sk.map(x=>tx(x.name)).join(" · "),"stock"]);
  const todo=mm.length+md.length+bl.length+sk.length+fx;
- return`<div class="hello"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME))}</button><div><h2 style="font-size:26px;margin:0">${X("नमस्ते","Hello")}, ${esc(pn(ME))}</h2><span class="lead" style="margin:0">${now.toLocaleDateString(L==="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long"})}</span></div></div>${per(ME).img?"":`<button class="btn g" data-photo="${ME}" style="margin-bottom:14px">📷 ${X("अपनी फोटो लगाएँ","Add your photo")}</button>`}
+ return`${welcomeCard()}<div class="hello"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME))}</button><div><h2 style="font-size:26px;margin:0">${X("नमस्ते","Hello")}, ${esc(pn(ME))}</h2><span class="lead" style="margin:0">${now.toLocaleDateString(L==="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long"})}</span></div></div>${per(ME).img?"":`<button class="btn g" data-photo="${ME}" style="margin-bottom:14px">📷 ${X("अपनी फोटो लगाएँ","Add your photo")}</button>`}
  <div class="stats"><div><b>${it}</b><span>${X("लाना है","To buy")}</span></div><div><b>${todo}</b><span>${X("बाकी काम","To do")}</span></div><div><b>${isFam()?rs(spentIn(MK)):mm.length}</b><span>${isFam()?X("इस महीने खर्च","Spent this month"):X("नए संदेश","New messages")}</span></div></div>
  ${ban.map(([i,t,v])=>`<button class="note-b" data-go="${v}"><span class="i">${i}</span><span>${esc(t)}</span></button>`).join("")}
  ${micB("home",X("बोलिए — लिस्ट में जोड़ें","Speak — add to list"))}
@@ -595,6 +600,7 @@ document.addEventListener("click",e=>{
  if(d.shedit){sheet("shedit",d.shedit);return}
  if(d.region){if(!isFam())return;put("prefs",{id:"region",v:d.region});toast(X("देश बदल गया","Country saved"));return}
  if(d.store){put("prefs",{id:"store",v:d.store});return}
+ if(b.id==="welcomeOk"){ls.set("newhome",false);render();return}
  if(b.id==="goSignup"){SIGNUP=true;render();return}
  if(b.id==="noSignup"){SIGNUP=false;render();return}
  if(b.id==="chCode"){HCODE="";ls.set("code","");MEMBERS=[];PICK=null;render();return}
@@ -608,7 +614,7 @@ document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.
  if(f.id==="fSign"){const g=id=>document.getElementById(id).value.trim();if(!/^\d{4}$/.test(g("su3"))){toast(X("PIN 4 अंकों का हो","PIN must be 4 digits"));return}
   const btn=f.querySelector("button");btn.disabled=true;
   rpc("hx_signup",{p_home:g("su1"),p_name:g("su2"),p_pin:g("su3"),p_country:g("su4"),p_phone:g("su5")}).then(res=>{if(!res||res.error)throw new Error(res&&res.error||"err");
-   HCODE=res.code;ls.set("code",HCODE);SESS={token:res.token,me:res.member};ls.set("sess",SESS);ME=res.member;SIGNUP=false;VIEW="home";SINCE="1970-01-01T00:00:00Z";
+   HCODE=res.code;ls.set("code",HCODE);ls.set("newhome",true);SESS={token:res.token,me:res.member};ls.set("sess",SESS);ME=res.member;SIGNUP=false;VIEW="home";SINCE="1970-01-01T00:00:00Z";
    history.replaceState(null,"","/?h="+HCODE);pull().then(()=>{render();toast(X("घर बन गया! कोड: ","Home created! Code: ")+HCODE)});loadHome()})
   .catch(e=>{btn.disabled=false;toast(/busy/.test(e.message)?X("अभी बहुत लोग जुड़ रहे हैं, थोड़ी देर बाद कोशिश करें","Busy, try again soon"):/fetch|internet/i.test(e.message)?X("इंटरनेट नहीं है","No internet"):X("कुछ गलत हुआ, दोबारा कोशिश करें","Something went wrong, try again"))});return}const inp=f.querySelector("input");if(!inp)return;const v=inp.value.trim();if(!v&&f.id==="fCode")return;
  if(f.id==="fYT"){if(v)window.open(ytQ(v),"_blank");return}
