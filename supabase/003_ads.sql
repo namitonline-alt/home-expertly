@@ -1,0 +1,2 @@
+-- Ad slots: local ads by country / area / city, shown only to free/trial homes.
+-- (applied as migration home_expertly_ads; see hx_ads table + hx_ads_for(token) RPC)
