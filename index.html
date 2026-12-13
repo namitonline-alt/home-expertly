@@ -67,6 +67,7 @@ nav .on{color:var(--pri)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px}
 .tabs button{flex:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;font-weight:600;font-size:15px;background:var(--bg);white-space:nowrap}
 .tabs .on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.backb{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px;margin:0 0 10px}
 .srbar{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font-size:16px;text-align:left}.srbar span{opacity:.7}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}.seg button{border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;font-weight:700;font-size:16px;background:var(--card);color:inherit}.seg button b{display:inline-block;min-width:24px;padding:0 6px;border-radius:99px;background:var(--pri2);margin-left:4px}.seg .on{background:var(--pri);color:var(--bg);border-color:var(--pri)}.seg .on b{background:rgba(255,255,255,.22)}
 .tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:13px;font-weight:600}
@@ -602,7 +603,7 @@ function vSearch(){return`<h2>🔍 ${X("खोजें","Search")}</h2><input i
 
 const VIEWS={search:vSearch,home:vHome,check:vCheck,list:vList,meds:vMeds,ride:vRide,place:vPlace,msgs:vMsgs,howto:vHowto,gate:vGate,stock:vStock,fix:vFix,chat:vChat,call:vCall,more:vMore,bills:vBills,spend:vSpend,save:vSave,team:vTeam,person:vPerson,settings:vSettings,appset:vAppset,review:vReview,tasks:vTasks};
 
-function drawer(open){const el=document.getElementById("drw");if(!open||!ME){el.className="";el.innerHTML="";return}
+function drawer(open){const el=document.getElementById("drw");if(!open||!ME){const was=el.className;el.className="";el.innerHTML="";if(was&&!NAVING&&HS().includes("~d"))history.back();return}navPush("d");
  const it=(v,i,t)=>`<button data-go="${v}" class="${VIEW===v?"on":""}"><span style="font-size:20px;width:26px;text-align:center">${i}</span>${t}</button>`;
  el.innerHTML=`<div class="pn" role="dialog" aria-label="menu"><div style="display:flex;align-items:center;gap:10px;padding:4px 8px 10px">${av(pn(ME))}<div><b>${esc(pn(ME))}</b><br><span class="lead" style="font-size:12px">${esc((HOME&&HOME.name)||"Home Expertly")}</span></div></div><button data-pedit="${ME}"><span style="font-size:20px;width:26px;text-align:center">👤</span>${X("मेरी प्रोफ़ाइल — फोटो, नंबर","My profile — photo, number")}</button>${it("search","🔍",X("खोजें","Search"))}<button id="rf2"><span style="font-size:20px;width:26px;text-align:center">🔄</span>${X("Refresh / नया version","Refresh / update")}</button>
  ${it("home","🏠",X("घर","Home"))}${it("tasks","📋",X("काम","Jobs"))}${it("list","🛒",X("लिस्ट","Lists"))}${it("check","📋",X("पूरी चेकलिस्ट","Checklist"))}${it("meds","💊",X("दवाइयाँ","Medicines"))}${it("chat","💬",X("बातें","Chat"))}${it("call","📞",X("कॉल","Call"))}${it("msgs","📌",X("संदेश","Messages"))}${it("ride","🚕",X("सफ़र / Uber","Rides"))}${it("place","📍",X("कहाँ रखा है","Where kept"))}${it("howto","📖",X("कैसे करें / रेसिपी","How-to / recipes"))}${it("gate","🚪",X("गेट","Gate"))}${it("stock","🫙",X("महीने का सामान","Staples"))}${it("fix","🔧",X("मरम्मत","Repairs"))}${it("more","✨",X("और","More"))}
@@ -627,15 +628,24 @@ function render(){
  const m=document.getElementById("main"),nav=document.getElementById("nav");
  if(!ME){m.innerHTML=vLogin();nav.innerHTML="";return}
  if(!VIEWS[VIEW]||(FAMV.includes(VIEW)&&!isFam()))VIEW="home";
- m.innerHTML=VIEWS[VIEW]();
+ m.innerHTML=(VIEW!=="home"&&VIEW!=="person"&&!(VIEW==="howto"&&OPEN)?`<button class="backb" data-back>‹ ${X("वापस","Back")}</button>`:"")+VIEWS[VIEW]();
  nav.innerHTML=[["home","🏠",X("घर","Home")],["list","🛒",X("लिस्ट","Lists")],["chat","💬",X("बातें","Chat")],["call","📞",X("कॉल","Call")],["more","✨",X("और","More")]].map(([v,e,l])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i">${e}</span>${l}</button>`).join("");
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus()}}
 }
-function go(v){drawer(false);VIEW=v;heardTxt="";NQ="";if(location.hash!=="#"+v)location.hash=v;render();scrollTo(0,0)}
-addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(VIEWS[v]&&v!==VIEW){VIEW=v;render()}});
+let NAVING=false,SKIPOBS=false,NAVN=0;const HS=()=>location.hash.slice(1);
+function navPush(tag){const h=HS();if(h.includes("~"+tag))return;if(/~/.test(h)){history.replaceState(null,"","#"+VIEW+"~"+tag)}else history.pushState(null,"","#"+VIEW+"~"+tag)}
+function go(v){NAVING=true;drawer(false);NAVING=false;if(v!==VIEW)OPEN=null;VIEW=v;heardTxt="";NQ="";if(/~/.test(HS())){history.replaceState(null,"","#"+v)}else if(HS()!==v){NAVN++;location.hash=v}render();scrollTo(0,0)}
+function onNav(){const h=HS(),v=h.split("~")[0]||"home",ov=document.getElementById("ov");
+ if(!h.includes("~s")&&ov&&ov.innerHTML){SKIPOBS=true;ov.innerHTML="";setTimeout(()=>SKIPOBS=false,0)}
+ if(!h.includes("~d")&&document.getElementById("drw").className){NAVING=true;drawer(false);NAVING=false}
+ let r=false;if(!h.includes("~o")&&OPEN){OPEN=null;r=true}
+ if(VIEWS[v]&&v!==VIEW){VIEW=v;OPEN=null;NAVN=Math.max(0,NAVN-1);r=true;scrollTo(0,0)}
+ if(r)render()}
+addEventListener("popstate",onNav);
+function goBack(){const h=HS();if(/~/.test(h)||NAVN>0)history.back();else go("home")}
 
 /* ---------- SOS ---------- */
-function sos(){const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.phone);
+function sos(){navPush("s");const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.phone);
  ov.innerHTML=`<div class="sheet sosv"><div class="f"><h2 style="color:var(--sos);margin:0">🆘 SOS</h2><p class="lead" style="margin:0">${X("जिसे फ़ोन करना है उस पर दबाएँ।","Tap who to call.")}</p>
  ${nums.map((s,i)=>`<a class="sosbig${i?" l":""}" href="tel:+${waNum(s.phone)}">📞 <span style="flex:1">${esc(tx(s.name))}</span>${esc(s.phone)}</a>`).join("")||`<div class="card">${X("अभी कोई SOS नंबर नहीं। सेटिंग्स में गेट और परिवार के नंबर डालें।","No SOS numbers yet. Add gate and family numbers in settings.")}</div>`}
  ${S.hcare.filter(h=>h.kind==="doc"&&h.phone).map(h=>`<a class="sosbig l" href="tel:+${waNum(h.phone)}">🩺 <span style="flex:1">${esc(tx(h.name))}</span>${esc(h.phone)}</a>`).join("")}
@@ -661,7 +671,7 @@ function sos(){const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.pho
 
 /* ---------- sheets ---------- */
 function sheet(kind,arg){
- drawer(false);const ov=document.getElementById("ov");let f="";
+ NAVING=true;drawer(false);NAVING=false;navPush("s");const ov=document.getElementById("ov");let f="";
  const ppl=(sel,all)=>`<select id="${sel}">${all?`<option value="all">${X("सबके लिए","Everyone")}</option>`:""}${S.people.filter(p=>!all||p.id!==ME).map(p=>`<option value="${p.id}">${esc(nmL(p))}</option>`).join("")}</select>`;
  const inp=(id,lab,attrs)=>`<label>${lab}<input id="${id}" ${attrs||""}></label>`;
  const photo=`<label>${X("📷 फोटो (चाहें तो)","📷 Photo (optional)")}<input id="s0" type="file" accept="image/*"></label><img id="pv" alt="" style="display:none;width:100%;border-radius:12px">`;
@@ -777,7 +787,8 @@ document.addEventListener("click",e=>{
  if(d.ck){const n=d.ck,ex=S.items.find(i=>!i.done&&norm(i.name)===norm(n));if(ex)del("items",ex.id);else put("items",{id:uid(),list:VCAT()[CG][0],name:n,by:ME,ts:Date.now()});return}
  if(d.gtab){GTAB=d.gtab;render();return}
  if(d.exm){EXM=d.exm;render();return}
- if(d.open!==undefined){OPEN=d.open||null;render();scrollTo(0,0);return}
+ if(d.open!==undefined){const was=OPEN;OPEN=d.open||null;if(OPEN&&!was)navPush("o");else if(!OPEN&&HS().includes("~o")){history.back()}render();scrollTo(0,0);return}
+ if(d.back!==undefined){goBack();return}
  if(d.person){PID=d.person;go("person");return}
  if(d.mic){mic(d.mic);return}
  if(d.tick){const i=S.items.find(x=>x.id===d.tick),done=!i.done;put("items",{...i,done,doneBy:ME,doneTs:Date.now()});if(done){toast("✔ "+tx(i.name)+" — "+X("“खरीद लिया” में गया","moved to “Bought”"));speak(tx(i.name)+" — "+X("आ गया","got it"));bumpStock(i.name);const md=S.meds.find(m=>norm(m.name)===norm(i.name));if(md)put("meds",{...md,left:Number(md.left)+30})}return}
@@ -838,11 +849,12 @@ document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.
  if(!v||f.id==="fFind")return;inp.value="";
  if(f.id==="fAdd")voiceList(v,LIST);if(f.id==="fFix")put("fixes",{id:uid(),name:v,by:ME,ts:Date.now(),status:"open"});if(f.id==="fChat")put("chat",{id:uid(),by:ME,text:v,ts:Date.now(),...(CHATTO?{to:CHATTO}:{})})});
 document.addEventListener("submit",e=>{if(e.target.id!=="fRev")return;e.preventDefault();const t=document.getElementById("iRev").value.trim();if(!STARS&&!t){toast(X("पहले ⭐ चुनें","Pick stars first"));return}put("reviews",{id:uid(),by:ME,stars:STARS||0,text:t,ts:Date.now()});STARS=0;toast(X("धन्यवाद 🙏 आपका review मिल गया","Thank you 🙏 review received"))});
-const h0=location.hash.slice(1);if(VIEWS[h0])VIEW=h0;
+const h0=location.hash.slice(1).split("~")[0];if(VIEWS[h0])VIEW=h0;if(/~/.test(location.hash))history.replaceState(null,"","#"+(h0||"home"));
+new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTML&&!SKIPOBS&&HS().includes("~s"))history.back()}).observe(document.getElementById("ov"),{childList:true});
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.13-j";
+const APPV="2026.12.13-k";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
