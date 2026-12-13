@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home Expertly</title>
 <meta name="claude:search" content="A calm white and aqua bilingual Hindi and English home app prototype for one household. Members sign in with their name and a PIN, keep grocery, medicine and household lists by voice with Blinkit and Zepto buttons, get medicine-time reminders, book Uber rides to saved places, press SOS to call saved emergency numbers, and log guests and attendance at the gate. A family-only locked folder holds bills, school fees, spending, a savings guide and each team member's pay, advances and pending amounts.">
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1b7f7a"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1f3a68"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e181c);--sf:light-dark(#f3f8f9,#15232a);--card:light-dark(#ffffff,#18282f);--line:light-dark(#e1ebee,#25383f);
---ink:light-dark(#16303a,#e6f0f2);--mut:light-dark(#5d7680,#97adb5);--pri:light-dark(#1b7f7a,#5cc6bd);--pri2:light-dark(#e6f4f3,#173634);
---blue:light-dark(#4f86b4,#86b5dc);--blue2:light-dark(#eaf2f9,#18293a);--gold:light-dark(#a88a4f,#cdb27a);--warn:light-dark(#b86b2b,#f0a868);--warn2:light-dark(#fbf1e7,#33261a);--sos:light-dark(#c2453d,#ff8a80);--ok:light-dark(#2f8a5b,#6fd39c)}
+--bg:light-dark(#ffffff,#0b1424);--sf:light-dark(#f4f6fa,#101b2e);--card:light-dark(#ffffff,#16233a);--line:light-dark(#e1e6ef,#26344d);
+--ink:light-dark(#15233b,#e8edf5);--mut:light-dark(#5f6b7d,#9aa8bd);--pri:light-dark(#1f3a68,#8fb0e6);--pri2:light-dark(#e9eef8,#1a2a47);
+--blue:light-dark(#2f8a5b,#6fd39c);--blue2:light-dark(#e8f5ee,#163326);--gold:light-dark(#b08d3c,#d9b866);--warn:light-dark(#b86b2b,#f0a868);--warn2:light-dark(#fbf1e7,#33261a);--sos:light-dark(#c2453d,#ff8a80);--ok:light-dark(#2f8a5b,#6fd39c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sf);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
@@ -22,6 +22,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
 header{display:flex;align-items:center;gap:8px;padding:14px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .brand{flex:1;font-family:"Noto Serif Devanagari",Georgia,serif;font-size:23px;font-weight:600;line-height:1.05;color:var(--pri)}
+:root{--hdr:light-dark(#1f3a68,#0f1d36)}
+header{background:var(--hdr)!important;border-bottom:3px solid var(--gold)!important}header .brand{color:#fff}header .brand small{color:#d9b866!important}header .pill:not(.sosb){background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
 .brand small{display:block;font-family:Hind,sans-serif;font-size:13px;font-weight:500;color:var(--mut)}
 .pill{border:1px solid var(--line);border-radius:999px;padding:0 12px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
 .sosb{background:var(--sos);color:#fff;border-color:var(--sos);font-weight:700}
@@ -130,7 +132,7 @@ const norm=s=>String(s||"").toLowerCase().replace(/[।.!?]/g,"").trim();
 const enc=encodeURIComponent;
 const ICONS=[[/दूध|milk/i,"🥛"],[/ब्रेड|bread/i,"🍞"],[/अंड|egg/i,"🥚"],[/चावल|rice/i,"🍚"],[/आटा|atta|flour/i,"🌾"],[/सब्ज|veg|भिंडी|गोभी/i,"🥬"],[/टमाटर|tomato/i,"🍅"],[/प्याज|onion/i,"🧅"],[/आलू|potato/i,"🥔"],[/चीनी|sugar/i,"🍬"],[/चाय|tea/i,"🍵"],[/कॉफी|coffee/i,"☕"],[/तेल|oil/i,"🫗"],[/साबुन|soap/i,"🧼"],[/शैम्पू|shampoo|लोशन|cream/i,"🧴"],[/केला|banana/i,"🍌"],[/सेब|apple|फल|fruit/i,"🍎"],[/पानी|water/i,"💧"],[/दही|curd/i,"🥣"],[/पनीर|paneer/i,"🧀"],[/मक्खन|butter/i,"🧈"],[/नमक|salt/i,"🧂"],[/बिस्कुट|biscuit/i,"🍪"],[/सर्फ|detergent|surf/i,"🫧"],[/टिशू|tissue|toilet/i,"🧻"],[/दाल|dal/i,"🫘"],[/मसाल|masala|हल्दी/i,"🌶️"],[/बल्ब|bulb/i,"💡"],[/बैटरी|battery/i,"🔋"],[/फिनाइल|phenyl|harpic|हार्पिक|lizol|cleaner/i,"🧽"],[/कचरा|garbage/i,"🗑️"],[/चाबी|key/i,"🔑"],[/पासपोर्ट|passport|आधार|कागज|फाइल/i,"🪪"],[/दवा|tablet|syrup|सिरप|गोली|medicine|dolo|vitamin/i,"💊"]];
 const icon=(n,d)=>{for(const[r,e]of ICONS)if(r.test(n))return e;return d||"🛒"};
-const PAL=["#1b7f7a","#4f86b4","#7a6aa8","#a88a4f","#3f8f6a","#5b7fa6","#9a6b7d","#2f6f8f"];
+const PAL=["#1f3a68","#4f86b4","#7a6aa8","#a88a4f","#3f8f6a","#5b7fa6","#9a6b7d","#2f6f8f"];
 const colr=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 const av=(n,s)=>{const p=typeof S!=="undefined"&&S.people?S.people.find(x=>x.name===n||tx(x.name)===n):null;if(p&&p.img&&/^data:image\//.test(p.img))return`<img class="av${s?" "+s:""}" src="${esc(p.img)}" alt="">`;return`<span class="av${s?" "+s:""}" style="background:${colr(n)}">${esc(String(tx(n)||"?").trim().charAt(0))}</span>`};
 
