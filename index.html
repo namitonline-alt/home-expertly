@@ -131,7 +131,7 @@ html[data-th="sprezza"]{--pri:light-dark(#0C2B22,#9cc5b6);--pri2:light-dark(#e6e
 </head>
 <body>
 <div class="app">
-<header><button class="pill" id="menu" aria-label="menu" style="font-size:20px;padding:0 12px">☰</button><div class="brand">Homezy<small id="sub">हमारा घर, हम सब साथ</small></div><button class="pill sosb" id="sos">SOS</button><button class="pill" id="lang">EN</button><button class="pill" id="me" aria-label="user">👤</button></header>
+<header><button class="pill" id="menu" aria-label="menu" style="font-size:20px;padding:0 12px">☰</button><div class="brand">Homezy<small id="sub">Ease in every corner</small></div><button class="pill sosb" id="sos">SOS</button><button class="pill" id="lang">EN</button><button class="pill" id="me" aria-label="user">👤</button></header>
 <main id="main"><p>लोड हो रहा है… / Loading…</p></main>
 </div>
 <nav><div class="in" id="nav"></div></nav>
@@ -974,7 +974,7 @@ function vReview(){const r=S.reviews.slice().sort((a,b)=>b.ts-a.ts),avg=r.length
  <h3>${X("सबके reviews","All reviews")} · ★ ${avg} (${r.length})</h3><div class="list">${r.map(x=>`<div class="it">${av(pn(x.by),"s")}<span class="t"><b><span style="color:#f2b01e">${"★".repeat(x.stars||0)}</span><span style="color:var(--line)">${"★".repeat(5-(x.stars||0))}</span> · ${esc(pn(x.by))}</b><span>${esc(tx(x.text||""))} · ${ago(x.ts)}</span>${x.img?`<img src="${x.img}" style="max-width:160px;border-radius:8px;margin-top:4px">`:""}</span></div>`).join("")||`<div class="card">${X("अभी कोई review नहीं। पहला review आप दें!","No reviews yet. Be the first!")}</div>`}</div>`}
 function render(){if(typeof SDRAG!=="undefined"&&(SDRAG||TDRAG)){clearTimeout(window._rq);window._rq=setTimeout(render,400);return}
  const f=document.activeElement,keep=f&&f.id&&f.tagName==="INPUT"&&f.type!=="file"?{id:f.id,v:f.value}:null;
- document.documentElement.lang=L;document.getElementById("lang").textContent=ME?"🌐 "+(L==="hi"?"हिं":L.toUpperCase()):(L==="hi"?"EN":"हिं");document.getElementById("sub").textContent=X("हमारा घर, हम सब साथ","Our home, all of us together");
+ document.documentElement.lang=L;document.getElementById("lang").textContent=ME?"🌐 "+(L==="hi"?"हिं":L.toUpperCase()):(L==="hi"?"EN":"हिं");document.getElementById("sub").textContent="Ease in every corner";
  document.getElementById("me").innerHTML=ME?av(pn(ME),"s"):"👤";
  const m=document.getElementById("main"),nav=document.getElementById("nav");
  if(!ME){m.innerHTML=vLogin();nav.innerHTML="";return}
@@ -1353,7 +1353,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.15-s";
+const APPV="2026.12.15-t";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
