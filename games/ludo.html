@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Ludo · Homezy</title><link rel="stylesheet" href="common.css">
+<style>#c{touch-action:none;margin-top:6px;border-radius:12px;box-shadow:0 6px 20px #0006}.pl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0}.dot{width:22px;height:22px;border-radius:50%}select,input{font:inherit;font-size:15px;padding:6px;border-radius:10px;border:0}#dice{font-size:44px;width:76px;height:76px;border-radius:18px;background:#fff;color:#222;border:0;box-shadow:0 4px 0 #bbb}#dice:disabled{opacity:.6}#msg{min-height:26px;font-weight:600;text-align:center;margin:6px}</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🎲 Ludo</h1><button id="new">↺</button></header>
+<div id="setup" class="card"><b>4 लोग तक खेल सकते हैं · Up to 4 players</b><div id="pls"></div><div class="row" style="margin-top:10px"><button class="btn" id="start">▶ शुरू करें / Start</button></div><p class="muted">6 आने पर गोटी बाहर निकलती है। 6 आने पर एक और बारी। ⭐ वाले खाने safe हैं। · Roll a 6 to bring a token out. A 6 gives another turn. ⭐ squares are safe.</p></div>
+<div id="game" style="display:none;flex-direction:column;align-items:center;width:100%"><canvas id="c"></canvas><div id="msg"></div><div class="row"><button id="dice">🎲</button></div></div>
+<script>
+const COL=[["red","#e63946","लाल"],["green","#2a9d8f","हरा"],["yellow","#f4b400","पीला"],["blue","#3a86ff","नीला"]];
+const TR=[[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14],[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6]];
+const START=[0,13,26,39],SAFE=new Set([0,8,13,21,26,34,39,47]);
+const HOME=[[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,1],[7,2],[7,3],[7,4],[7,5]],[[13,7],[12,7],[11,7],[10,7],[9,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]]];
+const YARD=[[[1.5,1.5],[3.5,1.5],[1.5,3.5],[3.5,3.5]],[[10.5,1.5],[12.5,1.5],[10.5,3.5],[12.5,3.5]],[[10.5,10.5],[12.5,10.5],[10.5,12.5],[12.5,12.5]],[[1.5,10.5],[3.5,10.5],[1.5,12.5],[3.5,12.5]]];
+let P=[],turn=0,die=0,rolled=false,busy=false,S=0;const cv=document.getElementById("c"),g=cv.getContext("2d");
+const saved=JSON.parse(localStorage.getItem("hz_ludo_cfg")||"null")||[["you","Player 1"],["cpu","Computer"],["you","Player 3"],["off",""]];
+function setupUI(){document.getElementById("pls").innerHTML=COL.map((c,i)=>`<div class="pl"><span class="dot" style="background:${c[1]}"></span><input id="n${i}" value="${saved[i][1]||""}" placeholder="${c[2]}"><select id="t${i}"><option value="you" ${saved[i][0]==="you"?"selected":""}>👤 खिलाड़ी</option><option value="cpu" ${saved[i][0]==="cpu"?"selected":""}>🤖 Computer</option><option value="off" ${saved[i][0]==="off"?"selected":""}>✖ नहीं</option></select></div>`).join("")}
+setupUI();
+document.getElementById("start").onclick=()=>{const cfg=COL.map((c,i)=>[document.getElementById("t"+i).value,document.getElementById("n"+i).value.trim()]);if(cfg.filter(x=>x[0]!=="off").length<2){alert("कम से कम 2 खिलाड़ी चुनें / Pick at least 2 players");return}localStorage.setItem("hz_ludo_cfg",JSON.stringify(cfg));
+ P=cfg.map((x,i)=>({on:x[0]!=="off",cpu:x[0]==="cpu",name:x[1]||COL[i][2],t:[-1,-1,-1,-1],done:false}));turn=P.findIndex(p=>p.on);document.getElementById("setup").style.display="none";document.getElementById("game").style.display="flex";size();next(true)};
+document.getElementById("new").onclick=()=>{if(confirm("नया खेल? / New game?")){document.getElementById("setup").style.display="";document.getElementById("game").style.display="none";setupUI()}};
+function size(){S=Math.floor(Math.min(innerWidth-16,innerHeight-230,620)/15);cv.width=cv.height=S*15;draw()}addEventListener("resize",size);
+function cellOf(pi,p,k){if(p<0)return YARD[pi][k];if(p>=56)return null;if(p>50)return HOME[pi][p-51].map(v=>v+.5);const a=TR[(START[pi]+p)%52];return[a[0]+.5,a[1]+.5]}
+function rr(x,y,w,h,c){g.fillStyle=c;g.fillRect(x*S,y*S,w*S,h*S)}
+function star(cx,cy,r){g.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rad=i%2?r*.45:r;g.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}g.closePath();g.fill()}
+function draw(){g.fillStyle="#fffdf6";g.fillRect(0,0,cv.width,cv.height);
+ const Y=[[0,0],[9,0],[9,9],[0,9]];Y.forEach(([x,y],i)=>{rr(x,y,6,6,COL[i][1]);g.fillStyle="#fff";g.beginPath();g.roundRect?g.roundRect((x+.7)*S,(y+.7)*S,4.6*S,4.6*S,S*.6):g.rect((x+.7)*S,(y+.7)*S,4.6*S,4.6*S);g.fill();YARD[i].forEach(([a,b])=>{g.fillStyle=COL[i][1]+"33";g.beginPath();g.arc(a*S,b*S,S*.75,0,7);g.fill()})});
+ g.strokeStyle="#0003";g.lineWidth=1;TR.forEach(([x,y],i)=>{g.strokeRect(x*S,y*S,S,S);const si=START.indexOf(i);if(si>=0)rr(x,y,1,1,COL[si][1]);if(SAFE.has(i)){g.fillStyle=si>=0?"#fff":"#0005";star((x+.5)*S,(y+.5)*S,S*.32)}});
+ HOME.forEach((h,i)=>h.forEach(([x,y])=>{rr(x,y,1,1,COL[i][1]);g.strokeRect(x*S,y*S,S,S)}));
+ const c=7.5*S;[[0,[6,6],[6,9]],[1,[6,6],[9,6]],[2,[9,6],[9,9]],[3,[6,9],[9,9]]].forEach(([i,a,b])=>{g.fillStyle=COL[i][1];g.beginPath();g.moveTo(a[0]*S,a[1]*S);g.lineTo(b[0]*S,b[1]*S);g.lineTo(c,c);g.fill()});
+ // tokens
+ const at={};P.forEach((p,pi)=>{if(!p.on)return;p.t.forEach((v,k)=>{const xy=cellOf(pi,v,k);if(!xy)return;const key=xy.join();(at[key]=at[key]||[]).push([pi,k])})});
+ Object.entries(at).forEach(([key,l])=>{const[x,y]=key.split(",").map(Number);l.forEach(([pi,k],j)=>{const off=l.length>1?(j-(l.length-1)/2)*S*.28:0;const mv=canMove(pi,k);g.fillStyle="#0004";g.beginPath();g.arc(x*S+off,y*S+3,S*.36,0,7);g.fill();g.fillStyle=COL[pi][1];g.beginPath();g.arc(x*S+off,y*S,S*.36,0,7);g.fill();g.lineWidth=mv?3:2;g.strokeStyle=mv?"#111":"#fff";g.stroke();g.fillStyle="#fff";g.font=`bold ${S*.38}px sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(k+1,x*S+off,y*S+1)})});
+ // finished counts
+ P.forEach((p,pi)=>{if(!p.on)return;const n=p.t.filter(v=>v>=56).length;if(n){g.fillStyle="#fff";g.font=`bold ${S*.5}px sans-serif`;const pos=[[7.5,6.6],[8.4,7.5],[7.5,8.4],[6.6,7.5]][pi];g.fillText("✔"+n,pos[0]*S,pos[1]*S)}})}
+function canMove(pi,k){if(pi!==turn||!rolled||busy)return false;const v=P[pi].t[k];if(v>=56)return false;if(v<0)return die===6;return v+die<=56}
+const movable=()=>[0,1,2,3].filter(k=>canMove(turn,k));
+const msg=t=>document.getElementById("msg").innerHTML=t;
+function next(first){if(!first){do{turn=(turn+1)%4}while(!P[turn].on||P[turn].done)}rolled=false;die=0;const p=P[turn];msg(`<span style="color:${COL[turn][1]}">●</span> ${p.name} की बारी${p.cpu?" 🤖":" — 🎲 दबाएँ"}`);document.getElementById("dice").textContent="🎲";document.getElementById("dice").disabled=p.cpu;draw();if(p.cpu)setTimeout(roll,700)}
+function roll(){if(rolled||busy)return;busy=true;let n=0;const d=document.getElementById("dice");const F=["⚀","⚁","⚂","⚃","⚄","⚅"];const iv=setInterval(()=>{d.textContent=F[Math.floor(Math.random()*6)];if(++n>7){clearInterval(iv);die=1+Math.floor(Math.random()*6);d.textContent=F[die-1];busy=false;rolled=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}afterRoll()}},60)}
+document.getElementById("dice").onclick=()=>{if(!P[turn].cpu)roll()};
+function afterRoll(){const m=movable();draw();if(!m.length){msg(`${P[turn].name}: ${die} — चल नहीं सकते`);setTimeout(()=>next(),900);return}
+ if(P[turn].cpu){setTimeout(()=>move(cpuPick(m)),600);return}
+ if(m.length===1||m.every(k=>P[turn].t[k]===P[turn].t[m[0]]))setTimeout(()=>move(m[0]),350);else msg(`${die} आया — कौन सी गोटी? (टैप करें)`)}
+function abs(pi,v){return v>=0&&v<=50?(START[pi]+v)%52:-1}
+function cpuPick(m){let best=m[0],bs=-1e9;m.forEach(k=>{const v=P[turn].t[k],nv=v<0?0:v+die;let sc=nv;const a=abs(turn,nv);if(v<0)sc+=30;if(nv===56)sc+=60;if(nv>50)sc+=20;if(a>=0)P.forEach((p,pi)=>{if(pi!==turn&&p.on)p.t.forEach(t=>{if(abs(pi,t)===a&&!SAFE.has(a))sc+=80})});if(SAFE.has(a))sc+=10;if(sc>bs){bs=sc;best=k}});return best}
+function move(k){if(!canMove(turn,k))return;busy=true;const p=P[turn],from=p.t[k],to=from<0?0:from+die;let steps=from<0?[0]:Array.from({length:die},(_,i)=>from+1+i),i=0;
+ const st=setInterval(()=>{p.t[k]=steps[i++];draw();if(i>=steps.length){clearInterval(st);busy=false;land(k,to)}},from<0?10:150)}
+function land(k,to){const p=P[turn];let bonus=die===6;const a=abs(turn,to);
+ if(a>=0&&!SAFE.has(a))P.forEach((q,pi)=>{if(pi===turn||!q.on)return;q.t.forEach((t,j)=>{if(abs(pi,t)===a){q.t[j]=-1;bonus=true;msg(`💥 ${p.name} ने ${q.name} की गोटी काटी!`)}})});
+ if(to===56)bonus=true;
+ if(p.t.every(v=>v>=56)){p.done=true;const rank=P.filter(x=>x.done).length;msg(`🏆 ${p.name} — #${rank}!`);if(P.filter(x=>x.on&&!x.done).length<=1){draw();setTimeout(()=>{alert(`🏆 ${P.filter(x=>x.done).map((x,i)=>(i+1)+". "+x.name).join("\n")}`)},300);return}bonus=false}
+ draw();if(bonus&&!p.done){rolled=false;setTimeout(()=>{msg(`${p.name}: एक और बारी! 🎲`);document.getElementById("dice").textContent="🎲";if(p.cpu)setTimeout(roll,600)},500)}else setTimeout(()=>next(),500)}
+cv.addEventListener("pointerdown",e=>{if(P[turn]&&P[turn].cpu)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/S,y=(e.clientY-r.top)/S;let best=null,bd=.9;movable().forEach(k=>{const xy=cellOf(turn,P[turn].t[k],k);const d=Math.hypot(xy[0]-x,xy[1]-y);if(d<bd){bd=d;best=k}});if(best!=null)move(best)});
+</script></body></html>

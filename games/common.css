@@ -1,0 +1,12 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0f2a2e;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+header{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0a1f22}
+header a,header button{color:#fff;text-decoration:none;background:#ffffff1f;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:15px}
+header h1{margin:0;font-size:18px;flex:1}
+.btn{background:#ffb703;color:#1b1b1b;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;font-size:17px}
+.btn.g{background:#ffffff26;color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.card{background:#ffffff14;border-radius:16px;padding:14px;margin:10px;max-width:520px;width:calc(100% - 20px)}
+.muted{opacity:.75;font-size:14px}

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Block Drop · Homezy</title><link rel="stylesheet" href="common.css">
+<style>#wrap{display:flex;gap:10px;align-items:flex-start;margin-top:8px}#c{background:#081a1d;border-radius:10px;box-shadow:0 6px 20px #0006;touch-action:none}#side{display:flex;flex-direction:column;gap:8px;min-width:80px;font-size:14px}#side b{font-size:20px;display:block}#nx{background:#081a1d;border-radius:8px}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100% - 20px,420px);margin:10px}.pad button{font-size:26px;padding:14px 0;border-radius:16px;border:0;background:#ffffff26;color:#fff}.pad button:active{background:#ffffff55}</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🧱 Block Drop</h1><button id="pz">⏸</button></header>
+<div id="wrap"><canvas id="c"></canvas><div id="side"><span>Score<b id="sc">0</b></span><span>Lines<b id="ln">0</b></span><span>Level<b id="lv">1</b></span><span>Next<canvas id="nx" width="72" height="72"></canvas></span><span>Best<b id="hi">0</b></span></div></div>
+<div class="pad"><button id="L">◀</button><button id="R">▶</button><button id="T">⟳</button><button id="D">⤓</button></div>
+<p class="muted" style="margin:0 12px 12px;text-align:center">लाइन पूरी करें — लाइन गायब और पॉइंट्स! ⟳ घुमाएँ, ⤓ नीचे गिराएँ। स्क्रीन पर swipe भी कर सकते हैं। · Fill a row to clear it. Tap to rotate, swipe to move or drop.</p>
+<script>
+const W=10,H=20,SH=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]],CL=["#00c2d1","#ffd23f","#c77dff","#3a86ff","#ff8c42","#06d6a0","#ef476f"];
+const cv=document.getElementById("c"),g=cv.getContext("2d"),nx=document.getElementById("nx").getContext("2d");let B,cur,nxt,score,lines,level,over,paused,tick,S;
+function size(){S=Math.floor(Math.min((innerWidth-120)/W,(innerHeight-300)/H,30));cv.width=W*S;cv.height=H*S;draw()}addEventListener("resize",size);
+const rnd=()=>{const i=Math.floor(Math.random()*7);return{m:SH[i].map(r=>r.slice()),c:i,x:3,y:0}};
+function reset(){B=Array.from({length:H},()=>Array(W).fill(-1));cur=rnd();nxt=rnd();score=lines=0;level=1;over=false;paused=false;upd();clearInterval(tick);tick=setInterval(step,speed())}
+const speed=()=>Math.max(90,700-(level-1)*60);
+function hit(m,x,y){for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]){const X=x+c,Y=y+r;if(X<0||X>=W||Y>=H||(Y>=0&&B[Y][X]>=0))return true}return false}
+const rot=m=>m[0].map((_,c)=>m.map(r=>r[c]).reverse());
+function lock(){cur.m.forEach((r,ri)=>r.forEach((v,ci)=>{if(v&&cur.y+ri>=0)B[cur.y+ri][cur.x+ci]=cur.c}));let n=0;for(let y=H-1;y>=0;y--)if(B[y].every(v=>v>=0)){B.splice(y,1);B.unshift(Array(W).fill(-1));n++;y++}
+ if(n){lines+=n;score+=[0,100,300,500,800][n]*level;const nl=1+Math.floor(lines/10);if(nl!==level){level=nl;clearInterval(tick);tick=setInterval(step,speed())}try{navigator.vibrate&&navigator.vibrate(30*n)}catch(e){}}
+ cur=nxt;nxt=rnd();if(hit(cur.m,cur.x,cur.y)){over=true;clearInterval(tick);const hi=+localStorage.getItem("hz_blk_hi")||0;if(score>hi)localStorage.setItem("hz_blk_hi",score)}upd()}
+function step(){if(over||paused)return;if(!hit(cur.m,cur.x,cur.y+1))cur.y++;else lock();draw()}
+function mv(dx){if(over||paused)return;if(!hit(cur.m,cur.x+dx,cur.y))cur.x+=dx;draw()}
+function turn(){if(over||paused)return;const m=rot(cur.m);for(const k of [0,-1,1,-2,2])if(!hit(m,cur.x+k,cur.y)){cur.m=m;cur.x+=k;break}draw()}
+function drop(){if(over){reset();return}if(paused)return;let d=0;while(!hit(cur.m,cur.x,cur.y+1)){cur.y++;d++}score+=d*2;lock();draw()}
+function cell(ctx,x,y,s,c,a){ctx.globalAlpha=a||1;ctx.fillStyle=c;ctx.fillRect(x*s+1,y*s+1,s-2,s-2);ctx.fillStyle="#ffffff40";ctx.fillRect(x*s+1,y*s+1,s-2,s*.25);ctx.globalAlpha=1}
+function draw(){if(!B)return;g.fillStyle="#081a1d";g.fillRect(0,0,cv.width,cv.height);g.strokeStyle="#ffffff0d";for(let x=0;x<=W;x++){g.beginPath();g.moveTo(x*S,0);g.lineTo(x*S,H*S);g.stroke()}
+ B.forEach((r,y)=>r.forEach((v,x)=>{if(v>=0)cell(g,x,y,S,CL[v])}));let gy=cur.y;while(!hit(cur.m,cur.x,gy+1))gy++;cur.m.forEach((r,ri)=>r.forEach((v,ci)=>{if(v){cell(g,cur.x+ci,gy+ri,S,CL[cur.c],.22);cell(g,cur.x+ci,cur.y+ri,S,CL[cur.c])}}));
+ nx.fillStyle="#081a1d";nx.fillRect(0,0,72,72);const s=16,ox=(72-nxt.m[0].length*s)/2/s,oy=(72-nxt.m.length*s)/2/s;nxt.m.forEach((r,ri)=>r.forEach((v,ci)=>{if(v)cell(nx,ox+ci,oy+ri,s,CL[nxt.c])}));
+ if(over||paused){g.fillStyle="#000a";g.fillRect(0,0,cv.width,cv.height);g.fillStyle="#fff";g.textAlign="center";g.font=`bold ${S}px sans-serif`;g.fillText(over?"Game Over":"⏸",cv.width/2,cv.height/2-S/2);g.font=`${S*.6}px sans-serif`;g.fillText(over?"⤓ = फिर से / again":"",cv.width/2,cv.height/2+S*.6)}}
+function upd(){document.getElementById("sc").textContent=score;document.getElementById("ln").textContent=lines;document.getElementById("lv").textContent=level;document.getElementById("hi").textContent=Math.max(score,+localStorage.getItem("hz_blk_hi")||0)}
+const hold=(id,f)=>{const b=document.getElementById(id);let t;b.addEventListener("pointerdown",e=>{e.preventDefault();f();t=setInterval(f,120);setTimeout(()=>{},0)});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>clearInterval(t)))};
+hold("L",()=>mv(-1));hold("R",()=>mv(1));document.getElementById("T").onpointerdown=e=>{e.preventDefault();turn()};document.getElementById("D").onpointerdown=e=>{e.preventDefault();drop()};
+document.getElementById("pz").onclick=()=>{if(over)return;paused=!paused;draw()};
+let sx,sy,st,moved;cv.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();moved=0},{passive:true});
+cv.addEventListener("touchmove",e=>{e.preventDefault();const t=e.touches[0],dx=t.clientX-sx;if(Math.abs(dx)>S){mv(dx>0?1:-1);sx=t.clientX;moved=1}},{passive:false});
+cv.addEventListener("touchend",e=>{const t=e.changedTouches[0],dy=t.clientY-sy;if(dy>S*2&&Date.now()-st<400)drop();else if(!moved&&Math.abs(dy)<10)turn()});
+addEventListener("keydown",e=>{({ArrowLeft:()=>mv(-1),ArrowRight:()=>mv(1),ArrowUp:turn,ArrowDown:step," ":drop})[e.key]?.()});
+size();reset();draw();
+</script></body></html>

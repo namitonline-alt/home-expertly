@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Homezy Runner</title><link rel="stylesheet" href="common.css">
+<style>#c{display:block;width:100%;touch-action:none;flex:1}body{height:100%}</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🏃 Homezy Runner</h1><span id="hud" style="font-weight:700"></span></header>
+<canvas id="c"></canvas>
+<script>
+const cv=document.getElementById("c"),g=cv.getContext("2d");let Wd,Ht,U;
+function size(){const r=cv.getBoundingClientRect();cv.width=Wd=Math.floor(r.width);cv.height=Ht=Math.floor(innerHeight-r.top);U=Ht/12}addEventListener("resize",()=>{size()});
+let st,pl,plats,coins,thorns,clouds,cam,spd,score,coinN,best=+localStorage.getItem("hz_run_hi")||0,state="ready",lastT=0;
+function reset(){size();pl={x:3*U,y:6*U,vy:0,jumps:0,on:false,blink:0,leg:0};plats=[{x:-2*U,y:9*U,w:16*U}];coins=[];thorns=[];clouds=Array.from({length:6},(_,i)=>({x:i*Wd/5,y:U*(1+Math.random()*3),s:.6+Math.random()*.8}));cam=0;spd=U*6;score=0;coinN=0;gen()}
+function gen(){let last=plats[plats.length-1];while(last.x+last.w<cam+Wd*2){const gap=U*(1.5+Math.random()*Math.min(3.2,1.2+score/800)),w=U*(3+Math.random()*7),y=Math.max(5*U,Math.min(10*U,last.y+(Math.random()-.5)*3*U)),p={x:last.x+last.w+gap,y,w};plats.push(p);
+ const n=Math.floor(w/U/1.4);for(let i=0;i<n;i++)if(Math.random()<.45)coins.push({x:p.x+U*(.8+i*1.4),y:p.y-U*(1.2+(Math.random()<.3?1.6:0)),t:0});
+ if(w>5*U&&Math.random()<Math.min(.75,.25+score/1500))thorns.push({x:p.x+w*(.4+Math.random()*.4),y:p.y});
+ if(Math.random()<.25){const fx=p.x+w*.3;plats.push({x:fx,y:p.y-3.2*U,w:U*2.5,f:1});coins.push({x:fx+U*1.25,y:p.y-4.4*U,t:0});plats.sort((a,b)=>a.x-b.x)}
+ last=plats.filter(q=>!q.f).pop()}
+ plats=plats.filter(p=>p.x+p.w>cam-U*4);coins=coins.filter(c=>c.x>cam-U*2&&!c.got);thorns=thorns.filter(t=>t.x>cam-U*2)}
+function jump(){if(state==="ready"){state="run";return}if(state==="over"){reset();state="run";return}if(pl.jumps<2){pl.vy=-U*(pl.jumps?13:15.5);pl.jumps++;pl.on=false;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
+cv.addEventListener("pointerdown",e=>{e.preventDefault();jump()});addEventListener("keydown",e=>{if(e.key===" "||e.key==="ArrowUp"){e.preventDefault();jump()}});
+function update(dt){if(state!=="run")return;spd=U*(6+Math.min(6,score/250));pl.x+=spd*dt;cam=pl.x-3*U;score+=spd*dt/U;pl.vy+=U*38*dt;const py=pl.y;pl.y+=pl.vy*dt;pl.on=false;pl.leg+=dt*12;
+ for(const p of plats){if(pl.x+U*.35>p.x&&pl.x-U*.35<p.x+p.w&&py<=p.y-U*.5+1&&pl.y>=p.y-U*.5&&pl.vy>=0){pl.y=p.y-U*.5;pl.vy=0;pl.jumps=0;pl.on=true}}
+ for(const c of coins)if(!c.got&&Math.hypot(c.x-pl.x,c.y-pl.y)<U*.75){c.got=1;coinN++;score+=10}
+ for(const t of thorns)if(Math.abs(t.x-pl.x)<U*.55&&pl.y>t.y-U*1.2)die();
+ if(pl.y>Ht+U*2)die();gen()}
+function die(){if(state!=="run")return;state="over";const tot=Math.floor(score);if(tot>best){best=tot;localStorage.setItem("hz_run_hi",best)}try{navigator.vibrate&&navigator.vibrate([80,50,120])}catch(e){}}
+function drawGappu(x,y){const r=U*.5;g.save();g.translate(x,y);const lg=Math.sin(pl.leg)*U*.18*(pl.on?1:.3);g.strokeStyle="#5b3a1e";g.lineWidth=U*.12;g.lineCap="round";g.beginPath();g.moveTo(-r*.3,r*.6);g.lineTo(-r*.3+lg,r*1.05);g.moveTo(r*.3,r*.6);g.lineTo(r*.3-lg,r*1.05);g.stroke();
+ const gr=g.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);gr.addColorStop(0,"#ffd166");gr.addColorStop(1,"#f8961e");g.fillStyle=gr;g.beginPath();g.ellipse(0,0,r,r*1.05,0,0,7);g.fill();
+ g.fillStyle="#2a9d8f";g.beginPath();g.ellipse(r*.15,-r*.9,r*.55,r*.22,-.3,0,7);g.fill();g.fillStyle="#43aa8b";g.beginPath();g.ellipse(r*.55,-r*1.0,r*.3,r*.12,.4,0,7);g.fill();
+ g.fillStyle="#fff";g.beginPath();g.arc(r*.2,-r*.15,r*.24,0,7);g.arc(r*.62,-r*.15,r*.2,0,7);g.fill();g.fillStyle="#222";g.beginPath();g.arc(r*.28,-r*.12,r*.11,0,7);g.arc(r*.68,-r*.12,r*.1,0,7);g.fill();
+ g.strokeStyle="#7a2e0e";g.lineWidth=U*.06;g.beginPath();g.arc(r*.45,r*.25,r*.25,.2,Math.PI-.2);g.stroke();g.fillStyle="#ff6b6b66";g.beginPath();g.arc(-r*.25,r*.15,r*.14,0,7);g.fill();g.restore()}
+function draw(){const sky=g.createLinearGradient(0,0,0,Ht);sky.addColorStop(0,"#8fd3ff");sky.addColorStop(1,"#e0f7ff");g.fillStyle=sky;g.fillRect(0,0,Wd,Ht);
+ g.fillStyle="#ffe066";g.beginPath();g.arc(Wd-U*1.5,U*1.5,U*.8,0,7);g.fill();
+ clouds.forEach(c=>{let x=((c.x-cam*.2)%(Wd+4*U)+Wd+4*U)%(Wd+4*U)-2*U;g.fillStyle="#ffffffcc";g.beginPath();g.ellipse(x,c.y,U*1.2*c.s,U*.5*c.s,0,0,7);g.ellipse(x+U*.7*c.s,c.y-U*.25*c.s,U*.8*c.s,U*.5*c.s,0,0,7);g.fill()});
+ g.fillStyle="#a7d7a1";for(let i=-1;i<6;i++){const x=i*Wd/4-(cam*.4)%(Wd/4);g.beginPath();g.moveTo(x,Ht);g.quadraticCurveTo(x+Wd/8,Ht-U*4,x+Wd/4,Ht);g.fill()}
+ g.save();g.translate(-cam,0);
+ plats.forEach(p=>{g.fillStyle="#8d5a2b";g.fillRect(p.x,p.y,p.w,p.f?U*.5:Ht-p.y);g.fillStyle="#57cc99";g.fillRect(p.x,p.y-U*.12,p.w,U*.35);g.fillStyle="#38a3a5";for(let x=p.x+U*.3;x<p.x+p.w;x+=U*.8){g.beginPath();g.arc(x,p.y-U*.1,U*.14,Math.PI,0);g.fill()}});
+ thorns.forEach(t=>{g.fillStyle="#6a4c93";for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(t.x+i*U*.35-U*.25,t.y);g.lineTo(t.x+i*U*.35,t.y-U*.8);g.lineTo(t.x+i*U*.35+U*.25,t.y);g.fill()}});
+ coins.forEach(c=>{if(c.got)return;c.t+=.05;const w=Math.abs(Math.cos(c.t))*U*.32+U*.06;g.fillStyle="#f9c74f";g.beginPath();g.ellipse(c.x,c.y,w,U*.32,0,0,7);g.fill();g.strokeStyle="#f3722c";g.lineWidth=2;g.stroke()});
+ drawGappu(pl.x,pl.y);g.restore();
+ document.getElementById("hud").textContent=`🪙${coinN} · ${Math.floor(score)} m · 🏆${best}`;
+ if(state!=="run"){g.fillStyle="#0007";g.fillRect(0,0,Wd,Ht);g.fillStyle="#fff";g.textAlign="center";g.font=`bold ${U*.8}px sans-serif`;g.fillText(state==="ready"?"🏃 Homezy Runner":"Oops! "+Math.floor(score)+" m",Wd/2,Ht/2-U);g.font=`${U*.45}px sans-serif`;g.fillText(state==="ready"?"टैप = कूदो (दो बार टैप = डबल जंप)":"टैप करें — फिर से खेलें",Wd/2,Ht/2);g.fillText(state==="ready"?"Tap to jump · tap twice for a double jump":"Tap to play again",Wd/2,Ht/2+U*.7)}}
+function loop(t){const dt=Math.min(.033,(t-lastT)/1000||0);lastT=t;update(dt);draw();requestAnimationFrame(loop)}
+reset();requestAnimationFrame(loop);
+</script></body></html>
