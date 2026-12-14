@@ -1363,11 +1363,14 @@ document.addEventListener("submit",e=>{const f=e.target;if(f.id==="sf")return;e.
 document.addEventListener("submit",e=>{if(e.target.id==="fCk"){e.preventDefault();const t=document.getElementById("iCk").value.trim();if(t){voiceList(t);document.getElementById("iCk").value=""}return}if(e.target.id==="fCkAdd"){e.preventDefault();const t=document.getElementById("iCkAdd").value.trim(),g=VCAT()[CG];if(t&&g){const cur=ckCustom(g);if(!cur.some(x=>norm(x)===norm(t)))put("prefs",{id:"ck_"+g[2],v:[...cur,t]});put("items",{id:uid(),list:g[0],name:t,by:ME,ts:Date.now()});toast("➕ "+t)}return}});
 document.addEventListener("submit",e=>{if(e.target.id!=="fRev")return;e.preventDefault();const t=document.getElementById("iRev").value.trim();if(!STARS&&!t&&!REVIMG){toast(X("पहले ⭐ चुनें","Pick stars first"));return}put("reviews",{id:uid(),by:ME,stars:STARS||0,text:t,ts:Date.now(),...(REVIMG?{img:REVIMG}:{})});REVT="";REVIMG="";STARS=0;render();toast(X("धन्यवाद 🙏 आपका review मिल गया","Thank you 🙏 review received"))});
 const h0=location.hash.slice(1).split("~")[0];if(VIEWS[h0])VIEW=h0;if(/~/.test(location.hash))history.replaceState(null,"","#"+(h0||"home"));
+/* no autocorrect: phone keyboards were changing words like dal/atta */
+function noAC(root){(root||document).querySelectorAll("input:not([data-ac]),textarea:not([data-ac])").forEach(e=>{e.dataset.ac=1;if(/^(file|checkbox|radio|range|color|date|time|number|hidden)$/.test(e.type))return;e.setAttribute("autocorrect","off");e.setAttribute("spellcheck","false");if(!e.getAttribute("autocomplete"))e.setAttribute("autocomplete","off");if(!e.getAttribute("autocapitalize"))e.setAttribute("autocapitalize","off");e.setAttribute("data-gramm","false")})}
+noAC();new MutationObserver(()=>noAC()).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTML&&!SKIPOBS&&HS().includes("~s"))history.back()}).observe(document.getElementById("ov"),{childList:true});
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.15-x";
+const APPV="2026.12.15-y";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
