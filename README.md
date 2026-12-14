@@ -1,4 +1,4 @@
-# Home Expertly
+# Homezy
 Household app (PWA) for the whole family and home team: lists by voice, medicines, bills (family only), team accounts (family only), gate log, SOS with location, chat, recipes. Hindi + English.
 
 - Static files: `index.html`, `sw.js`, `manifest.json`, icons. No build step.
