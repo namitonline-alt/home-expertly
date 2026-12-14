@@ -236,7 +236,7 @@ let QAQ=null;function speak(s){s=tx(s);if(QAQ){showQA(QAQ,s);QAQ=null}s=s.replac
 let tt,VACT=0;function toast(s){clearTimeout(tt);if(TALK()||Date.now()-VACT<6000)speak(String(s).replace(/[^\p{L}\p{N}\s₹,.]/gu," "));document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=s;document.body.appendChild(d);tt=setTimeout(()=>d.remove(),2600)}
 
 /* ---------- people & access ---------- */
-let ME=SESS?SESS.me:null,PINBUF="",PICK=null;
+let ME=SESS?SESS.me:null,PINBUF="",PICK=null;try{if(!ME)PICK=sessionStorage.getItem("hx_pick")||null}catch(e){}
 const per=id=>S.people.find(p=>p.id===id)||{name:id||"?"};
 const pn=id=>nmL(per(id));
 const isFam=()=>!!(ME&&per(ME).fam),isAdm=()=>!!(ME&&per(ME).adm),admNames=()=>S.people.filter(x=>x.adm).map(nmL).join(", ");
@@ -1261,10 +1261,10 @@ document.addEventListener("click",e=>{
  if(d.bg){try{localStorage.setItem("hx3_bg",d.bg)}catch(x){}applyBg(d.bg);render();return}
  if(d.mode){try{localStorage.setItem("hx3_mode",d.mode)}catch(x){}applyMode(d.mode);render();return}
  if(d.theme){try{localStorage.setItem("hx3_theme",d.theme)}catch(x){}applyTheme(d.theme);render();return}
- if(d.pick){PICK=d.pick;PINBUF="";render();return}
- if(d.k!==undefined){if(d.k==="✕"){PICK=null;PINBUF=""}else if(d.k==="←")PINBUF=PINBUF.slice(0,-1);else if(PINBUF.length<4)PINBUF+=d.k;
+ if(d.pick){PICK=d.pick;PINBUF="";try{sessionStorage.setItem("hx_pick",PICK)}catch(e){}render();return}
+ if(d.k!==undefined){if(d.k==="✕"){PICK=null;PINBUF="";try{sessionStorage.removeItem("hx_pick")}catch(e){}}else if(d.k==="←")PINBUF=PINBUF.slice(0,-1);else if(PINBUF.length<4)PINBUF+=d.k;
   if(PINBUF.length===4){const pin=PINBUF;PINBUF="";rpc("hx_login",{p_code:HCODE,p_member:PICK,p_pin:pin}).then(res=>{if(!res||res.error)throw new Error(res&&res.error==="code"?"home code":res&&res.error||"pin");if(UNB_ASK){UNB_ASK=false;rpc("hx_logout",{p_token:res.token}).catch(()=>{});DEVU=null;ls.set("devuser",null);UNBIND=true;PICK=null;render();toast(X("✔ फ़ोन खाली हो गया","✔ Phone released"));return}
-  DEVU=res.member;ls.set("devuser",DEVU);UNBIND=false;SESS={token:res.token,me:res.member};ls.set("sess",SESS);ME=res.member;PICK=null;VIEW="home";setTimeout(()=>savePushSub(false),1500);loadHome();SINCE="1970-01-01T00:00:00Z";pull().then(render);flush()}).catch(e=>{toast(/lock/i.test(e.message)?X("बहुत बार गलत PIN — 5 मिनट बाद कोशिश करें","Too many tries — wait 5 minutes"):/internet|fetch/i.test(e.message)?X("इंटरनेट नहीं है","No internet"):X("PIN गलत है","Wrong PIN"));render()})}render();return}
+  DEVU=res.member;ls.set("devuser",DEVU);UNBIND=false;SESS={token:res.token,me:res.member};ls.set("sess",SESS);ME=res.member;PICK=null;try{sessionStorage.removeItem("hx_pick")}catch(e){}VIEW="home";setTimeout(()=>savePushSub(false),1500);loadHome();SINCE="1970-01-01T00:00:00Z";pull().then(render);flush()}).catch(e=>{toast(/lock/i.test(e.message)?X("बहुत बार गलत PIN — 5 मिनट बाद कोशिश करें","Too many tries — wait 5 minutes"):/internet|fetch/i.test(e.message)?X("इंटरनेट नहीं है","No internet"):X("PIN गलत है","Wrong PIN"));render()})}render();return}
  if(d.go){if(Date.now()-TNOCLICK<400&&e.target.closest("#htiles"))return;go(d.go);return}
  if(d.list){LIST=d.list;render();return}
  if(d.cg!==undefined){CG=Number(d.cg);render();scrollTo(0,0);return}
@@ -1367,9 +1367,9 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.15-w";
+const APPV="2026.12.15-x";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
 (function(){let y0=null,dy=0;const ind=document.createElement("div");ind.id="ptr";ind.style.cssText="position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:50;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .15s";document.body.appendChild(ind);
  const busy=()=>document.getElementById("ov")&&document.getElementById("ov").innerHTML.trim();
