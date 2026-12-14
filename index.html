@@ -29,7 +29,7 @@ main{padding:18px 16px 112px}
 h2{font-family:"Noto Serif Devanagari",Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:2px 0 6px}
 h3{font-size:15px;font-weight:600;color:var(--mut);margin:22px 0 8px}
 .lead{color:var(--mut);margin:0 0 14px;font-size:16px}
-.fab{position:fixed;right:12px;bottom:84px;z-index:7;display:flex;flex-direction:column;gap:10px}.fab button{width:56px;height:56px;border-radius:50%;border:0;font-size:26px;background:var(--pri);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.fab button.g{background:var(--bg);color:var(--pri);border:1px solid var(--pri);width:46px;height:46px;font-size:20px;align-self:flex-end}.fab button.live{background:#e53935;animation:pl 1s infinite}@keyframes pl{50%{transform:scale(1.1)}}.tut{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}.tut .bx{background:var(--bg);border-radius:22px 22px 0 0;padding:22px 18px 28px;max-width:560px;width:100%}
+.fab{position:fixed;right:12px;bottom:84px;z-index:7;display:flex;flex-direction:column;gap:10px}.fab button{width:56px;height:56px;border-radius:50%;border:0;font-size:26px;background:var(--pri);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.fab button.g{background:var(--bg);color:var(--pri);border:1px solid var(--pri);width:46px;height:46px;font-size:20px;align-self:flex-end}.fab .fl{font-size:13px;font-weight:700;text-align:center;color:var(--pri);background:var(--bg);border-radius:10px;padding:1px 4px;margin-top:-6px}.fab button{width:64px;height:64px;font-size:30px}.fab button.live{background:#e53935;animation:pl 1s infinite}@keyframes pl{50%{transform:scale(1.1)}}.qa{position:fixed;left:12px;right:80px;bottom:84px;z-index:8;display:flex;flex-direction:column;gap:8px;max-width:480px}.qa div{padding:12px 14px;border-radius:18px;font-size:18px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18)}.qa .q{align-self:flex-end;background:var(--pri2);color:var(--ink,#222);border-bottom-right-radius:4px}.qa .a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}.tut{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}.tut .bx{background:var(--bg);border-radius:22px 22px 0 0;padding:22px 18px 28px;max-width:560px;width:100%}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;z-index:6;pointer-events:none}
 nav .in{pointer-events:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;width:100%;background:var(--bg);border-top:1px solid var(--line)}
 nav button{display:flex;flex-direction:column;align-items:center;padding:8px 2px 10px;font-size:13px;font-weight:600;color:var(--mut)}
@@ -134,7 +134,7 @@ html[data-th="sprezza"]{--pri:light-dark(#0C2B22,#9cc5b6);--pri2:light-dark(#e6e
 <main id="main"><p>लोड हो रहा है… / Loading…</p></main>
 </div>
 <nav><div class="in" id="nav"></div></nav>
-<div id="ov"></div><div id="drw"></div><div class="fab" id="fab"></div><div id="tut"></div>
+<div id="ov"></div><div id="drw"></div><div class="fab" id="fab"></div><div class="qa" id="qa"></div><div id="tut"></div>
 <script>
 {
 let L=(()=>{try{return localStorage.getItem("hx3_lang")||"hi"}catch(e){return"hi"}})();
@@ -231,7 +231,7 @@ const edB=(c,d)=>canEd(d)&&EF[c]&&!(c==="notes"&&d.kind==="place")?`<button clas
 const delB=(c,d)=>c==="items"||canEd(d)?`<button class="sm" data-del="${c}:${d.id}" aria-label="delete">🗑️</button>`:"";
 function del(c,id){S[c]=S[c].filter(x=>x.id!==id);persist();render();push({c,id,del:true})}
 addEventListener("online",()=>{flush();pull();render()});addEventListener("offline",render);
-function speak(s){s=tx(s);try{const u=new SpeechSynthesisUtterance(s);u.lang=LOC();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let QAQ=null;function speak(s){s=tx(s);if(QAQ){showQA(QAQ,s);QAQ=null}s=s.replace(/\p{Extended_Pictographic}\uFE0F?/gu," ");try{const u=new SpeechSynthesisUtterance(s);u.lang=LOC();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 let tt;function toast(s){clearTimeout(tt);if(TALK())speak(String(s).replace(/[^\p{L}\p{N}\s₹,.]/gu," "));document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=s;document.body.appendChild(d);tt=setTimeout(()=>d.remove(),2600)}
 
 /* ---------- people & access ---------- */
@@ -316,7 +316,7 @@ function voiceList(text,list){
   if(hits.length){hits.forEach(i=>{put("items",{...i,done:true,doneBy:ME,doneTs:Date.now()});bumpStock(i.name)});const s=hits.map(i=>i.name).join(", ")+" — "+X("आ गया","got it");toast("✔ "+s);speak(s);return}}
  const parts=tx.replace(DONE,"").replace(FILL," ").split(/,|\s+और\s+|\s+and\s+|\s+aur\s+/).map(s=>s.replace(/\s+/g," ").trim()).filter(s=>s.length>1);
  const add=[];for(const p of parts){if(S.items.some(i=>!i.done&&norm(i.name)===p))continue;const l=list||(icon(p)==="💊"?"m":/सर्फ|साबुन|हार्पिक|फिनाइल|detergent|soap|tissue|टिशू|कचरा|bulb|बल्ब/i.test(p)?"h":"g");put("items",{id:uid(),list:l,name:p,by:ME,ts:Date.now()});add.push(p)}
- if(add.length){const s=add.join(", ")+" — "+X("जुड़ गया","added");toast("➕ "+s);speak(s)}
+ if(add.length){const s=add.join(", ")+" — "+X("जुड़ गया","added");toast("➕ "+s);speak(s)}else if(parts.length)speak(parts.join(", ")+" — "+X("पहले से लिस्ट में है","already on the list"))
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 function mic(target){
@@ -332,7 +332,7 @@ function finalText(txt){
  if(onFinal==="list")voiceList(txt,LIST);
  if(onFinal==="home")voiceList(txt);
  if(onFinal==="easy")easyVoice(txt);
- if(onFinal==="gv"){toast("🎤 "+txt);gVoice(txt)}
+ if(onFinal==="gv")gVoice(txt);
  if(onFinal==="rev"){const e=document.getElementById("iRev");REVT=((e?e.value:REVT)+" "+txt).trim();if(e)e.value=REVT}
  if(onFinal==="fix")put("fixes",{id:uid(),name:txt,by:ME,ts:Date.now(),status:"open"});
  if(onFinal==="yt"){const u=ytQ(txt);if(!window.open(u,"_blank"))location.href=u;return}if(onFinal==="chat")put("chat",{id:uid(),by:ME,text:txt,ts:Date.now(),...(CHATTO?{to:CHATTO}:{})});
@@ -527,16 +527,20 @@ function vEasy(){const md=medsNow();return`<div class="hello">${av(pn(ME))}<div>
  <button class="btn g" data-easy="0" style="width:100%;margin-top:16px">${X("पूरा ऐप दिखाएँ","Show full app")}</button>`}
 const GVN=()=>[[/दवा|medicine|गोली/i,"meds"],[/गाड़ी|गाडी|कार|स्कूटर|बाइक|vehicle|car|bike|puc|पीयूसी/i,"veh"],[/लिस्ट|सामान|लाना|list|grocery|shopping/i,"list"],[/रेसिपी|recipe|कैसे बना|how ?to/i,"howto"],[/खाना|मेन्यू|menu|meal|नाश्ता|breakfast|lunch|dinner/i,"tasks"],[/काम|job|task/i,"tasks"],[/कहाँ रखा|where kept/i,"place"],[/गेट|gate|मेहमान|guest/i,"gate"],[/बात|चैट|chat|मैसेज/i,"chat"],[/कैलेंडर|calendar|तारीख/i,"cal"],[/रिपेयर|मरम्मत|repair|खराब/i,"fix"],[/फ़ोन|फोन|call|कॉल/i,"call"],[/बाहर.*खाना|restaurant|रेस्टोरेंट|eat out/i,"food"],[/सफ़र|उबर|uber|ride|टैक्सी/i,"ride"],[/हिसाब|account|पगार/i,"myacc"],[/घर|होम|home/i,"home"]];
 function readPage(){const m=document.getElementById("main");if(!m)return;const t=(m.innerText||m.textContent).replace(/\p{Extended_Pictographic}\uFE0F?|[‹›✕↻⚠]/gu," ").replace(/\s*\n\s*/g,". ").replace(/\s+/g," ").trim().slice(0,900);speak(t||X("यह पेज खाली है","This page is empty"))}
-function gVoice(t){const n=norm(t);
- if(/वापस|पीछे|back/i.test(t)){history.back();return}
- if(/पढ़|सुना|read/i.test(t)&&/पेज|page|यह|ये|इसे|this/i.test(t)){readPage();return}
- if(/कहाँ|कहां|where/i.test(t)&&!/कहाँ रखा (है )?(खोलो|दिखाओ)/i.test(t)){const ws=n.split(/\s+/).filter(w=>w.length>1&&!/कहाँ|कहां|है|where|is|the|my|मेरी|मेरा|रखी|रखा|रखे/.test(w)),hit=S.notes.filter(x=>x.kind==="place").find(x=>ws.some(w=>norm(plItem(x)).includes(w)));if(hit){speak(tx(plItem(hit))+" — "+tx(plLoc(hit)));return}}
+let QAT=0;function showQA(q,a){const el=document.getElementById("qa");if(!el)return;el.innerHTML=`<div class="q">🗣️ ${esc(q)}</div><div class="a">🔊 ${esc(a)}</div>`;clearTimeout(QAT);QAT=setTimeout(()=>el.innerHTML="",9000);el.onclick=()=>{el.innerHTML=""}}
+function gVoice(t){const n=norm(t);QAQ=t;
+ if(/खाना|खाने|नाश्ता|लंच|डिनर|मेन्यू|menu|breakfast|lunch|dinner|बना/i.test(t)&&/क्या|कौन|what|आज|today|कल/i.test(t)){const day=/कल|tomorrow/i.test(t)?ymd(new Date(Date.now()+864e5)):TODAY,m=S.meals.filter(x=>x.date===day&&x.dishes);speak(m.length?m.map(x=>{const k=(MEALS.find(z=>z[0]===String(x.id).split("_")[1])||[,,"",""]);return X(k[2],k[3])+": "+tx(x.dishes)+(x.cook?" ("+pn(x.cook)+")":"")}).join(". "):X("अभी मेन्यू नहीं बना है","No menu planned yet"));return}
+ if(/मेहमान|कौन आया|guest|who came/i.test(t)){const g=S.guests.filter(x=>ymd(new Date(x.in))===TODAY);speak(g.length?X("आज आए: ","Came today: ")+g.map(x=>tx(x.name)).join(", "):X("आज कोई मेहमान नहीं आया","No guests today"));return}
+ if(/टाइम|समय|बजे|time|तारीख|date|दिन/i.test(t)&&/क्या|कितन|what|आज/i.test(t)&&!/काम|job/i.test(t)){speak(new Date().toLocaleString(LOC(),{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}));return}
+ if(/वापस|पीछे|back/i.test(t)){speak(X("वापस जा रहे हैं","Going back"));history.back();return}
+ if(/कहाँ|कहां|where/i.test(t)&&!/कहाँ रखा (है )?(खोलो|दिखाओ)/i.test(t)){const ws=n.split(/\s+/).filter(w=>w.length>1&&!/कहाँ|कहां|है|where|is|the|my|मेरी|मेरा|रखी|रखा|रखे/.test(w)),hit=S.notes.filter(x=>x.kind==="place").find(x=>ws.some(w=>norm(plItem(x)).includes(w)));if(hit){speak(tx(plItem(hit))+" — "+tx(plLoc(hit)));return}if(ws.length&&!/गाड़ी|puc|दवा/i.test(t)){speak(X("यह कहाँ रखा है, अभी लिखा नहीं है","Not written down yet where this is kept"));return}}
  if(/puc|पीयूसी|बीमा|insurance|सर्विस|service|emi|challan|चालान/i.test(t)&&/कब|when|बाकी|due|कितन/i.test(t)){const d=vehDue();speak(d.length?d.map(([v,w,l])=>v.name+": "+w+(l>0?" "+l+" "+X("दिन में","days"):"")).join(". "):X("गाड़ियों का सब ठीक है, कुछ बाकी नहीं","All vehicles are fine, nothing due"));go("veh");return}
  const p=S.people.find(x=>n.includes(norm(x.name))||(x.en&&n.includes(norm(x.en))));
- if(p&&!/फ़ोन|फोन|call|कॉल|लाना|जोड़/i.test(t)){WHO=p.id;go("who");speak(pn(p.id));return}
- if(/खोलो|दिखाओ|open|show|जाओ|चलो|go to|पर ले/i.test(t)||t.trim().split(/\s+/).length<=2){const h=GVN().find(([r])=>r.test(t));if(h&&VIEWS[h[1]]&&!(FAMV.includes(h[1])&&!isFam())&&!(h[1]==="myacc"&&!myTeam())){go(h[1]);setTimeout(()=>speak((TILES()[h[1]]||[,""])[1]||""),150);return}}
- easyVoice(t)}
-const TUT=()=>[["🏠",X("नमस्ते! यह आपके घर का ऐप है। ऊपर नाम की पट्टी में घर के सब लोग हैं। किसी के नाम पर दबाएँ तो उनके काम, दवाई और बातें दिखेंगी।","Welcome! This is your home's app. The name strip on top shows everyone. Tap a name to see their jobs, medicines and chats.")],["🎤",X("नीचे दाएँ लाल-नीला 🎤 बटन हर पेज पर है। दबाकर बोलिए, जैसे: दवाई खोलो, दूध जोड़ो, चाबी कहाँ है, PUC कब है, वापस जाओ।","The 🎤 button at the bottom right is on every page. Tap and say things like: open medicines, add milk, where is the key, when is PUC, go back.")],["🔊",X("🔊 बटन दबाएँ तो पूरा पेज बोलकर सुनाया जाएगा। पढ़ना ज़रूरी नहीं।","Tap 🔊 and the whole page is read aloud. No reading needed.")],["🛒",X("घर के बड़े बटन: काम सौंपें, सामान जोड़ें, दवाई, गाड़ियाँ। लाना है वाली लिस्ट में कोई भी चीज़ जोड़ या हटा सकता है।","Big home buttons: assign jobs, add items, medicines, vehicles. Anyone can add or remove items on the To buy list.")],["✏️",X("जो आपने लिखा है उसे सिर्फ़ आप ✏️ बदल या 🗑️ हटा सकते हैं। हटाई चीज़ 30 दिन तक ☰ में वापस मिल जाती है।","Only you can ✏️ edit or 🗑️ delete what you wrote. Deleted things can be restored from ☰ for 30 days.")],["☰",X("☰ मेनू में सब कुछ है। यह गाइड फिर से देखनी हो तो ☰ › 📘 ऐप कैसे चलाएँ।","Everything is in the ☰ menu. To see this guide again: ☰ › 📘 How to use the app.")]];
+ if(p&&!/फ़ोन|फोन|call|कॉल|लाना|जोड़/i.test(t)){WHO=p.id;go("who");const tk=S.tasks.filter(x=>x.to===p.id&&!tDone(x,TODAY));speak(pn(p.id)+": "+(tk.length?X("आज के काम: ","today's jobs: ")+tk.map(x=>tT(x)).join(", "):X("आज कोई काम बाकी नहीं","no jobs left today")));return}
+ if(/खोलो|दिखाओ|open|show|जाओ|चलो|go to|पर ले/i.test(t)||t.trim().split(/\s+/).length<=2){const h=GVN().find(([r])=>r.test(t));if(h&&VIEWS[h[1]]&&!(FAMV.includes(h[1])&&!isFam())&&!(h[1]==="myacc"&&!myTeam())){go(h[1]);speak(X("खोला","Opened")+": "+((TILES()[h[1]]||[,""])[1]||""));return}}
+ if(/फ़ोन|फोन|call|कॉल|बात|काम|job|task|दवा|medicine|लिस्ट|list|मदद|बचाओ|help|sos|जोड़|add|चाहिए|लाना|ले आना|मंगा|आ गया|आ गई|खरीद/i.test(t)){easyVoice(t);if(QAQ){QAQ=null}return}
+ speak(X("माफ़ कीजिए, समझ नहीं आया। ऐसे पूछिए: आज क्या काम है? चाबी कहाँ है? दूध जोड़ो।","Sorry, I didn't get that. Try: what are today's jobs? where is the key? add milk."))}
+const TUT=()=>[["🏠",X("नमस्ते! यह आपके घर का ऐप है। ऊपर नाम की पट्टी में घर के सब लोग हैं। किसी के नाम पर दबाएँ तो उनके काम, दवाई और बातें दिखेंगी।","Welcome! This is your home's app. The name strip on top shows everyone. Tap a name to see their jobs, medicines and chats.")],["🎤",X("नीचे दाएँ 🎤 बटन हर पेज पर है। दबाकर पूछिए, जैसे: आज क्या काम है, आज खाने में क्या है, चाबी कहाँ है, PUC कब है, दूध जोड़ो, वापस जाओ।","The 🎤 button at the bottom right is on every page. Tap and ask things like: what are today's jobs, what's for dinner, where is the key, when is PUC, add milk, go back.")],["💬",X("आप सवाल पूछिए, ऐप छोटा सा जवाब बोलकर देगा और स्क्रीन पर भी लिखेगा। हर चीज़ के पास छोटा 🔊 दबाएँ तो सिर्फ़ वही चीज़ सुनाई जाएगी।","Ask a question and the app answers briefly, aloud and on screen. Tap the small 🔊 next to any item to hear just that item.")],["🛒",X("घर के बड़े बटन: काम सौंपें, सामान जोड़ें, दवाई, गाड़ियाँ। लाना है वाली लिस्ट में कोई भी चीज़ जोड़ या हटा सकता है।","Big home buttons: assign jobs, add items, medicines, vehicles. Anyone can add or remove items on the To buy list.")],["✏️",X("जो आपने लिखा है उसे सिर्फ़ आप ✏️ बदल या 🗑️ हटा सकते हैं। हटाई चीज़ 30 दिन तक ☰ में वापस मिल जाती है।","Only you can ✏️ edit or 🗑️ delete what you wrote. Deleted things can be restored from ☰ for 30 days.")],["☰",X("☰ मेनू में सब कुछ है। यह गाइड फिर से देखनी हो तो ☰ › 📘 ऐप कैसे चलाएँ।","Everything is in the ☰ menu. To see this guide again: ☰ › 📘 How to use the app.")]];
 function tutorial(i){const T=TUT(),el=document.getElementById("tut");if(!el)return;if(i>=T.length){el.innerHTML="";ls.set("tut",1);speechSynthesis&&speechSynthesis.cancel();return}const [ic,tx1]=T[i];el.innerHTML=`<div class="tut"><div class="bx"><div style="font-size:46px;text-align:center">${ic}</div><p style="font-size:19px;line-height:1.5">${esc(tx1)}</p><p class="lead" style="text-align:center">${i+1} / ${T.length}</p><div class="btns"><button class="btn g" data-tut="${T.length}">${X("छोड़ें","Skip")}</button><button class="btn g" data-tutsay="${i}">🔊 ${X("फिर सुनाओ","Say again")}</button><button class="btn" data-tut="${i+1}" style="flex:1">${i+1<T.length?X("आगे ›","Next ›"):X("समझ गया ✔","Got it ✔")}</button></div></div></div>`;speak(tx1)}
 function easyVoice(t){const n=norm(t);const p=S.people.find(x=>x.id!==ME&&(n.includes(norm(x.name))||(x.en&&n.includes(norm(x.en)))));
  if(p&&/फ़ोन|फोन|call|कॉल|बात/i.test(t)){if(p.phone){speak(pn(p.id)+" "+X("को फ़ोन लगा रहे हैं","calling"));location.href="tel:+"+waNum(p.phone)}else speak(X(pn(p.id)+" का नंबर नहीं डला है","No number saved for "+pn(p.id)));return}
@@ -805,7 +809,8 @@ function render(){
  m.innerHTML=(VIEW!=="home"&&VIEW!=="person"&&!((VIEW==="howto"||VIEW==="veh")&&OPEN)?`<button class="backb" data-back>‹ ${X("वापस","Back")}</button>`:"")+VIEWS[VIEW]();
  nav.innerHTML=[["home","🏠",X("घर","Home")],["list","🛒",X("लाना है","To buy")],["chat","💬",X("बातें","Chat")],["call","📞",X("कॉल","Call")],["more","✨",X("और","More")]].map(([v,e,l])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i">${e}</span>${l}</button>`).join("");
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus()}}
- const fb=document.getElementById("fab");if(fb)fb.innerHTML=VIEW==="home"&&EASY()?"":`<button class="g" data-readpg aria-label="${X("पेज पढ़कर सुनाओ","Read this page aloud")}">🔊</button><button class="${listening&&onFinal==="gv"?"live":""}" data-mic="gv" aria-label="${X("बोलकर चलाएँ","Speak a command")}">🎤</button>`;
+ const fb=document.getElementById("fab");if(fb)fb.innerHTML=VIEW==="home"&&EASY()?"":`<button class="${listening&&onFinal==="gv"?"live":""}" data-mic="gv" aria-label="${X("बोलकर चलाएँ","Speak a command")}">🎤</button><span class="fl">${listening&&onFinal==="gv"?X("सुन रहा हूँ","Listening"):X("पूछें","Ask")}</span>`;
+ if(listening&&onFinal==="gv"){const q=document.getElementById("qa");if(q){clearTimeout(QAT);q.innerHTML=`<div class="a">🎤 ${X("सुन रहा हूँ… पूछिए","Listening… ask now")}${heardTxt?`<br><b>${esc(heardTxt)}</b>`:""}</div>`}}
  if(ME&&!ls.get("tut",0)&&!document.getElementById("tut").innerHTML)setTimeout(()=>tutorial(0),600);
 }
 let NAVING=false,SKIPOBS=false,NAVN=0;const HS=()=>location.hash.slice(1);
@@ -1111,7 +1116,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.14-a";
+const APPV="2026.12.14-b";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
