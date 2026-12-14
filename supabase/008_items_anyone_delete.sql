@@ -1,0 +1,6 @@
+-- 2026-12-14 (namit): only the person who wrote an entry can delete it,
+-- except the shopping list (items), where anyone in the home can delete.
+-- Change inside hx_push delete check:
+--   before: if owner is not null and owner<>s.mid and not (c in ('items','tasks','meals') and myadm) then skip
+--   after:  if owner is not null and owner<>s.mid and c<>'items' then skip
+-- Applied as migration home_expertly_items_anyone_delete (function body rewritten via replace()).

@@ -1,0 +1,3 @@
+-- 2026-12-14: medicines + health reports open to everyone (bill photos stay family-only);
+-- main household head (hx_members.adm) receives every private chat and personal note.
+-- See migration home_expertly_common_and_head_view (applied).
