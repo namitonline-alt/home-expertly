@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07181f"><title>Memory Match · Homezy</title><link rel="stylesheet" href="common.css">
+<style>
+.opt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 10px 0}
+.opt button{padding:8px 12px;font-size:14px}
+#info{display:flex;gap:8px;justify-content:center;margin:10px 6px 4px;flex-wrap:wrap}
+.pill.turn{background:linear-gradient(180deg,#ffd23f,#ffb703);color:#2a1a00}
+#bd{display:grid;gap:10px;margin:10px auto 16px;perspective:900px}
+.cd{position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.cd.f,.cd.m{transform:rotateY(180deg)}
+.cd>div{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.bk{background:radial-gradient(circle at 30% 25%,#ffffff40,transparent 40%),linear-gradient(145deg,#2fb3a5,#1b6f80);box-shadow:0 6px 0 #0f4a55,0 10px 18px #0005;border:2px solid #ffffff30}
+.bk::after{content:"";position:absolute;inset:10px;border-radius:10px;border:2px dashed #ffffff40;background:repeating-linear-gradient(45deg,#ffffff0d 0 6px,transparent 6px 12px)}
+.bk span{font-size:26px;opacity:.9;z-index:1}
+.fr{transform:rotateY(180deg);background:linear-gradient(180deg,#fffdf6,#f1ead8);box-shadow:0 6px 0 #c9bfa5,0 10px 18px #0004}
+.cd.m .fr{background:linear-gradient(180deg,#e6fff9,#bff2e8);box-shadow:0 6px 0 #6fcfbf,0 0 0 3px #3ee0cf}
+.cd.m{animation:win .5s .3s}
+@keyframes win{50%{transform:rotateY(180deg) scale(1.1)}}
+</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🃏 Memory Match</h1><button id="snd">🔊</button></header>
+<div class="opt" id="o1"></div><div class="opt" id="o2"></div><div class="opt" id="o3"></div>
+<div id="info"></div>
+<div id="bd"></div>
+<p class="muted" style="text-align:center;margin:0 14px 24px;max-width:520px">दो कार्ड पलटें, एक जैसे हों तो जोड़ी आपकी! याद रखिए कौन-सा कार्ड कहाँ था। · Flip two cards; matching pairs stay open. Remember where each card was.</p>
+<script src="fx.js"></script>
+<script>
+const $=id=>document.getElementById(id);FX.sndBtn($("snd"));
+const SETS={fruit:["🥭","🍎","🍌","🍇","🍉","🍍","🍒","🥥","🍐","🍊","🍓","🥝"],animal:["🐘","🦚","🐅","🐒","🐄","🐪","🦜","🐢","🐇","🐟","🐓","🦋"],home:["🫖","🪔","🛏️","🧹","🔑","🕰️","📻","🪴","🧺","☂️","🧸","🎁"]};
+const SIZES=[[6,4,"आसान · Easy"],[8,4,"मध्यम · Medium"],[10,4,"मुश्किल · Hard"],[12,4,"मास्टर · Master"]];
+let st=JSON.parse(localStorage.getItem("hz_mem")||'{"s":0,"t":"fruit","p":1}'),cards,open,lock,moves,score,turn,t0,done;
+function opts(){const B=(id,list,key)=>{$(id).innerHTML=list.map(([v,l])=>`<button class="btn ${st[key]===v?"on":"g"}" data-v="${v}">${l}</button>`).join("");$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{FX.S.tap();st[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;localStorage.setItem("hz_mem",JSON.stringify(st));opts();start()})};
+ B("o1",SIZES.map((s,i)=>[i,s[2]]),"s");B("o2",[["fruit","🥭 फल · Fruits"],["animal","🐘 जानवर · Animals"],["home","🪔 घर · Home"]],"t");B("o3",[[1,"👤 1 खिलाड़ी · 1 player"],[2,"👥 2 खिलाड़ी · 2 players"]],"p")}
+function start(){const [n,cols]=SIZES[st.s];const pick=SETS[st.t].slice().sort(()=>Math.random()-.5).slice(0,n);cards=[...pick,...pick].sort(()=>Math.random()-.5).map(e=>({e,m:0}));open=[];lock=0;moves=0;score=[0,0];turn=0;t0=0;done=0;
+ const rows=Math.ceil(cards.length/cols),gap=10,w=Math.min(innerWidth-24,520),cw=Math.floor((w-gap*(cols-1))/cols),ch=Math.min(Math.floor(cw*1.15),Math.floor((innerHeight-330)/rows)-gap);
+ const bd=$("bd");bd.style.gridTemplateColumns=`repeat(${cols},${cw}px)`;bd.innerHTML=cards.map((c,i)=>`<div class="cd" data-i="${i}" style="height:${Math.max(ch,56)}px"><div class="bk"><span>🏠</span></div><div class="fr" style="font-size:${Math.round(Math.min(cw,ch)*.55)}px">${c.e}</div></div>`).join("");
+ bd.querySelectorAll(".cd").forEach(d=>d.onclick=()=>flip(+d.dataset.i));info()}
+function info(){$("info").innerHTML=st.p===2?`<span class="pill ${turn===0?"turn":""}">👤 1: ${score[0]}</span><span class="pill ${turn===1?"turn":""}">👤 2: ${score[1]}</span>`:`<span class="pill">🔁 ${moves} चालें · moves</span><span class="pill">✅ ${cards.filter(c=>c.m).length/2} / ${cards.length/2}</span>`}
+function flip(i){const c=cards[i];if(lock||c.m||open.includes(i))return;if(!t0)t0=Date.now();open.push(i);$("bd").children[i].classList.add("f");FX.S.tap();
+ if(open.length===2){moves++;lock=1;const [a,b]=open;if(cards[a].e===cards[b].e){setTimeout(()=>{cards[a].m=cards[b].m=1;[a,b].forEach(k=>{const d=$("bd").children[k];d.classList.remove("f");d.classList.add("m")});score[turn]++;FX.S.good();FX.vib(20);open=[];lock=0;info();if(cards.every(x=>x.m))win()},350)}
+  else setTimeout(()=>{[a,b].forEach(k=>$("bd").children[k].classList.remove("f"));open=[];lock=0;if(st.p===2)turn=1-turn;info()},900)}info()}
+function win(){const s=Math.round((Date.now()-t0)/1000),k=`hz_mem_best_${st.s}`,b=+localStorage.getItem(k)||0;if(st.p===1&&(!b||moves<b))localStorage.setItem(k,moves);FX.S.win();FX.confetti();
+ const pairs=cards.length/2,stars=moves<=pairs*1.4?3:moves<=pairs*2?2:1;
+ const msg=st.p===2?(score[0]===score[1]?"बराबरी! 🤝 · It's a tie!":`👤 खिलाड़ी ${score[0]>score[1]?1:2} जीते! · Player ${score[0]>score[1]?1:2} wins!`):`${"⭐".repeat(stars)}${"☆".repeat(3-stars)}`;
+ const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="card" style="max-width:360px"><div class="big">🧠</div><h2 style="margin:8px 0">${msg}</h2><p style="font-size:18px">🔁 ${moves} चालें · ⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</p>${st.p===1?`<p class="muted">🥇 ${Math.min(moves,b||moves)} चालें · best</p>`:""}<div class="row"><button class="btn" id="again">🔄 फिर से · Play again</button></div></div>`;document.body.appendChild(o);o.querySelector("#again").onclick=()=>{o.remove();start()}}
+opts();start();
+</script></body></html>
