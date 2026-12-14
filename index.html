@@ -738,8 +738,8 @@ function todayCard(){const tk=tasksToday(false),left=tk.filter(t=>!tDone(t,TODAY
  bills=isFam()?S.bills.filter(b=>!(b.paid||[]).includes(MK)&&(b.day||1)-now.getDate()<=5):[],buy=S.items.filter(i=>!i.done).length;
  const ann=S.chat.filter(c=>c.ann&&c.by!==ME&&Date.now()-c.ts<864e5&&!(ls.get("annseen",[])).includes(c.id)).sort((a,b)=>b.ts-a.ts)[0];
  if(ann&&!window._annSpoken){window._annSpoken=1;setTimeout(()=>speak(pn(ann.by)+": "+ann.text),600)}
- const parts=[[left,"📋",X("काम","jobs"),"tasks"],[md,"💊",X("दवाई","medicines"),"meds"],[bills.length,"🧾",X("बिल जल्द","bills soon"),"bills"],[buy,"🛒",X("लिस्ट में","on the list"),"list"]].filter(p=>p[0]);
- return`${ann?`<div class="card" style="border:2px solid var(--gold);background:var(--warn2)"><b>📢 ${esc(pn(ann.by))}:</b> ${esc(tx(ann.text))}<div class="btns" style="margin-top:6px"><button class="btn g" data-say="${ann.id}">🔊</button><button class="btn" data-annok="${ann.id}">✔ ${X("ठीक है","OK")}</button></div></div>`:""}<div class="card" style="background:var(--pri2);border-color:var(--pri)"><b>☀️ ${X("आज","Today")}</b> ${parts.length?`<div class="btns" style="margin-top:8px">${parts.map(([n,i,t,v])=>`<button class="btn g" data-go="${v}">${i} ${n} ${t}</button>`).join("")}</div>`:`<span class="lead">— ${X("आज सब हो गया 🎉","All done today 🎉")}</span>`}</div>`}
+ const parts=[[left,"📋",X("काम","jobs"),"tasks"]].filter(p=>p[0]);
+ return`${ann?`<div class="card" style="border:2px solid var(--gold);background:var(--warn2)"><b>📢 ${esc(pn(ann.by))}:</b> ${esc(tx(ann.text))}<div class="btns" style="margin-top:6px"><button class="btn g" data-say="${ann.id}">🔊</button><button class="btn" data-annok="${ann.id}">✔ ${X("ठीक है","OK")}</button></div></div>`:""}${parts.length?`<button class="note-b" data-go="tasks"><span class="i">📋</span><span>${X("आज के बाकी काम","Jobs left today")}: <b>${left}</b></span></button>`:""}`}
 function vHome(){if(EASY())return vEasy();
  const mm=myMsgs(),md=medsNow(),sk=stockDue(),bl=isFam()?S.bills.filter(billDue):[],it=S.items.filter(i=>!i.done).length,fx=S.fixes.filter(f=>f.status!=="fixed").length;
  const ban=[];
@@ -749,12 +749,11 @@ function vHome(){if(EASY())return vEasy();
  {const tm=MEALS.map(m=>[m,S.meals.find(x=>x.id===TODAY+"_"+m[0])]).filter(x=>x[1]&&x[1].dishes);if(tm.length)ban.push(["🍽️",X("आज का खाना","Today's meals")+": "+tm.map(([m,x])=>X(m[2],m[3])+" "+tx(x.dishes)).join(" · "),"tasks"])}
  if(sk.length)ban.push(["🫙",X("खत्म होने वाला होगा","May be running out")+": "+sk.map(x=>tx(x.name)).join(" · "),"stock"]);
  const todo=mm.length+md.length+bl.length+sk.length+fx;
- return`${welcomeCard()}${adCard("home")}${nameStrip()}<div class="hello"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME))}</button><div><h2 style="font-size:26px;margin:0">${X("नमस्ते","Hello")}, ${esc(pn(ME))}</h2><span class="lead" style="margin:0">${now.toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}</span></div></div>${per(ME).img?"":`<button class="btn g" data-photo="${ME}" style="margin-bottom:14px">📷 ${X("अपनी फोटो लगाएँ","Add your photo")}</button>`}
+ return`${welcomeCard()}${adCard("home")}${nameStrip()}<div class="hello"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME))}</button><div><h2 style="font-size:26px;margin:0">${X("नमस्ते","Hello")}, ${esc(pn(ME))}</h2><span class="lead" style="margin:0">${now.toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}</span></div></div>
  ${dayCards()}${remCards()}${todayCard()}${gzCard()}
  ${ban.map(([i,t,v])=>`<button class="note-b" data-go="${v}"><span class="i">${i}</span><span>${esc(t)}</span></button>`).join("")}
  ${myTeam()?`<div class="btns" style="margin:0 0 10px">${S.att.find(a=>a.id===TODAY+"_"+ME)?"":`<button class="btn" data-myatt="1" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("आज की हाज़िरी","Mark attendance")}</button>`}<button class="btn g" data-go="myacc" style="flex:1;font-size:17px;padding:14px 10px">👤 ${X("मेरा हिसाब","My account")}</button></div>`:""}<button class="srbar" data-go="search">🔍 <span>${X("खोजें — कोई भी चीज़ या option","Search — anything in the app")}</span></button>
- <div class="btns" style="margin:0 0 10px"><button class="btn" data-sheet="task" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("किसी को काम दें","Give a task")}</button><button class="btn b" data-go="list" style="flex:1;font-size:17px;padding:14px 10px">🛒 ${X("लिस्ट में सामान लिखें","Add to shopping list")}</button></div>
- ${micB("home",X("बोलिए — लिस्ट में जोड़ें","Speak — add to list"))}
+ 
  <div class="tiles" id="htiles" style="-webkit-user-select:none;user-select:none">${myTiles().map(k=>{const t=TILES()[k];return t?tile(k,t[0],t[1],t[2]?t[2]({md,mm,sk,fx,it}):0):""}).join("")}</div>
  ${isFam()?`<div class="gold"></div><div class="lock">🔒 ${X("सिर्फ़ परिवार के लिए","Family only")}</div><div class="tiles">${[tile("bills","🧾",X("महीने के खर्चे","Monthly expenses"),bl.length,1),tile("spend","💸",X("खर्चे","Spending"),0,1),tile("save","🌱",X("बचत गाइड","Savings guide"),0,1),tile("team","🤝",X("पगार और हाज़िरी","Team accounts"),0,1),tile("settings","⚙️",X("सेटिंग्स","Settings"),0,1)].join("")}</div>`:""}
  <button class="note-b" data-go="review" style="margin:16px 0 6px;opacity:.85"><span class="i">⭐</span><span><b>${X("अपनी राय दें","Give feedback")}</b> — ${X("ऐप में क्या अच्छा है, क्या बदलें? (लिखकर, बोलकर या screenshot)","What's good, what to change? (type, speak or screenshot)")}</span></button><p class="foot">${navigator.onLine?X("सबके फोन पर एक साथ अपडेट","Synced across phones"):X("📴 बिना नेट के — नेट आते ही सबको पहुँचेगा","📴 Offline — will sync when online")}</p>`}
@@ -1351,7 +1350,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.15-m";
+const APPV="2026.12.15-n";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
