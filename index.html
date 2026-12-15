@@ -929,7 +929,7 @@ function vHome(){if(EASY())return vEasy();if(isAdm()&&!ls.get("permset_"+ME,0)&&
  {const tm=MEALS.map(m=>[m,S.meals.find(x=>x.id===TODAY+"_"+m[0])]).filter(x=>x[1]&&x[1].dishes);if(tm.length)ban.push(["🍽️",X("आज का खाना","Today's meals")+": "+tm.map(([m,x])=>X(m[2],m[3])+" "+tx(x.dishes)).join(" · "),"tasks"])}
  if(sk.length)ban.push(["🫙",X("खत्म होने वाला होगा","May be running out")+": "+sk.map(x=>tx(x.name)).join(" · "),"stock"]);
  const todo=mm.length+md.length+bl.length+sk.length+fx;
- return`${welcomeCard()}${adCard("home")}${homeList().length>=2?`<button class="btn g" data-hsheet="1" style="margin-bottom:8px;font-size:15px;padding:8px 14px">🏠 ${esc((HMETA()[HCODE]||{}).name||(HOME&&HOME.name)||"")} ▾</button>`:""}${nameStrip()}<div class="hello"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME))}</button><div><h2 style="font-size:26px;margin:0">${esc(pn(ME))}</h2><span class="lead" style="margin:0">${shortDate()}${wxTxt()}</span></div></div>
+ return`${welcomeCard()}${adCard("home")}${nameStrip()}<div class="hello"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME))}</button><div><h2 style="font-size:26px;margin:0">${esc(pn(ME))}</h2><span class="lead" style="margin:0">${shortDate()}${wxTxt()}</span></div></div>
  
  ${dayCards()}${gzCard()}${myTeam()?`<div class="btns" style="margin:0 0 10px">${S.att.find(a=>a.id===TODAY+"_"+ME)?"":`<button class="btn" data-myatt="1" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("आज की हाज़िरी","Mark attendance")}</button>`}<button class="btn g" data-go="myacc" style="flex:1;font-size:17px;padding:14px 10px">👤 ${X("मेरा हिसाब","My account")}</button></div>`:""}<button class="srbar" data-go="search">🔍 <span>${X("खोजें — ऐप या सोशल मीडिया","Search — app or social media")}</span></button>
  
@@ -1202,7 +1202,8 @@ function render(){if(typeof SDRAG!=="undefined"&&(SDRAG||TDRAG)){clearTimeout(wi
  const SWB=ls.get("swback",null),swBar=SWB&&ME!==SWB&&MEMBERS.concat(S.people).some(x=>x.id===SWB)?`<div class="card" style="display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid var(--gold,#B8975A);margin-bottom:10px"><span style="flex:1;font-size:14px">👀 ${X("अभी आप "+esc(pn(ME))+" के खाते में हैं","You are in "+esc(pn(ME))+"'s account")}</span><button class="btn" data-swback="1" style="padding:8px 12px">↩ ${X("वापस "+esc(pn(SWB)),"Back to "+esc(pn(SWB)))}</button></div>`:"";
  const offB=navigator.onLine?"":`<div style="display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--warn2,#fff4e0);border:1px solid var(--warn,#e8a33d);margin-bottom:8px">📴 ${X("बिना नेट के · सेव किया डेटा दिख रहा है","No internet · showing saved data")}</div>`;
  m.innerHTML=offB+swBar+(VIEW!=="home"&&VIEW!=="person"&&!((VIEW==="howto"||VIEW==="veh")&&OPEN)?`<button class="backb" data-back>‹ ${X("वापस","Back")}</button>`:"")+VIEWS[VIEW]();
- nav.innerHTML=[["home","🏠",X("घर","Home")],["list","🛒",X("लिस्ट","List")],["chat","💬",X("बातें","Chat")],["call","📞",X("कॉल","Call")],["more","✨",X("और","More")]].map(([v,e,l])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i">${e}</span>${l}</button>`).join("");
+ {const HL=homeList(),sn=t=>{t=String(t||"");return t.length>10?t.slice(0,9)+"…":t},o2=HL.length>=2?HL.find(h=>!h.cur):null;
+ nav.innerHTML=(o2?`<button class="${VIEW==="home"?"on":""}" data-go="home"><span class="i">🏠</span>${esc(sn((HL.find(h=>h.cur)||{}).name||X("घर","Home")))}</button><button data-hsw="${esc(o2.code)}" style="opacity:.85"><span class="i">🏡</span>${esc(sn(o2.name||o2.code))}</button>`:"")+[...(o2?[]:[["home","🏠",X("घर","Home")]]),["list","🛒",X("लिस्ट","List")],["chat","💬",X("बातें","Chat")],...(o2?[]:[["call","📞",X("कॉल","Call")]]),["more","✨",X("और","More")]].map(([v,e,l])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i">${e}</span>${l}</button>`).join("")}
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus()}}
  const fb=document.getElementById("fab");if(fb)fb.innerHTML=VIEW==="home"&&EASY()?"":`<button class="${listening&&onFinal==="gv"?"live":""}" data-mic="gv" aria-label="${X("बोलकर चलाएँ","Speak a command")}">🎤</button><span class="fl">${listening&&onFinal==="gv"?X("सुन रहा हूँ","Listening"):X("पूछें","Ask")}</span>`;
  if(listening&&onFinal==="gv"){const q=document.getElementById("qa");if(q){clearTimeout(QAT);q.innerHTML=`<div class="a">🎤 ${X("सुन रहा हूँ… पूछिए","Listening… ask now")}${heardTxt?`<br><b>${esc(heardTxt)}</b>`:""}</div>`}}
@@ -1625,7 +1626,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.18-j";
+const APPV="2026.12.18-k";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
