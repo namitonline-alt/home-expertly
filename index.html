@@ -660,7 +660,8 @@ const SPC=["#E9724C","#F6C85F","#6FB07F","#5DA9E9","#B07CC6","#F08FB0","#4CB5AE"
 function spinDefaults(){return[{id:"w1",i:"🎡",n:X("मेरा पहिया","My wheel"),o:[],dup:1}]}
 function spinData(){let d=ls.get("spin3_"+ME,null);if(!d){d={lists:spinDefaults(),cur:"food"};ls.set("spin3_"+ME,d)}return d}
 let SPIN={rot:0,res:null,busy:false};
-function wheelSVG(o){const n=o.length||1,R=150,seg=360/n,P=(a,r)=>[160+r*Math.sin(a*Math.PI/180),160-r*Math.cos(a*Math.PI/180)];
+const spinSl=o=>{const n=o.length,u=new Set(o.map(x=>String(x).toLowerCase())).size;if(n<2||n>6||u<n)return o;return[...o,o[0],...o.slice(1,n-1).reverse(),...(n>1?[o[n-1]]:[])].slice(0,2*n)};
+function wheelSVG(o){o=spinSl(o);const n=o.length||1,R=150,seg=360/n,P=(a,r)=>[160+r*Math.sin(a*Math.PI/180),160-r*Math.cos(a*Math.PI/180)];
  let s="";if(n===1)s=`<circle cx="160" cy="160" r="${R}" fill="${SPC[0]}"/>`;else for(let i=0;i<n;i++){const[a1,b1]=P(i*seg,R),[a2,b2]=P((i+1)*seg,R);s+=`<path d="M160 160 L${a1.toFixed(1)} ${b1.toFixed(1)} A${R} ${R} 0 ${seg>180?1:0} 1 ${a2.toFixed(1)} ${b2.toFixed(1)}Z" fill="${SPC[i%SPC.length]}" stroke="#fff" stroke-width="2"/>`}
  for(let i=0;i<n;i++){const m=(i+.5)*seg,[x,y]=P(m,R*.6),t=String(o[i]||"");const lab=t.length>12?t.slice(0,11)+"…":t;s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${(m-90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" font-size="${n>16?10:n>8?12:14}" font-weight="700" fill="#2b2b2b">${esc(lab)}</text>`}
  return`<svg viewBox="0 0 320 320" width="100%" style="max-width:320px;display:block">${s}<circle cx="160" cy="160" r="22" fill="#fff" stroke="#ddd"/></svg>`}
@@ -675,11 +676,11 @@ function vSpin(){const d=spinData(),l=d.lists.find(x=>x.id===d.cur)||d.lists[0],
  <textarea id="iSpinT" rows="6" placeholder="${X("जैसे:\nराहुल\nप्रिया\nअमन, नेहा","e.g.\nRahul\nPriya\nAman, Neha")}" style="font-size:17px;width:100%">${esc(o.join("\n"))}</textarea>
  <div class="btns" style="margin-top:8px"><button class="btn g" data-spclear="1">🧹 ${X("सब मिटाएँ","Clear all")}</button><button class="btn g" data-sprn="1">✏️ ${X("पहिये का नाम","Wheel name")}</button><button class="btn g" data-sprm="1">🗑️ ${X("यह पहिया हटाएँ","Delete this wheel")}</button></div>
  </div>`}
-function spinRes(l){const r=l.o[SPIN.res];if(r==null)return"";return`<div style="font-size:14px" class="lead">🎉 ${X("पहिये ने चुना","The wheel picked")}</div><div style="font-size:26px;font-weight:800;margin:2px 0 8px">${esc(r)}</div><div class="btns" style="justify-content:center"><button class="btn" data-spin="1">🔁 ${X("फिर से","Again")}</button></div>`}
-function doSpin(){const d=spinData(),l=d.lists.find(x=>x.id===d.cur)||d.lists[0];if(SPIN.busy||l.o.length<2)return;const n=l.o.length,i=Math.floor(Math.random()*n),seg=360/n,base=SPIN.rot-(SPIN.rot%360)+360*6,target=base+(360-(i+.5)*seg)+((Math.random()-.5)*seg*.6);
+function spinRes(l){const r=spinSl(l.o)[SPIN.res];if(r==null)return"";return`<div style="font-size:14px" class="lead">🎉 ${X("पहिये ने चुना","The wheel picked")}</div><div style="font-size:26px;font-weight:800;margin:2px 0 8px">${esc(r)}</div><div class="btns" style="justify-content:center"><button class="btn" data-spin="1">🔁 ${X("फिर से","Again")}</button></div>`}
+function doSpin(){const d=spinData(),l=d.lists.find(x=>x.id===d.cur)||d.lists[0];if(SPIN.busy||l.o.length<2)return;const SL=spinSl(l.o),n=SL.length,i=Math.floor(Math.random()*n),seg=360/n,base=SPIN.rot-(SPIN.rot%360)+360*6,target=base+(360-(i+.5)*seg)+((Math.random()-.5)*seg*.6);
  SPIN={rot:target,res:i,busy:true};const w=document.getElementById("wheel");if(w)w.style.transform=`rotate(${target}deg)`;const pr=document.getElementById("spres");if(pr)pr.innerHTML=`<div class="lead" style="font-size:18px;margin-top:18px">🎡 ${X("घूम रहा है…","Spinning…")}</div>`;
  try{navigator.vibrate&&navigator.vibrate([20,60,20,60,20])}catch(e){}
- setTimeout(()=>{SPIN.busy=false;try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}if(VIEW==="spin"){const pr=document.getElementById("spres");if(pr)pr.innerHTML=spinRes(l)}speak(X("पहिये ने चुना: ","The wheel picked: ")+l.o[i])},4300)}
+ setTimeout(()=>{SPIN.busy=false;try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}if(VIEW==="spin"){const pr=document.getElementById("spres");if(pr)pr.innerHTML=spinRes(l)}speak(X("पहिये ने चुना: ","The wheel picked: ")+SL[i])},4300)}
 function spinType(t){const d=spinData(),l=d.lists.find(x=>x.id===d.cur)||d.lists[0];l.o=t.split(/[,\n،、]+/).map(x=>x.trim()).filter(Boolean).map(x=>x.slice(0,30)).slice(0,30);ls.set("spin3_"+ME,d);SPIN.res=null;
  const w=document.getElementById("wheel");if(w)w.innerHTML=l.o.length>=2?wheelSVG(l.o):`<div style="height:300px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:50%;text-align:center;padding:30px">${X("कम से कम 2 नाम लिखें 👇","Write at least 2 names 👇")}</div>`;
  document.querySelectorAll("[data-spin]").forEach(b=>b.disabled=l.o.length<2);const c=document.getElementById("spcnt");if(c)c.textContent=l.o.length;const pr=document.getElementById("spres");if(pr&&!SPIN.busy)pr.innerHTML=`<button class="btn" data-spin="1" ${l.o.length<2?"disabled":""} style="font-size:18px;padding:12px 26px">🎡 ${X("घुमाओ!","Spin!")}</button>`}
@@ -1419,8 +1420,8 @@ document.addEventListener("click",e=>{
  if(d.sprn){const l=spinData().lists.find(x=>x.id===spinData().cur);const n=prompt(X("नया नाम","New name"),l?l.n:"");if(n&&n.trim())spinSet((x,l)=>{l.n=n.trim().slice(0,30)});return}
  if(d.sprm){if(confirm(X("यह पहिया हटाएँ?","Delete this wheel?")))spinSet(x=>{x.lists=x.lists.filter(l=>l.id!==x.cur);if(!x.lists.length)x.lists=spinDefaults();x.cur=x.lists[0].id});SPIN.res=null;return}
  if(d.spfill){const df=spinDefaults()[0].o;spinSet((x,l)=>{l.o=[...new Set([...l.o,...df])].slice(0,16)});toast("✔");return}
- if(d.spsend){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur),r=l&&l.o[SPIN.res];if(r!=null){put("chat",{id:uid(),by:ME,text:"🎡 "+l.n+" → "+r,ts:Date.now()});toast("📤 "+X("चैट में भेज दिया","Sent to chat"))}return}
- if(d.spmeal){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur),r=l&&l.o[SPIN.res];if(r!=null){const id=TODAY+"_"+d.spmeal,m=S.meals.find(x=>x.id===id);put("meals",{...(m||{}),id,date:TODAY,slot:d.spmeal,dishes:m&&m.dishes?m.dishes+", "+r:r,by:m&&m.by||ME,ts:Date.now()});toast("✔ "+mealName(d.spmeal)+": "+r)}return}
+ if(d.spsend){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur),r=l&&spinSl(l.o)[SPIN.res];if(r!=null){put("chat",{id:uid(),by:ME,text:"🎡 "+l.n+" → "+r,ts:Date.now()});toast("📤 "+X("चैट में भेज दिया","Sent to chat"))}return}
+ if(d.spmeal){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur),r=l&&spinSl(l.o)[SPIN.res];if(r!=null){const id=TODAY+"_"+d.spmeal,m=S.meals.find(x=>x.id===id);put("meals",{...(m||{}),id,date:TODAY,slot:d.spmeal,dishes:m&&m.dishes?m.dishes+", "+r:r,by:m&&m.by||ME,ts:Date.now()});toast("✔ "+mealName(d.spmeal)+": "+r)}return}
  if(d.whoch!==undefined&&e.target.closest("[data-whoch]")){WHOCH=WHOCH===d.whoch?"":d.whoch;render();return}
  if(d.chatwith){CHATTO=d.chatwith;go("chat");return}
  if(d.saywho){const p=per(d.saywho),md=S.meds.filter(m=>m.who===p.id&&!m.stop),tk=S.tasks.filter(t=>tHas(t,p.id)&&!tDone(t,TODAY));speak(nmL(p)+". "+(tk.length?X("काम: ","Jobs: ")+tk.map(tT).join(", ")+". ":"")+(md.length?X("दवाई: ","Medicines: ")+md.map(m=>tx(m.name)).join(", "):""));return}
@@ -1558,7 +1559,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.17-u";
+const APPV="2026.12.17-v";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
