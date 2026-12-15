@@ -1248,40 +1248,35 @@ function sosWho(){const L=[];S.sos.filter(s=>s.phone).forEach((s,i)=>L.push({k:"
  S.hcare.filter(h=>h.kind==="doc"&&h.phone).forEach((h,i)=>L.push({k:"d_"+i,i:"🩺",n:tx(h.name),ph:h.phone}));
  L.push({k:"pol",i:"🚨",n:X("पुलिस","Police")+" "+reg().pol,ph:String(reg().pol),call:1});if(reg().amb!==reg().pol)L.push({k:"amb",i:"🚑",n:X("एम्बुलेंस","Ambulance")+" "+reg().amb,ph:String(reg().amb),call:1});return L}
 let SOSPICK=null,SOSNOLOC=false;
-function sos(){navPush("s");const ov=document.getElementById("ov");SOSLINK="";SOSPICK=null;sosLoc();
- ov.innerHTML=`<div class="sheet sosv"><div class="f" style="text-align:center;gap:14px"><h2 style="color:var(--sos);margin:0;font-size:28px">🆘 SOS</h2>
- <button class="btn" id="sossir" style="background:#111;border-color:#111;color:#fff;font-size:26px;padding:26px 10px;border-radius:20px">${SIREN?"⏹ "+X("हूटर बंद करें","Stop hooter"):"🚨 "+X("पुलिस हूटर","Police hooter")}</button>
- <button class="btn" id="sospick" style="background:var(--sos);border-color:var(--sos);color:#fff;font-size:24px;padding:26px 10px;border-radius:20px">📢 ${X("किसे SOS भेजना है?","Who to send SOS to?")}</button>
- <button class="btn g" id="sosx" style="font-size:20px;padding:14px">✕ ${X("बंद करें","Close")}</button></div></div>`;
- document.getElementById("sossir").onclick=()=>SIREN?sirenOff():sirenOn();document.getElementById("sospick").onclick=sosPick;document.getElementById("sosx").onclick=()=>{ov.innerHTML="";goBackIfS()}}
+function sos(){navPush("s");SOSLINK="";SOSPICK=null;sosLoc();sosPick()}
 function goBackIfS(){if(/~s/.test(HS()))history.back()}
 function sosPick(){const ov=document.getElementById("ov"),L=sosWho();if(!SOSPICK){SOSPICK={home:1};L.filter(x=>/^s_/.test(x.k)).forEach(x=>SOSPICK[x.k]=1)}
- const draw=()=>{ov.innerHTML=`<div class="sheet sosv"><div class="f" style="gap:10px"><h2 style="color:var(--sos);margin:0">📢 ${X("किसे भेजें?","Send to whom?")}</h2><p class="lead" style="margin:0">${X("नाम पर दबाकर ✔ लगाएँ","Tap names to tick ✔")}</p><button class="btn ${L.filter(x=>!x.call).every(x=>SOSPICK[x.k])?"":"g"}" id="sosall" style="font-size:19px;padding:12px">👥 ${X("सबको चुनें","Select all")}</button>
- ${L.map(x=>`<button class="sosbig${SOSPICK[x.k]?"":" l"}" data-k="${x.k}" aria-pressed="${!!SOSPICK[x.k]}" style="width:100%;border:${SOSPICK[x.k]?"0":"1px solid var(--line)"};font:inherit;font-size:19px;font-weight:700;text-align:left">${SOSPICK[x.k]?"✔":"⬜"} ${x.i} <span style="flex:1">${esc(x.n)}</span></button>`).join("")}
+ const draw=()=>{ov.innerHTML=`<div class="sheet sosv"><div class="f" style="gap:10px"><h2 style="color:var(--sos);margin:0;text-align:center">🆘 SOS</h2><button class="btn" id="sossir" style="background:#111;border-color:#111;color:#fff;font-size:24px;padding:20px 10px;border-radius:20px">${SIREN?"⏹ "+X("हूटर बंद करें","Stop hooter"):"🚨 "+X("पुलिस हूटर","Police hooter")}</button><div style="font-weight:800;font-size:19px;margin-top:4px">📢 ${X("SOS किसे भेजें?","Send SOS to:")}</div><p class="lead" style="margin:0;font-size:14px">${X("🆘➤ = सिर्फ़ उसी को तुरंत। या ✔ लगाकर नीचे “SOS भेजें”।","🆘➤ = only that person, right now. Or tick ✔ names and press “Send SOS” below.")}</p><button class="btn ${L.filter(x=>!x.call).every(x=>SOSPICK[x.k])?"":"g"}" id="sosall" style="font-size:19px;padding:12px">👥 ${X("सबको चुनें","Select all")}</button>
+ ${L.map(x=>`<div style="display:flex;gap:8px"><button class="sosbig${SOSPICK[x.k]?"":" l"}" data-k="${x.k}" aria-pressed="${!!SOSPICK[x.k]}" style="flex:1;min-width:0;border:${SOSPICK[x.k]?"0":"1px solid var(--line)"};font:inherit;font-size:19px;font-weight:700;text-align:left">${SOSPICK[x.k]?"✔":"⬜"} ${x.i} <span style="flex:1">${esc(x.n)}</span></button>${x.ph&&!x.call?`<button class="sosbig" data-q="${x.k}" aria-label="${X("सिर्फ़ इन्हें तुरंत SOS","SOS to only this person now")} ${esc(x.n)}" style="width:76px;justify-content:center;padding:0;border:0;font:inherit;font-size:17px;font-weight:800;background:#7a1010">🆘➤</button>`:""}</div>`).join("")}
  ${S.sos.length||S.people.some(p=>p.phone)?"":`<div class="card" style="margin:0">${X("अभी किसी का नंबर नहीं है। सेटिंग्स में SOS नंबर डालें।","No numbers yet. Add SOS numbers in settings.")}</div>`}
  <button class="sosbig${SOSNOLOC?" l":""}" id="sosloct" style="width:100%;border:${SOSNOLOC?"1px solid var(--line)":"0"};font:inherit;font-size:19px;font-weight:700;text-align:left;background:${SOSNOLOC?"":"#1d6b3e"}">${SOSNOLOC?"⬜":"✔"} 📍 <span style="flex:1">${X("मेरी लोकेशन भी भेजें","Send my location too")}</span></button>
  <div class="card" id="sloc" style="margin:0">📍 ${SOSLINK?X("लोकेशन मिल गई","Location found"):X("लोकेशन ढूँढ रहे हैं…","Finding location…")}</div>
- <button class="btn" id="sosgo" style="background:var(--sos);border-color:var(--sos);color:#fff;font-size:24px;padding:20px">📢 ${X("भेजें","Send")}</button>
- <button class="btn g" id="sosbk" style="font-size:18px;padding:12px">‹ ${X("वापस","Back")}</button></div></div>`;
- ov.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(SOSPICK[k])delete SOSPICK[k];else SOSPICK[k]=1;draw()});
- document.getElementById("sosall").onclick=()=>{const A=L.filter(x=>!x.call),on=A.every(x=>SOSPICK[x.k]);A.forEach(x=>{if(on)delete SOSPICK[x.k];else SOSPICK[x.k]=1});draw()};document.getElementById("sosloct").onclick=()=>{SOSNOLOC=!SOSNOLOC;draw()};document.getElementById("sosgo").onclick=()=>{if(!Object.keys(SOSPICK).length){toast(X("पहले किसी को चुनें","Pick someone first"));return}sosDone()};document.getElementById("sosbk").onclick=sos2};draw()}
-function sos2(){const ov=document.getElementById("ov");ov.innerHTML="";const h=HS();if(!/~s/.test(h))navPush("s");sosMain()}
-function sosMain(){const keep=SOSLINK;sos();if(keep)SOSLINK=keep}
+ <button class="btn" id="sosgo" style="position:sticky;bottom:8px;background:var(--sos);border-color:var(--sos);color:#fff;font-size:26px;padding:22px;border-radius:20px;box-shadow:0 4px 16px #0005">🆘 ${X("SOS भेजें","Send SOS")}</button>
+ <button class="btn g" id="sosbk" style="font-size:18px;padding:12px">✕ ${X("बंद करें","Close")}</button></div></div>`;
+ ov.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{SOSPICK={home:1,[b.dataset.q]:1};sosDone(1)});ov.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(SOSPICK[k])delete SOSPICK[k];else SOSPICK[k]=1;draw()});
+ document.getElementById("sosall").onclick=()=>{const A=L.filter(x=>!x.call),on=A.every(x=>SOSPICK[x.k]);A.forEach(x=>{if(on)delete SOSPICK[x.k];else SOSPICK[x.k]=1});draw()};document.getElementById("sosloct").onclick=()=>{SOSNOLOC=!SOSNOLOC;draw()};document.getElementById("sosgo").onclick=()=>{if(!Object.keys(SOSPICK).length){toast(X("पहले किसी को चुनें","Pick someone first"));return}sosDone(1)};document.getElementById("sosbk").onclick=()=>{ov.innerHTML="";goBackIfS()};document.getElementById("sossir").onclick=()=>{SIREN?sirenOff():sirenOn()}};draw()}
+function sos2(){sosPick()}
 let SOSID="";
 function sosMsg(){return X("🆘 मदद चाहिए! — ","🆘 I need help! — ")+(ME?tx(pn(ME)):"")+(SOSLINK&&!SOSNOLOC?"\n📍 "+SOSLINK:"")+" (Homezy)"}
 function sosUpd(){const w=document.querySelectorAll("[data-wa]");w.forEach(a=>a.href="https://wa.me/"+a.dataset.wa+"?text="+enc(sosMsg()));const m=document.getElementById("ssms");if(m){const ph=m.dataset.ph,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);m.href=ios?"sms:/open?addresses="+ph+"&body="+enc(sosMsg()):"sms:"+ph+"?body="+enc(sosMsg())}
  if(SOSID&&SOSLINK&&!SOSNOLOC&&!sosUpd.sent){sosUpd.sent=1;put("chat",{id:SOSID,by:ME,ann:true,sos:true,text:sosMsg().replace(" (Homezy)",""),ts:Date.now()});flush&&flush()}}
-function sosDone(){const ov=document.getElementById("ov"),L=sosWho().filter(x=>SOSPICK[x.k]),home=!!SOSPICK.home;sosUpd.sent=0;SOSID="";
+function sosDone(auto){const ov=document.getElementById("ov"),L=sosWho().filter(x=>SOSPICK[x.k]),home=!!SOSPICK.home;sosUpd.sent=0;SOSID="";
  if(home){SOSID=uid();put("chat",{id:SOSID,by:ME,ann:true,sos:true,text:sosMsg().replace(" (Homezy)",""),ts:Date.now()});flush&&flush();if(SOSLINK)sosUpd.sent=1}
  const nums=L.filter(x=>x.ph&&!x.call),ph=nums.map(x=>String(x.ph).replace(/[^\d+]/g,"")).join(",");
  ov.innerHTML=`<div class="sheet sosv"><div class="f" style="gap:10px"><h2 style="color:var(--sos);margin:0">🆘 SOS</h2>
  ${home?`<div class="card" style="background:#dff1e6;margin:0;font-size:17px">✅ ${X("घर में सबको ऐप में alert भेज दिया","Alert sent to everyone at home in the app")}${SOSLINK?" 📍":""}</div>`:""}
- ${nums.length?`<p class="lead" style="margin:0;font-size:15px">👇 ${X("एक बार दबाएँ: SMS में संदेश और लोकेशन पहले से लिखी होगी, बस भेजें दबाएँ।","Tap once: the SMS opens with the message and location filled in, then press send.")}</p>`:""}${nums.length?`<a class="sosbig" id="ssms" data-ph="${esc(ph)}" href="#">✉️ <span style="flex:1">${X("SMS: सबको एक साथ","SMS to all at once")}</span></a>`:""}
+ ${nums.length?`<p class="lead" style="margin:0;font-size:15px">👇 ${X("SMS अपने आप खुलेगा, जिसमें मदद का संदेश और लोकेशन लिखी होगी। बस ➤ भेजें दबाएँ।","SMS opens by itself with the help message and location written in. Just press ➤ send.")}</p>`:""}${nums.length?`<a class="sosbig" id="ssms" data-ph="${esc(ph)}" href="#">✉️ <span style="flex:1">${X("SMS दोबारा खोलें (सबको)","Open SMS again (all)")}</span></a>`:""}
  ${L.filter(x=>x.ph).map(x=>`<div style="display:flex;gap:8px"><a class="sosbig l" href="tel:${x.call?esc(x.ph):"+"+waNum(x.ph)}" style="flex:1">📞 <span style="flex:1">${x.i} ${esc(x.n)}</span></a>${x.call?"":`<a class="sosbig l" data-wa="${waNum(x.ph)}" href="#" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(x.n)}" style="width:64px;justify-content:center;padding:0">💬</a>`}</div>`).join("")}
  <div class="card" id="sloc" style="margin:0">📍 ${SOSLINK?X("लोकेशन मिल गई","Location found"):X("लोकेशन ढूँढ रहे हैं…","Finding location…")}</div>
  ${L.some(x=>x.call)?`<p class="lead" style="margin:0;font-size:14px">ℹ️ ${X("कोई भी ऐप पुलिस को सीधे संदेश नहीं भेज सकता। पुलिस के लिए 📞 दबाकर call करें।","No app can message the police directly. Tap 📞 to call the police.")}</p>`:""}
  <button class="btn g" id="sosbk" style="font-size:18px;padding:12px">‹ ${X("वापस","Back")}</button></div></div>`;
- sosUpd();document.getElementById("sosbk").onclick=sos2;if(!SOSLINK)sosLoc()}
+ sosUpd();document.getElementById("sosbk").onclick=sos2;if(!SOSLINK)sosLoc();
+ if(auto&&nums.length){const t0=Date.now(),go=()=>{if(SOSLINK||SOSNOLOC||Date.now()-t0>4000){sosUpd();const m=document.getElementById("ssms");if(m)location.href=m.href}else setTimeout(go,300)};go()}}
 function sosSheet(sent){const ov=document.getElementById("ov"),nums=S.sos.filter(s=>s.phone);
  ov.innerHTML=`<div class="sheet sosv"><div class="f"><h2 style="color:var(--sos);margin:0">🆘 SOS</h2>${sent?`<div class="card" style="background:#dff1e6;margin:0">✅ ${SOSLINK?X("घर में सबको alert भेज दिया (लोकेशन के साथ)","Alert sent to everyone at home (with location)"):X("घर में सबको alert भेज दिया। लोकेशन मिलते ही वह भी जाएगी।","Alert sent to everyone at home. Location follows once found.")}</div>`:""}<p class="lead" style="margin:0">${X("जिसे फ़ोन करना है उस पर दबाएँ।","Tap who to call.")}</p>
  ${nums.map((s,i)=>`<a class="sosbig${i?" l":""}" href="tel:+${waNum(s.phone)}">📞 <span style="flex:1">${esc(tx(s.name))}</span>${esc(s.phone)}</a>`).join("")||`<div class="card">${X("अभी कोई SOS नंबर नहीं। सेटिंग्स में गेट और परिवार के नंबर डालें।","No SOS numbers yet. Add gate and family numbers in settings.")}</div>`}
@@ -1667,7 +1662,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.18-s";
+const APPV="2026.12.18-u";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
