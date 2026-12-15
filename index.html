@@ -986,7 +986,7 @@ function placeCard(n){const c=PCAT.find(x=>x[0]===plCat(n))||PCAT[8],loc=plLoc(n
  return`<div class="card" style="margin:0">${n.img?`<img src="${esc(n.img)}" alt="" style="width:100%;border-radius:12px;margin-bottom:8px;max-height:320px;object-fit:cover">`:""}<b style="font-size:18px;font-weight:600;display:block;line-height:1.3">${icon(plItem(n),c[1])} ${esc(tx(plTi(n)))}${n.for&&n.for!=="all"?` <span role="img" aria-label="${X("प्राइवेट","Private")}" style="display:inline-block;font-size:13px;font-weight:700;background:#2b2140;color:#fff;border-radius:10px;padding:2px 8px;vertical-align:middle">🔒 ${n.for===n.by?X("प्राइवेट","Private"):X("प्राइवेट","Private")+": "+esc(pn(n.by===ME?n.for:n.by))}</span>`:""}</b>
  <div style="font-size:17px;margin:4px 0">📍 ${loc?esc(tx(loc)):`<i>—</i>`}</div>
  <span class="lead" style="font-size:13px">${av(pn(n.by),"s")} ${esc(pn(n.by))} · ${ago(n.ts)}${n.mvBy?" · "+X("जगह बदली","Moved")+": "+esc(pn(n.mvBy))+" · "+ago(n.mvTs):""}</span>
- <div class="btns" style="margin-top:6px"><button class="btn g" data-saynote="${n.id}" aria-label="read aloud">🔊</button><button class="btn" data-pmove="${n.id}">📍 ${X("जगह बदलो","Move")}</button>${n.by===ME?`<button class="btn g" data-pedn="${n.id}" aria-label="edit">✏️ ${X("बदलें","Edit")}</button>`:""}${edB("notes",n)}${delB("notes",n)}</div></div>`}
+ <div class="btns" style="margin-top:6px;flex-wrap:wrap;padding-right:64px"><button class="btn g" data-saynote="${n.id}" aria-label="read aloud">🔊</button><button class="btn" data-pmove="${n.id}">📍 ${X("जगह बदलो","Move")}</button>${n.by===ME?`<button class="btn g" data-pedn="${n.id}" aria-label="edit">✏️ ${X("बदलें","Edit")}</button>`:""}${canEd(n)?`<button class="btn g" data-del="notes:${n.id}" aria-label="delete">🗑️ ${X("हटाएँ","Delete")}</button>`:""}</div></div>`}
 function noteCard(n){if(n.kind==="place")return placeCard(n);const mine=n.for==="all"||n.for===ME,un=n.kind!=="place"&&n.kind!=="day"&&n.kind!=="vocab"&&n.kind!=="rem"&&mine&&n.by!==ME&&!(n.seen||[]).includes(ME);
  return`<div class="card" style="margin:0;${un?"border-color:var(--warn)":""}">${n.img?`<img src="${esc(n.img)}" alt="" style="width:100%;border-radius:12px;margin-bottom:8px;max-height:320px;object-fit:cover">`:""}<b style="font-size:18px;font-weight:600;display:block;line-height:1.3">${n.kind==="place"?icon(n.text,"📍")+" ":""}${esc(tx(n.text))}</b>
  <span class="lead" style="font-size:14px">${av(pn(n.by),"s")} ${esc(pn(n.by))}${n.kind!=="place"?" → "+(n.for==="all"?X("सबके लिए","everyone"):esc(pn(n.for))):""} · ${ago(n.ts)}${n.kind!=="place"&&n.kind!=="day"&&n.kind!=="vocab"&&n.kind!=="rem"&&(n.seen||[]).length?" · "+X("पढ़ा","seen")+": "+(n.seen||[]).map(x=>esc(pn(x))).join(", "):""}</span>
@@ -1662,7 +1662,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.18-v";
+const APPV="2026.12.18-w";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
