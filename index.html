@@ -916,7 +916,7 @@ function monPend(){const b=S.bills.filter(x=>!(x.paid||[]).includes(MK)).reduce(
 function moneyTop(v){const M=[["bills","💰",X("हर महीने का fixed","Monthly fixed"),X("बिल, फीस, EMI, सैलरी — क्या देना है, कब","Bills, fees, EMI, salary: what to pay, when")],["spend","💸",X("रोज़ का खर्चा","Daily spending"),X("जो पैसा सच में गया — यहाँ लिखें","Money that actually went out: write it here")],["save","🌱",X("बचत","Savings"),X("कितना बचा, बचत के लक्ष्य","What's left, savings goals")]];
  const inc=Number(cfg().income)||0,sp=spentIn(MK),pd=monPend().all,left=inc-sp-pd,cur=M.find(m=>m[0]===v);
  return`<div class="seg" style="margin:0 0 8px;grid-template-columns:1fr 1fr 1fr">${M.map(([k,i,n])=>`<button class="${v===k?"on":""}" data-go="${k}" style="font-size:13px;padding:8px 4px">${i} ${n}</button>`).join("")}</div><p class="lead" style="font-size:13px;margin:0 0 8px">${cur?cur[3]:""}${v==="bills"?" · "+X("जमा ✔ दबाते ही रकम “रोज़ का खर्चा” में चली जाती है।","Tap Paid ✔ and it moves to “Daily spending” by itself."):""}</p>
- <div class="card"><div class="calc" style="margin:0;font-size:15px"><span>${X("महीने की आमदनी","Monthly income")}</span><b>${inc?rs(inc):`<button class="sm" data-go="save">✏️ ${X("आमदनी डालें","Add income")}</button>`}</b><span>− ${X("खर्च हो गया","Spent")}</span><b class="m">${rs(sp)}</b><span>− ${X("अभी देना बाकी","Still to pay")}</span><b class="m">${rs(pd)}</b><span class="tot">= ${X("बच सकता है","Can save")}</span><span class="tot" style="color:${left>=0?"var(--ok)":"var(--sos)"}">${inc?rs(left):"—"}</span></div></div>`}
+ <div class="card"><div class="calc" style="margin:0;font-size:15px"><span>${X("महीने की आमदनी","Monthly income")}</span><b>${inc?rs(inc):"—"}</b><span>− ${X("खर्च हो गया","Spent")}</span><b class="m">${rs(sp)}</b><span>− ${X("अभी देना बाकी","Still to pay")}</span><b class="m">${rs(pd)}</b><span class="tot">= ${X("बच सकता है","Can save")}</span><span class="tot" style="color:${left>=0?"var(--ok)":"var(--sos)"}">${inc?rs(left):"—"}</span></div>${!inc&&v!=="save"?`<button class="btn g" data-go="save" style="width:100%;margin-top:6px">✏️ ${X("आमदनी डालें","Add income")}</button>`:""}</div>`}
 let SGDEL=null;
 const HFEW=["stock","tasks","fix","cal","veh","howto","ride","food","games"];
 const lvlOf=p=>{const h=p.hideT||[];if(p.fam&&!h.length)return"a";if(!p.fam&&!h.length)return"h";if(!p.fam&&HFEW.every(k=>h.includes(k))&&h.length===HFEW.length)return"w";return"c"};
@@ -1436,7 +1436,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.17-a";
+const APPV="2026.12.17-b";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
