@@ -1,0 +1,3 @@
+-- 16 Dec 2026 (namit): private 1-to-1 chats and private/personal notes are NOT sent to ⭐ heads any more.
+-- hx_pull: removed the "head or" bypass on chat and notes. Applied live as migration homezy_private_not_for_heads.
+-- Client 20-z bumps ls fullsync to v3 so phones re-pull and drop copies they already had.
