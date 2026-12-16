@@ -1,0 +1,56 @@
+-- 014: medicines 'who can see' (prefs mshare_<pid> {v:[ids]|['all']}); meds + non-bill reports of <pid> go only to <pid>, the writer, and the picked people.
+CREATE OR REPLACE FUNCTION public.hx_pull(p_token text, p_since timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare s record; nowts timestamptz := clock_timestamp(); head boolean;
+begin
+  select * into s from hx_sess(p_token);
+  head := coalesce((select adm from hx_members where household_id=s.hid and id=s.mid),false);
+  return jsonb_build_object('now', nowts, 'docs', coalesce((
+    select jsonb_agg(jsonb_build_object('col',d.col,'id',d.id,'deleted',d.deleted,
+      'data', case when d.col='people' then (d.data - 'pin') || jsonb_build_object('fam',coalesce(m.fam,false),'adm',coalesce(m.adm,false)) else d.data end))
+    from hx_docs d left join hx_members m on d.col='people' and m.household_id=d.household_id and m.id=d.id
+    where d.household_id=s.hid
+      and d.updated_at > coalesce(p_since,'1970-01-01'::timestamptz) - interval '20 seconds'
+      and (s.fam or d.col not in ('bills','spend','team','cfg','petty') or (d.col in ('team','petty') and d.data->>'pid'=s.mid))
+      and (s.fam or d.col<>'reports' or coalesce(d.data->>'kind','')<>'bill' or d.data->>'by'=s.mid)
+      and (d.col<>'reports' or coalesce(d.data->>'priv','')<>'true' or d.data->>'by'=s.mid)
+      and (head or d.col<>'chat' or d.deleted or coalesce(d.data->>'to','')='' or d.data->>'to'=s.mid or d.data->>'by'=s.mid)
+      and (head or d.col<>'notes' or d.deleted or coalesce(d.data->>'for','all') in ('all','') or d.data->>'for'=s.mid
+           or s.mid = any(string_to_array(coalesce(d.data->>'for',''), ',')) or d.data->>'by'=s.mid)
+      and (d.col<>'notes' or d.deleted or coalesce(d.data->>'priv','')<>'true' or d.data->>'by'=s.mid
+           or s.mid = any(string_to_array(coalesce(d.data->>'for',''), ',')))
+      and (d.col not in ('meds','reports') or d.deleted or (d.col='reports' and coalesce(d.data->>'kind','')='bill')
+           or coalesce(d.data->>'who','')=s.mid or d.data->>'by'=s.mid
+           or not exists(select 1 from hx_docs q where q.household_id=s.hid and q.col='prefs' and q.id='mshare_'||coalesce(d.data->>'who','') and not q.deleted)
+           or exists(select 1 from hx_docs q where q.household_id=s.hid and q.col='prefs' and q.id='mshare_'||coalesce(d.data->>'who','') and not q.deleted
+                     and ((q.data->'v') ? s.mid or (q.data->'v') ? 'all')))
+  ),'[]'::jsonb));
+end $function$;
+
+create or replace function public.hx_mshare_guard() returns trigger language plpgsql security definer set search_path to 'public' as $$
+begin
+  if new.col='prefs' and new.id like 'mshare\_%' then
+    if new.updated_by is distinct from substr(new.id,8) then
+      if tg_op='UPDATE' then return old; else return null; end if;
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists hx_mshare_guard on hx_docs;
+create trigger hx_mshare_guard before insert or update on hx_docs for each row execute function hx_mshare_guard();
+
+create or replace function public.hx_mshare_bump() returns trigger language plpgsql security definer set search_path to 'public' as $$
+begin
+  if new.col='prefs' and new.id like 'mshare\_%' then
+    update hx_docs set updated_at=clock_timestamp()
+     where household_id=new.household_id and col in ('meds','reports') and not deleted
+       and coalesce(data->>'who','')=substr(new.id,8) and coalesce(data->>'kind','')<>'bill';
+  end if;
+  return null;
+end $$;
+drop trigger if exists hx_mshare_bump on hx_docs;
+create trigger hx_mshare_bump after insert or update on hx_docs for each row when (new.col='prefs') execute function hx_mshare_bump();
