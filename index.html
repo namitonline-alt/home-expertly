@@ -161,6 +161,7 @@ nav button{color:light-dark(#1F2937,#E5E7EB)!important;font-weight:700!important
 details.sdd summary::-webkit-details-marker,details.card>summary::-webkit-details-marker{display:none}details[open]>summary .ddv{transform:rotate(180deg)}.ddv{transition:transform .15s}
 h3.mhd{color:var(--ink)!important;font-size:19px!important;font-weight:800!important}
 html:not(.sr) #htiles{gap:8px}html:not(.sr) #htiles .tile{padding:7px 4px 7px;gap:2px;font-size:14px;line-height:1.15;border-radius:16px}html:not(.sr) #htiles .tile .ic{width:38px;height:38px;font-size:21px}html:not(.sr) #nstrip{padding-bottom:4px!important;margin-bottom:2px!important}
+.hchip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:0 11px!important;height:32px;min-height:0!important;margin:0!important;box-sizing:border-box;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;font-weight:600;line-height:1.2}
 </style>
 </head>
 <body>
@@ -500,6 +501,7 @@ const shortDate=()=>{const o=DLOC();return now.toLocaleDateString(o,{weekday:"sh
 const WXI=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c<=48?"🌫️":c<=67?"🌧️":c<=77?"❄️":c<=82?"🌦️":"⛈️";
 const WXW=c=>c===0?X("धूप","Sunny"):c<=2?X("हल्के बादल","Partly cloudy"):c===3?X("बादल","Cloudy"):c<=48?X("कोहरा","Fog"):c<=67?X("बारिश","Rain"):c<=77?X("बर्फ़","Snow"):c<=82?X("बौछार","Showers"):X("आँधी-तूफ़ान","Storm");
 const WXCITY={punjab:"Chandigarh",north:"New Delhi",south:"Bengaluru",gujarat:"Ahmedabad",maha:"Mumbai",bengal:"Kolkata",raj:"Jaipur",east:"Lucknow"};
+function wxChip(){const w=ls.get("wx",null);if((!w||Date.now()-w.ts>30*6e4)&&Date.now()-WXFAIL>6e4)wxGet();return w&&w.t!=null?`<button class="hchip" data-wxgps="1" title="${esc(WXW(w.c))}" aria-label="${esc(Math.round(w.t)+"°C "+WXW(w.c))}">${WXI(w.c)} ${Math.round(w.t)}°</button>`:`<button class="hchip" data-wxgps="1">🌡️ ${X("मौसम","Weather")}</button>`}
 let WXBUSY=false,WXFAIL=0;function wxTxt(){const w=ls.get("wx",null);if((!w||Date.now()-w.ts>30*6e4)&&Date.now()-WXFAIL>6e4)wxGet();return w&&w.t!=null?` · <button data-wxgps="1" style="border:0;background:none;color:inherit;font:inherit;text-align:left;width:100%;padding:0;width:auto;display:inline">${WXI(w.c)} ${Math.round(w.t)}°C ${WXW(w.c)}${w.city?" · "+esc(w.city):""}</button>`:` · <button data-wxgps="1" style="border:0;background:none;color:inherit;font:inherit;text-align:left;width:100%;padding:0;width:auto;display:inline;text-decoration:underline">🌡️ ${X("मौसम देखें","See weather")}</button>`}
 async function wxGet(force){if(WXBUSY||!navigator.onLine)return;WXBUSY=true;let ok=false;try{const h=here(),ar=homeArea();let la=h.lat,lo=h.lon,nm=h.city||"";if(la==null&&navigator.geolocation){let st="prompt";try{st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}if(st==="granted"||force){try{const pos=await new Promise((y,n)=>navigator.geolocation.getCurrentPosition(y,n,{timeout:9000,maximumAge:36e5}));la=pos.coords.latitude;lo=pos.coords.longitude;nm=""}catch(e){}}}
  if(la==null||lo==null){const cc=(h.cc||regK()||"IN");const tries=[h.city,ar.city,WXCITY[ar.v],cc==="IN"?"New Delhi":""].filter(Boolean).map(x=>String(x).replace(/,?\s*india$/i,"").trim());for(const q of tries){try{const g=await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name="+enc(q)+(cc?"&countryCode="+cc:""))).json();const r=g.results&&g.results[0];if(r){la=r.latitude;lo=r.longitude;nm=r.name;break}}catch(e){}}}
@@ -1061,7 +1063,7 @@ function vHome(){if(EASY())return vEasy();if(isAdm()&&!ls.get("permset_"+ME,0)&&
  {const tm=MEALS.map(m=>[m,S.meals.find(x=>x.id===TODAY+"_"+m[0])]).filter(x=>x[1]&&x[1].dishes);if(tm.length)ban.push(["🍽️",X("आज का खाना","Today's meals")+": "+tm.map(([m,x])=>X(m[2],m[3])+" "+tx(x.dishes)).join(" · "),"tasks"])}
  if(sk.length)ban.push(["🫙",X("खत्म होने वाला होगा","May be running out")+": "+sk.map(x=>tx(x.name)).join(" · "),"stock"]);
  const todo=mm.length+md.length+bl.length+sk.length+fx;
- return`${welcomeCard()}${adCard("home")}${nameStrip()}<div class="hello" style="gap:10px;margin-bottom:4px"><button data-pedit="${ME}" aria-label="photo" style="padding:0;border-radius:50%">${av(pn(ME),"s")}</button><div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3"><b style="font-size:18px">${esc(pn(ME))}</b> <span class="lead" style="margin:0;font-size:13px">· ${shortDate()}${wxTxt()}</span></div></div>
+ return`${welcomeCard()}${adCard("home")}${nameStrip()}<div class="hello" style="gap:8px;margin:2px 0 6px;align-items:center"><b style="font-size:20px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pn(ME))}</b><span class="hchip">${new Date().toLocaleDateString(DLOC(),{weekday:"short",day:"numeric",month:"short"})}</span>${wxChip()}</div>
  
  ${dayCards()}${gzCard()}${myTeam()?`<div class="btns" style="margin:0 0 10px">${S.att.find(a=>a.id===TODAY+"_"+ME)?"":`<button class="btn" data-myatt="1" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("आज की हाज़िरी","Mark attendance")}</button>`}<button class="btn g" data-go="myacc" style="flex:1;font-size:17px;padding:14px 10px">👤 ${X("मेरा हिसाब","My account")}</button></div>`:""}<button class="srbar" data-go="search">🔍 <span>${X("खोजें — ऐप या सोशल मीडिया","Search — app or social media")}</span></button>
  
@@ -1939,7 +1941,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.21-g";
+const APPV="2026.12.21-h";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
