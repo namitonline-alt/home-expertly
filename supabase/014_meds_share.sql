@@ -54,3 +54,14 @@ begin
 end $$;
 drop trigger if exists hx_mshare_bump on hx_docs;
 create trigger hx_mshare_bump after insert or update on hx_docs for each row when (new.col='prefs') execute function hx_mshare_bump();
+
+-- namit 16 Dec: family members (fam access) can never be removed from the app.
+create or replace function public.hx_fam_keep() returns trigger language plpgsql as $$
+begin
+  if old.fam and current_setting('hx.allow_fam_delete', true) is distinct from 'on' then
+    raise exception 'family members cannot be removed';
+  end if;
+  return old;
+end $$;
+drop trigger if exists hx_fam_keep on hx_members;
+create trigger hx_fam_keep before delete on hx_members for each row execute function hx_fam_keep();
