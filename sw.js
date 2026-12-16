@@ -1,8 +1,10 @@
 // Homezy service worker: app shell offline, network-first for the page, cache fonts.
-const V="hx-v160";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png"];
+const V="hx-v161";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="hx-share").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{const r=e.request;const u=new URL(r.url);
+ if(r.method==="POST"&&u.origin===location.origin&&u.pathname==="/share"){e.respondWith((async()=>{try{const fd=await r.formData(),fs=fd.getAll("files").filter(f=>f&&f.size),c=await caches.open("hx-share");for(const[i,f]of fs.entries())await c.put("/share-file/"+Date.now()+"-"+i,new Response(f,{headers:{"content-type":f.type||"application/octet-stream","x-name":encodeURIComponent(f.name||"report")}}));return Response.redirect("/?share="+fs.length,303)}catch(x){return Response.redirect("/",303)}})());return}
+ if(r.method!=="GET")return;
  if(u.hostname.endsWith("supabase.co"))return; // data sync always live
  if(r.mode==="navigate"&&u.pathname.startsWith("/games/")){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r)));return}
  if(r.mode==="navigate"){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put("/index.html",cp));return res}).catch(()=>caches.match("/index.html")));return}
