@@ -960,6 +960,19 @@ const sid=(lon,y)=>Math.floor((((lon-astroAyan(y))%360)+360)%360/30);
 function myRashi(){const me=S.people.find(p=>p.id===ME)||{},b=me.bday||"",t=me.btime||"";if(!/^\d{4}-\d\d-\d\d$/.test(b))return{r:-1};let y=+b.slice(0,4);const real=y>1900;if(!real)y=1990;
  if(real&&/^\d\d:\d\d$/.test(t)){const d=new Date(Date.UTC(y,+b.slice(5,7)-1,+b.slice(8,10),+t.slice(0,2),+t.slice(3,5))-330*6e4);return{r:sid(moonLon(astroJD(d)),y),moon:1}}
  const d=new Date(Date.UTC(y,+b.slice(5,7)-1,+b.slice(8,10),6));return{r:sid(sunLon(astroJD(d)),y),moon:0}}
+const AGA=[
+ [["नया काम शुरू करना, अपने लिए समय","Starting something new, time for yourself","Naya kaam shuru karna, apne liye samay"],["ज़िद करना, दूसरों की बात अनसुनी करना","Being stubborn, ignoring what others say","Zid karna, doosron ki baat ansuni karna"]],
+ [["घर वालों से प्यार से बात","Talking kindly with family","Ghar walon se pyaar se baat"],["कड़वे शब्द, जल्दबाज़ी में फ़ैसले","Harsh words, hasty decisions","Kadwe shabd, jaldbaazi mein faisle"]],
+ [["हिम्मत वाले काम, दोस्तों और भाई-बहन से बात","Bold steps, talking to friends and siblings","Himmat wale kaam, doston aur bhai-behen se baat"],["आलस, काम टालना","Laziness, putting work off","Aalas, kaam taalna"]],
+ [["घर पर समय, माँ और घर वालों के साथ","Time at home with mother and family","Ghar par samay, maa aur ghar walon ke saath"],["पुरानी बातों की चिंता","Worrying about old matters","Purani baaton ki chinta"]],
+ [["पढ़ाई, शौक, बच्चों के साथ समय","Learning, hobbies, time with children","Padhai, shauk, bachchon ke saath samay"],["बिना सोचे वादे करना","Making promises without thinking","Bina soche waade karna"]],
+ [["रुके हुए काम निपटाना, मेहनत","Finishing pending work, hard work","Ruke hue kaam niptaana, mehnat"],["बहस और झगड़ा","Arguments and quarrels","Behas aur jhagda"]],
+ [["मिलना-जुलना, जीवनसाथी के साथ समय","Meeting people, time with your partner","Milna-julna, jeevansaathi ke saath samay"],["दूसरों पर शक करना","Doubting others","Doosron par shak karna"]],
+ [["शांत रहना, पूजा या ध्यान","Staying calm, prayer or meditation","Shaant rehna, pooja ya dhyaan"],["जल्दबाज़ी, गुस्सा, जोखिम वाले काम","Rushing, anger, risky things","Jaldbaazi, gussa, jokhim wale kaam"]],
+ [["बड़ों का आशीर्वाद, सब्र","Blessings of elders, patience","Badon ka aashirvaad, sabr"],["आज ही बड़ा फ़ैसला करना","Making a big decision today itself","Aaj hi bada faisla karna"]],
+ [["काम और ज़िम्मेदारी पूरी करना","Completing work and duties","Kaam aur zimmedaari poori karna"],["काम अधूरा छोड़ना","Leaving work half done","Kaam adhoora chhodna"]],
+ [["दोस्तों से मिलना, अच्छी खबर बाँटना","Meeting friends, sharing good news","Doston se milna, acchi khabar baantna"],["ज़रूरत से ज़्यादा उम्मीदें","Expecting too much","Zaroorat se zyada ummeedein"]],
+ [["आराम, अपने लिए शांत समय","Rest, quiet time for yourself","Aaraam, apne liye shaant samay"],["बेकार की भाग-दौड़","Needless running around","Bekaar ki bhaag-daud"]]];
 const RAHU=[["4:30","6:00 PM"],["7:30","9:00 AM"],["3:00","4:30 PM"],["12:00","1:30 PM"],["1:30","3:00 PM"],["10:30","12:00 PM"],["9:00","10:30 AM"]];
 function vAstro(){const AR=myRashi(),r=AR.r,k="astro0_"+ME,head=`<h2>${WHEEL()} ${XH("आज आपका दिन","Your day today","Aaj aapka din")}</h2>`;
  if(r<0)return head+`<div class="card" style="padding:14px;font-size:17px">${XH("पहले अपनी प्रोफ़ाइल में एक बार जन्म तिथि, समय और जगह डालें।","First add your date, time and place of birth once in your profile.","Pehle apni profile mein ek baar janam tithi, samay aur jagah daalo.")}<br><button class="btn" data-pedit="${ME}" style="width:100%;margin-top:10px;font-size:18px">👤 ${XH("मेरी प्रोफ़ाइल खोलें","Open my profile","Meri profile kholo")}</button></div>`;
@@ -968,6 +981,8 @@ function vAstro(){const AR=myRashi(),r=AR.r,k="astro0_"+ME,head=`<h2>${WHEEL()} 
  const row=(ic,l,v)=>`<div style="display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0"><span style="font-size:30px">${ic}</span><div style="flex:1"><span class="lead" style="font-size:14px">${l}</span><br><b style="font-size:19px">${v}</b></div></div>`;
  return head+`<div class="card" style="padding:14px;border:2px solid #c9a227"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:44px">${Rs[3]}</span><div><b style="font-size:20px">${esc(pn(ME))}</b><br><span class="lead">${AR.moon?XH("चंद्र राशि: ","Moon sign: ","Chandra rashi: "):XH("सूर्य राशि: ","Sun sign: ","Surya rashi: ")}${XH(Rs[0],Rs[1],Rs[2])}</span></div></div>
  ${row(AGOOD[h]?"🌟":"🙂",XH("आज का दिन","Today","Aaj ka din"),esc(XH(t[0],t[1],t[2])))}
+ ${row("✅",XH("आज आपके लिए अच्छा","Good for you today","Aaj aapke liye accha"),esc(XH(...AGA[h][0])))}
+ ${row("⚠️",XH("आज इनसे बचें","Avoid today","Aaj inse bachein"),`<span style="color:#c0392b">${esc(XH(...AGA[h][1]))}</span>`)}
  ${row("🎨",XH("आज का शुभ रंग","Lucky colour today","Aaj ka shubh rang"),esc(XH(W[0],W[1],W[2])))}
  ${row("🔢",XH("आज का शुभ अंक","Lucky number today","Aaj ka shubh ank"),W[3])}
  ${row("⏰",XH("नया काम शुरू करने का अच्छा समय","Good time to start new work","Naya kaam shuru karne ka accha samay"),wd===3?esc(XH("आज अभिजीत मुहूर्त नहीं माना जाता। राहु काल छोड़कर कोई भी समय।","Abhijit muhurat is not taken on Wednesdays. Any time except Rahu kaal.","Aaj Abhijit muhurat nahi maana jaata. Rahu kaal chhod kar koi bhi samay.")):"11:40 AM – 12:30 PM <span class=\"lead\" style=\"font-size:13px\">("+XH("अभिजीत मुहूर्त","Abhijit muhurat","Abhijit muhurat")+")</span>")}
@@ -1804,7 +1819,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.20-e";
+const APPV="2026.12.20-f";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
