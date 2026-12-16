@@ -138,3 +138,7 @@ begin
 end $$;
 drop trigger if exists hx_fam_keep on hx_members;
 create trigger hx_fam_keep before delete on hx_members for each row execute function hx_fam_keep();
+
+-- 5) namit 16 Dec: ONLY the person who added something can delete it, everywhere (shopping list items too).
+--    Applied with: in hx_push replace  "and owner<>s.mid and c<>'items' then"  with  "and owner<>s.mid then"
+--    (done at apply time on the live function definition).
