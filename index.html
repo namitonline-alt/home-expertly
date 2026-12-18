@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Homezy</title><meta name="apple-mobile-web-app-title" content="Homezy"><meta name="application-name" content="Homezy">
 <meta name="claude:search" content="A calm white and aqua bilingual Hindi and English home app prototype for one household. Members sign in with their name and a PIN, keep grocery, medicine and household lists by voice with Blinkit and Zepto buttons, get medicine-time reminders, book Uber rides to saved places, press SOS to call saved emergency numbers, and log guests and attendance at the gate. A family-only locked folder holds bills, school fees, spending, a savings guide and each team member's pay, advances and pending amounts.">
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1b7f7a"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -184,6 +184,9 @@ html[data-v=home] #main>.hello>b::before{animation:hxbob 2.6s ease-in-out infini
 @keyframes hxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 header .brand{font-family:'Noto Serif Devanagari',Georgia,serif!important;font-style:italic;font-weight:700!important;letter-spacing:.5px!important;padding-right:4px;font-size:24px!important}
 header .brand small{font-family:Inter,system-ui,sans-serif!important;letter-spacing:.1px;font-weight:700!important;white-space:nowrap;font-style:normal;font-size:12px!important}
+header{gap:6px}header .brand{min-width:0}header .brand small{overflow:hidden;text-overflow:clip;line-height:1.3}html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:430px){header{padding-left:10px;padding-right:10px}header .pill{padding:0 9px}header .brand{font-size:21px!important}header .brand small{font-size:11px!important}}
+@media(max-width:370px){header .brand{font-size:19px!important}header .brand small{font-size:10px!important;letter-spacing:0}header .pill{padding:0 7px}}
 html[data-v=home] #htiles>*,html[data-v=home] #main>.card{background:rgba(255,255,255,.48)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 24px rgba(0,60,60,.12),inset 0 1px 0 #fff!important;border-radius:22px!important}
 html:not([data-th]){--mut:#2f4a52}
 html[data-v=home] #htiles>* b,html[data-v=home] #htiles>* span{color:#0d2a30;font-weight:700}
@@ -2104,7 +2107,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.23-c";
+const APPV="2026.12.23-d";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
