@@ -1139,7 +1139,7 @@ const QM=()=>[...S.meds.map(m=>m.name),"Crocin","Dolo 650","ORS",X("बैंड
 function quickNames(){const isM=LIST==="m",pend=new Set(S.items.filter(i=>!i.done).map(i=>norm(i.name))),cnt={};S.items.filter(i=>isM?i.list==="m":i.list!=="m").forEach(i=>{const k=tx(i.name);cnt[k]=(cnt[k]||0)+1});
  const hist=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]).slice(0,8),all=[...hist,...(isM?QM():QG())],seen=new Set(),out=[];for(const n of all){const k=norm(n);if(seen.has(k))continue;seen.add(k);out.push([n,pend.has(k)])}return out.slice(0,28)}
 let MEDWHO=null,MEDKEEP=false,CKSURE="";let MEDTAB="my",MEDSEG="t",MSHOPEN=false;
-const SHK={m:"mshare",r:"rshare",p:"pshare",d:"dshare"};
+const SHK={m:"mshare",r:"rshare",p:"pshare",d:"dshare",h:"hshare"};
 const secPref=(sec,who)=>((S.prefs||[]).find(x=>x.id===SHK[sec]+"_"+who&&!x.deleted)||{}).v;
 function secShare(sec,who){let v=secPref(sec,who);if(v===undefined&&(sec==="r"||sec==="p"))v=secPref("m",who);if(v===undefined&&(sec==="m"||sec==="h"))v=[];return v}
 function shSum(v){return !v||v.includes("all")?"👪 "+X("सब","Everyone"):v.length?esc(v.map(pn).join(", ")):"🔒 "+XH("सिर्फ़ मैं","Only me","Sirf main")}
@@ -2041,7 +2041,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.22-u";
+const APPV="2026.12.22-v";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
