@@ -187,6 +187,11 @@ header .brand small{font-family:Inter,system-ui,sans-serif!important;letter-spac
 html[data-v=home] #htiles>*,html[data-v=home] #main>.card{background:rgba(255,255,255,.48)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 24px rgba(0,60,60,.12),inset 0 1px 0 #fff!important;border-radius:22px!important}
 html:not([data-th]){--mut:#2f4a52}
 html[data-v=home] #htiles>* b,html[data-v=home] #htiles>* span{color:#0d2a30;font-weight:700}
+html[data-v=home] #main .gzc{background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.62))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 10px 28px rgba(0,60,60,.16),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5)!important}
+html[data-v=home] #main .gzc,html[data-v=home] #main .gzc *{color:#0d2a30}
+html[data-v=home] #main .gzc .lead{font-weight:700!important}
+html[data-v=home] #main .gzc b,html[data-v=home] #main .gzc strong{font-weight:800!important}
+html[data-v=home] #main .gzc div{font-weight:600}
 </style>
 </head>
 <body>
@@ -803,7 +808,7 @@ const ewM=w=>HIB()?w[1]:L==="hn"?w[2]:w[1]+" ("+w[2]+")";
 function sayEn(t){try{const u=new SpeechSynthesisUtterance(String(t));u.lang="en-IN";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const ewSaved=w=>S.notes.some(n=>n.kind==="vocab"&&n.by===ME&&norm(n.word)===norm(w));
 function ewSave(w,m,ex,exh){if(ewSaved(w)){toast("⭐ "+w);return}put("notes",{id:uid(),kind:"vocab",word:String(w).slice(0,40),mean:String(m||"").slice(0,200),ex:String(ex||"").slice(0,200),exh:String(exh||"").slice(0,200),by:ME,for:ME,ts:Date.now(),text:""});toast("⭐ "+X("सेव हो गया","Saved")+": "+w)}
-function gzCard(){if(ls.get("gzoff_"+ME,0))return"";const w=ewToday(),i=EW.indexOf(w);return`<div class="card" style="padding:10px 14px;position:relative;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center"><span style="font-size:24px">📘</span><span class="lead" style="flex:1;font-size:14px;margin:0">${X("आज का English शब्द","Today's English word")}</span><button class="btn g" data-gzsay="${i}" style="padding:4px 10px;font-size:17px" aria-label="listen">🔊</button><button class="btn g" data-go="gzw" style="padding:4px 10px;font-size:17px" aria-label="dictionary">📖</button><button data-gzoff="1" aria-label="hide" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:12px;line-height:1;padding:0">✕</button></div><button data-go="gzw" style="display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0 0;font:inherit;color:inherit"><b style="font-size:21px">${esc(w[0])}</b> <span style="font-size:17px">= ${esc(ewM(w))}</span></button><details style="margin:4px 0 0"><summary class="lead" style="font-size:14px;margin:0;cursor:pointer">${XH("उदाहरण देखो","See example","Example dekho")}</summary><span class="lead" style="font-size:15px;margin:0">“${esc(w[3])}”</span>${exH(ewH(w))}</details></div>`}
+function gzCard(){if(ls.get("gzoff_"+ME,0))return"";const w=ewToday(),i=EW.indexOf(w);return`<div class="card gzc" style="padding:10px 14px;position:relative;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center"><span style="font-size:24px">📘</span><span class="lead" style="flex:1;font-size:14px;margin:0">${X("आज का English शब्द","Today's English word")}</span><button class="btn g" data-gzsay="${i}" style="padding:4px 10px;font-size:17px" aria-label="listen">🔊</button><button class="btn g" data-go="gzw" style="padding:4px 10px;font-size:17px" aria-label="dictionary">📖</button><button data-gzoff="1" aria-label="hide" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:12px;line-height:1;padding:0">✕</button></div><button data-go="gzw" style="display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0 0;font:inherit;color:inherit"><b style="font-size:21px">${esc(w[0])}</b> <span style="font-size:17px">= ${esc(ewM(w))}</span></button><details style="margin:4px 0 0"><summary class="lead" style="font-size:14px;margin:0;cursor:pointer">${XH("उदाहरण देखो","See example","Example dekho")}</summary><span class="lead" style="font-size:15px;margin:0">“${esc(w[3])}”</span>${exH(ewH(w))}</details></div>`}
 const EWTPL=(pos,w)=>pos==="verb"?["I can "+w+" it.","मैं इसे "+w+" कर सकता हूँ।","Main ise "+w+" kar sakta hoon."]:pos==="adjective"?["That is really "+w+".","यह सच में बहुत "+w+" है।","Yeh sach mein bahut "+w+" hai."]:pos==="adverb"?["She finished the work "+w+".","उसने काम "+w+" ख़त्म किया।","Usne kaam "+w+" khatam kiya."]:["Let us talk about the "+w+" at home.","चलो घर पर "+w+" के बारे में बात करते हैं।","Chalo ghar par "+w+" ke baare mein baat karte hain."];
 let GZQ="",EWR=null,EWBUSY=false,EWP=-1,EWSHOW=false;
 async function ewLookup(q){q=String(q||"").trim();if(!q)return;EWBUSY=true;EWR=null;render();
@@ -2094,7 +2099,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.22-z";
+const APPV="2026.12.23-a";
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
