@@ -1,5 +1,5 @@
 // Homezy service worker: app shell offline, network-first for the page, cache fonts.
-const V="hx-v230";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png"];
+const V="hx-v231";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="hx-share").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;const u=new URL(r.url);
@@ -14,6 +14,6 @@ self.addEventListener("fetch",e=>{const r=e.request;const u=new URL(r.url);
 });
 // phone notifications
 self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={title:"Homezy",body:e.data&&e.data.text()}}
- e.waitUntil(self.registration.showNotification(d.title||"Homezy",{body:d.body||"",icon:"/icon-192.png",badge:"/icon-192.png",tag:d.tag||"hx",renotify:true,data:{url:d.url||"/"}}).then(()=>self.clients.matchAll({type:"window"})).then(cs=>cs.forEach(c=>c.postMessage({t:"push"}))))});
+ e.waitUntil(self.registration.showNotification(d.title||"Homezy",{body:d.body||"",icon:"/icon-192.png",badge:"/icon-192.png",tag:d.tag||"hx",renotify:true,vibrate:[90,60,90,60,200],data:{url:d.url||"/"}}).then(()=>self.clients.matchAll({type:"window"})).then(cs=>cs.forEach(c=>c.postMessage({t:"push"}))))});
 self.addEventListener("notificationclick",e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||"/";
  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{for(const c of cs){if("focus" in c){c.navigate&&c.navigate(url).catch(()=>{});return c.focus()}}return self.clients.openWindow(url)}))});
