@@ -29,13 +29,14 @@ Deno.serve(async (req) => {
       if (to) q = q.eq("member_id", to);
       const { data: subs } = await q;
       const body = "⏰ " + String(x.text || "").slice(0, 150) + (x.kind === "orem" && x.who ? " · " + x.who : "");
-      const url = x.kind === "orem" ? (x.ph ? waLink(x.ph, x.msg || x.text || "") : "/#orem") : "/#cal";
+      const url = x.kind === "orem" ? (x.ph ? waLink(x.ph, (x.msg || x.text || "") + (x.nofoot ? "" : "\n\n— ⏰ Reminder sent via HomeZy 🏡 · myhomezy.vercel.app")) : "/#orem") : "/#cal";
       const payload = JSON.stringify({ title: x.kind === "orem" && x.ph ? "⏰ Homezy · 📲 WhatsApp" : "⏰ Homezy", body, url, tag: (x.kind === "orem" ? "hx-or-" : "hx-rem-") + d.id });
+      let n = 0;
       await Promise.all((subs || []).map(async (s: any) => {
-        try { await webpush.sendNotification(s.sub, payload, { TTL: 3600, urgency: "high" }); sent++; }
+        try { await webpush.sendNotification(s.sub, payload, { TTL: 3600, urgency: "high" }); sent++; n++; }
         catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await sb.rpc("hx_sub_drop", { p_endpoint: s.sub && s.sub.endpoint }); }
       }));
-      await sb.from("hx_docs").update({ data: { ...x, sent: today }, updated_at: new Date().toISOString() }).eq("household_id", d.household_id).eq("col", d.col).eq("id", d.id);
+      await sb.from("hx_docs").update({ data: { ...x, sent: today, sentAt: now, sentN: n }, updated_at: new Date().toISOString() }).eq("household_id", d.household_id).eq("col", d.col).eq("id", d.id);
     }
     return json({ ok: true, sent });
   } catch (e) { return json({ error: String(e) }, 500); }

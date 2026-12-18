@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07181f"><title>Meowdoku · Homezy</title><link rel="stylesheet" href="common.css">
+<style>
+#lv{display:flex;gap:8px;justify-content:center;margin:12px 10px 4px;flex-wrap:wrap}
+#lv button{padding:10px 14px;font-size:15px}
+#info{display:flex;gap:8px;justify-content:center;margin:6px}
+#bd{display:grid;margin:8px auto;background:#0b2a33;border-radius:16px;padding:6px;box-shadow:0 14px 34px #0006,inset 0 0 0 2px #ffffff22;gap:0}
+.c{display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(180deg,#fdfbf4,#efe9da);color:#183d47;border:1px solid #c9c1ab;cursor:pointer;transition:background .12s;position:relative}
+.c.g{color:#0b2a33;background:linear-gradient(180deg,#e9e3d2,#dcd4bf)}
+.c.u{color:#1f7a8c}
+.c.hl{background:linear-gradient(180deg,#e2f4f1,#cdebe6)}
+.c.same{background:linear-gradient(180deg,#ffe8a3,#ffd76a)}
+.c.sel{background:linear-gradient(180deg,#ffd23f,#ffb703);color:#2a1a00;box-shadow:inset 0 0 0 3px #b86b00}
+.c.bad{color:#d62839;background:linear-gradient(180deg,#ffe0e4,#ffc9d0)}
+.c.pop{animation:pop .3s}
+.c.bt{border-top:3px solid #0b2a33}.c.bl{border-left:3px solid #0b2a33}
+#pad{display:grid;gap:8px;margin:10px auto;width:min(100% - 20px,460px)}
+#pad button{font-size:26px;font-weight:800;padding:12px 0;border-radius:16px;border:1px solid #ffffff22;color:#fff;background:linear-gradient(180deg,#ffffff2e,#ffffff14);box-shadow:0 3px 0 #0005}
+#pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #0005}
+#pad button.done{opacity:.3}
+#tools{display:flex;gap:8px;justify-content:center;margin:4px 10px 18px;flex-wrap:wrap}
+</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🐱 Meowdoku</h1><button id="snd">🔊</button></header>
+<div id="lv"></div>
+<div id="info"><span class="pill" id="hn">💡 0</span><span class="pill" id="mk" style="display:none"></span><span id="tm" style="display:none"></span></div>
+<div id="bd"></div>
+<div id="pad"></div>
+<div id="tools"><button class="btn g" id="er">⌫ मिटाओ · Erase</button><button class="btn g" id="ht">💡 मदद · Hint</button><button class="btn g" id="nw">🔄 नया · New</button></div>
+<p class="muted" style="text-align:center;margin:0 14px 24px;max-width:520px">हर लाइन, हर कॉलम और हर मोटे डिब्बे में हर बिल्ली एक ही बार आए। खाली खाने पर दबाएँ, फिर नीचे बिल्ली। कोई जल्दी नहीं, कोई टाइमर नहीं। · Every row, column and thick box gets each cat once. Tap an empty square, then a cat. No hurry, no timer.</p>
+<script src="fx.js"></script>
+<script>
+const LV=[["4","🐾 आसान · Easy 4×4",4,2,2,6],["6","🐾🐾 मध्यम · Medium 6×6",6,2,3,14],["6b","🐾🐾🐾 थोड़ा मुश्किल · Harder 6×6",6,2,3,19]];
+/* six original cats: different colour + a different mark on the forehead, so they can be told apart by colour OR by shape */
+const CC=[["#f4a259","#c46a1f","●"],["#8d99ae","#4a5568","★"],["#f7d774","#b8901a","♥"],["#5bc0be","#22777a","◆"],["#e5989b","#a85a5d","▲"],["#3d405b","#1b1d2e","✿"]];
+const cat=(v,big)=>{const [f,d,m]=CC[v-1];return`<svg viewBox="0 0 100 100" style="width:${big?"78%":"84%"};height:${big?"78%":"84%"};display:block"><path d="M18 44 L22 8 L44 28 Z M82 44 L78 8 L56 28 Z" fill="${f}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/><path d="M26 22 L28 14 L37 26Z M74 22 L72 14 L63 26Z" fill="#ffd1dc"/><ellipse cx="50" cy="56" rx="38" ry="34" fill="${f}" stroke="${d}" stroke-width="4"/><ellipse cx="36" cy="54" rx="6" ry="8" fill="#1b1d2e"/><ellipse cx="64" cy="54" rx="6" ry="8" fill="#1b1d2e"/><circle cx="38" cy="51" r="2.2" fill="#fff"/><circle cx="66" cy="51" r="2.2" fill="#fff"/><path d="M46 66 L54 66 L50 71Z" fill="#ff8fab"/><path d="M50 71 Q44 78 38 74 M50 71 Q56 78 62 74" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/><path d="M12 62 L30 64 M12 72 L30 68 M88 62 L70 64 M88 72 L70 68" stroke="${d}" stroke-width="2.5" stroke-linecap="round"/><text x="50" y="40" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui">${m}</text></svg>`};
+let L=localStorage.getItem("hz_mwd_lv")||"4";if(!["4","6","6b"].includes(L))L="4";let N,BR,BC,sol,giv,cur,sel=-1,mist=0,hints=0,t0=0,tAcc=0,won=0,timer;
+const $=id=>document.getElementById(id);FX.sndBtn($("snd"));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeSolution(){const base=(r,c)=>(BC*(r%BR)+Math.floor(r/BR)+c)%N;const rB=shuffle([...Array(N/BR).keys()]),cB=shuffle([...Array(N/BC).keys()]);
+ const rows=[].concat(...rB.map(b=>shuffle([...Array(BR).keys()]).map(r=>b*BR+r))),cols=[].concat(...cB.map(b=>shuffle([...Array(BC).keys()]).map(c=>b*BC+c))),nums=shuffle([...Array(N).keys()].map(i=>i+1));
+ const s=[];for(const r of rows)for(const c of cols)s.push(nums[base(r,c)]);return s}
+function ok(b,i,v){const r=Math.floor(i/N),c=i%N;for(let k=0;k<N;k++){if(b[r*N+k]===v||b[k*N+c]===v)return false}const br=r-r%BR,bc=c-c%BC;for(let y=0;y<BR;y++)for(let x=0;x<BC;x++)if(b[(br+y)*N+bc+x]===v)return false;return true}
+function count(b,lim){const i=b.indexOf(0);if(i<0)return 1;let n=0;for(let v=1;v<=N&&n<lim;v++)if(ok(b,i,v)){b[i]=v;n+=count(b,lim-n);b[i]=0}return n}
+function newGame(){const l=LV.find(x=>x[0]===L);[,,N,BR,BC]=l;const holes=l[5];sol=makeSolution();const b=sol.slice();let removed=0;
+ for(const i of shuffle([...Array(N*N).keys()])){if(removed>=holes)break;const k=b[i];b[i]=0;if(count(b.slice(),2)!==1)b[i]=k;else removed++}
+ giv=b.map(v=>v>0);cur=b.slice();sel=-1;mist=0;hints=0;tAcc=0;t0=Date.now();won=0;save();build()}
+function save(){localStorage.setItem("hz_mwd",JSON.stringify({L,N,BR,BC,sol,giv,cur,mist,hints,t:tAcc+(won?0:Date.now()-t0),won}))}
+function load(){try{const s=JSON.parse(localStorage.getItem("hz_mwd"));if(s&&s.L===L&&!s.won){({N,BR,BC,sol,giv,cur,mist,hints}=s);tAcc=s.t||0;t0=Date.now();won=0;sel=-1;build();return true}}catch(e){}return false}
+function lvBar(){$("lv").innerHTML=LV.map(l=>`<button class="btn ${l[0]===L?"on":"g"}" data-l="${l[0]}">${l[1]}</button>`).join("");$("lv").querySelectorAll("button").forEach(b=>b.onclick=()=>{FX.S.tap();L=b.dataset.l;localStorage.setItem("hz_mwd_lv",L);lvBar();if(!load())newGame()})}
+function build(){const sz=Math.min(innerWidth-28,460,innerHeight*.5),cs=Math.floor(sz/N);const bd=$("bd");bd.style.gridTemplateColumns=`repeat(${N},${cs}px)`;bd.innerHTML="";
+ for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N,d=document.createElement("div");d.className="c"+(r%BR===0&&r?" bt":"")+(c%BC===0&&c?" bl":"");d.style.height=cs+"px";d.onclick=()=>{sel=i;FX.S.tap();paint()};bd.appendChild(d)}
+ const pad=$("pad");pad.style.gridTemplateColumns=`repeat(${N},1fr)`;pad.innerHTML="";for(let v=1;v<=N;v++){const b=document.createElement("button");b.innerHTML=cat(v,1);b.setAttribute("aria-label","cat "+v);b.style.cssText="display:flex;align-items:center;justify-content:center;aspect-ratio:1;padding:4px";b.onclick=()=>put(v);pad.appendChild(b)}paint()}
+function paint(){const cells=$("bd").children,sv=sel>=0?cur[sel]:0,sr=Math.floor(sel/N),sc=sel%N,sb=sel>=0?(sr-sr%BR)*N+(sc-sc%BC):-1;
+ for(let i=0;i<N*N;i++){const d=cells[i],r=Math.floor(i/N),c=i%N,b=(r-r%BR)*N+(c-c%BC);d.innerHTML=cur[i]?cat(cur[i]):"";d.classList.toggle("g",giv[i]);d.classList.toggle("u",!giv[i]&&cur[i]>0);d.classList.toggle("bad",!giv[i]&&cur[i]>0&&cur[i]!==sol[i]);d.classList.toggle("sel",i===sel);d.classList.toggle("same",i!==sel&&sv>0&&cur[i]===sv);d.classList.toggle("hl",sel>=0&&i!==sel&&(r===sr||c===sc||b===sb))}
+ [...$("pad").children].forEach((b,k)=>b.classList.toggle("done",cur.filter(v=>v===k+1).length>=N));$("mk").textContent="❌ "+mist;$("hn").textContent="💡 "+hints}
+function put(v){if(sel<0||giv[sel]||won){FX.S.bad();return}cur[sel]=v;const d=$("bd").children[sel];d.classList.remove("pop");void d.offsetWidth;d.classList.add("pop");if(v!==sol[sel]){mist++;FX.S.bad();FX.vib(30);d.classList.add("shake");setTimeout(()=>d.classList.remove("shake"),300)}else FX.S.tap();paint();check();save()}
+$("er").onclick=()=>{if(sel>=0&&!giv[sel]){cur[sel]=0;paint();save()}};
+$("ht").onclick=()=>{if(won)return;let i=sel>=0&&!giv[sel]&&cur[sel]!==sol[sel]?sel:cur.findIndex((v,k)=>v!==sol[k]);if(i<0)return;cur[i]=sol[i];giv[i]=true;hints++;sel=i;FX.S.good();paint();check();save()};
+$("nw").onclick=()=>{FX.S.tap();newGame()};
+function check(){if(cur.every((v,i)=>v===sol[i])){won=1;tAcc+=Date.now()-t0;save();FX.S.win();FX.confetti();const s=Math.round(tAcc/1000),k="hz_mwd_best_"+L,b=+localStorage.getItem(k)||0;if(!b||s<b)localStorage.setItem(k,s);
+ const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="card" style="max-width:360px"><div class="big">🏆</div><h2 style="margin:8px 0">शाबाश! पूरा हो गया</h2><p class="muted" style="margin:0 0 6px">Well done! Puzzle solved</p><p style="font-size:40px;margin:4px 0">😺😸😻</p><p style="font-size:16px">💡 ${hints}</p><div class="row"><button class="btn" id="again">🔄 अगला · Next</button></div></div>`;document.body.appendChild(o);o.querySelector("#again").onclick=()=>{o.remove();newGame()}}}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+setInterval(()=>{if(!won&&!document.hidden)$("tm").textContent="⏱ "+fmt(Math.round((tAcc+Date.now()-t0)/1000))},500);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){tAcc+=Date.now()-t0;t0=Date.now();save()}else t0=Date.now()});
+addEventListener("keydown",e=>{const v=+e.key;if(v>=1&&v<=N)put(v);if(e.key==="Backspace")$("er").onclick()});
+addEventListener("resize",()=>build());
+lvBar();if(!load())newGame();
+</script></body></html>
