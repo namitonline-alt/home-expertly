@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07181f"><title>Mahjong Teen · Homezy</title><link rel="stylesheet" href="common.css">
+<style>
+.opt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 10px 0}
+.opt button{padding:8px 12px;font-size:14px}
+#info{text-align:center;margin:8px 6px 0;font-weight:700}
+#wrap{position:relative;margin:10px auto 6px}
+.t{position:absolute;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+ background:linear-gradient(180deg,#fffdf6,#efe6cf);border:1px solid #cdbf9c;color:#222;
+ box-shadow:3px 4px 0 #b9a77c,4px 6px 8px #0006;transition:transform .2s,filter .2s,opacity .25s}
+.t.blk{filter:brightness(.62) saturate(.7);cursor:default}
+.t.hint{animation:hint .8s ease-in-out 3}
+@keyframes hint{50%{transform:translateY(-5px) scale(1.08);box-shadow:0 0 0 4px #ffc53d,4px 6px 8px #0006}}
+#tray{display:flex;gap:5px;justify-content:center;margin:6px auto 4px;padding:8px;border-radius:16px;background:#0b2e38;border:2px solid #3ee0cf55;box-shadow:inset 0 3px 10px #0008;width:max-content;max-width:96vw}
+.sl{width:42px;height:50px;border-radius:9px;background:#ffffff10;border:1px dashed #ffffff30;display:flex;align-items:center;justify-content:center;font-size:28px}
+.sl.f{background:linear-gradient(180deg,#fffdf6,#efe6cf);border:1px solid #cdbf9c;box-shadow:2px 3px 0 #b9a77c}
+.sl.pop{animation:pop .35s ease-in}
+@keyframes pop{to{transform:scale(1.35);opacity:0}}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 10px 14px}
+.bar .btn{padding:11px 16px;font-size:16px}
+#msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000a;z-index:9}
+#msg div{background:#0f3440;border:1px solid #3ee0cf66;border-radius:20px;padding:22px;text-align:center;max-width:320px;color:#fff}
+</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🀄 Mahjong Teen</h1><button id="snd">🔊</button></header>
+<div class="opt" id="o1"></div>
+<div id="info"></div>
+<div id="wrap"></div>
+<div id="tray"></div>
+<div class="bar"><button class="btn g" id="bHint">💡 मदद · Hint</button><button class="btn g" id="bUndo">↩ वापस · Undo</button><button class="btn g" id="bMix">🔀 मिलाओ · Shuffle</button><button class="btn g" id="bNew">🆕 नया खेल · New</button></div>
+<p class="muted" style="text-align:center;margin:0 14px 24px;max-width:520px">ऊपर के ढेर से खुली टाइल दबाओ, वो नीचे की पट्टी में आ जाएगी। तीन एक जैसी टाइलें पट्टी में आते ही गायब हो जाती हैं। पट्टी में 7 जगह हैं, भरने मत देना। कोई जल्दी नहीं, आराम से खेलिए। · Tap a free tile on the pile, it drops into the tray below. Three of the same in the tray vanish. The tray has 7 spaces, don't let it fill up. No timer.</p>
+<div id="msg"><div id="mtx"></div></div>
+<script src="fx.js"></script>
+<script>
+const $=id=>document.getElementById(id);FX.sndBtn($("snd"));
+const SYM=["🥭","🍎","🍌","🍇","🍉","🍍","🍒","🥥","🍐","🍊","🍓","🥝","🌸","🌻","🌷","🌼","🪷","🍀","🪔","🫖","🔔","⭐","🌈","🧸","🎁","🪁","🦚","🐘","🐢","🦋","🐟","🐇"];
+// layers: [cols,rows,x0,y0] in tile units; upper layers are offset by half a tile
+const LAY=[
+ {n:"आसान · Easy",L:[[6,4,0,0],[5,3,.5,.5],[2,1,2,1.5]]},          // 24+15+2=41 -> trimmed to 39
+ {n:"मध्यम · Medium",L:[[6,5,0,0],[5,4,.5,.5],[4,3,1,1],[1,1,2.5,2]]}, // 30+20+12+1=63
+ {n:"मुश्किल · Hard",L:[[7,6,0,0],[6,5,.5,.5],[5,4,1,1],[4,3,1.5,1.5]]}]; // 42+30+20+12=104 -> 102
+const KIND=[8,10,14],SLOTS=7;
+let st=JSON.parse(localStorage.getItem("hz_mjt")||'{"s":0}'),T=[],tray=[],hist=[],TW=46,TH=54,busy=0;
+function opts(){$("o1").innerHTML=LAY.map((l,i)=>`<button class="btn ${st.s===i?"on":"g"}" data-v="${i}">${l.n}</button>`).join("");$("o1").querySelectorAll("button").forEach(b=>b.onclick=()=>{FX.S.tap();st.s=+b.dataset.v;localStorage.setItem("hz_mjt",JSON.stringify(st));opts();start()})}
+function positions(){const P=[];LAY[st.s].L.forEach(([c,r,x0,y0],z)=>{for(let y=0;y<r;y++)for(let x=0;x<c;x++)P.push({x:x0+x,y:y0+y,z})});P.length-=P.length%3;return P}
+const over=(a,b)=>Math.abs(a.x-b.x)<1&&Math.abs(a.y-b.y)<1;
+const isFree=(i,live)=>{const a=T[i];for(const j of live){const b=T[j];if(b.z>a.z&&over(a,b))return false}return true};
+const live=()=>T.map((t,i)=>t.on?i:-1).filter(i=>i>=0);
+// solvable deal: repeatedly take 3 free tiles from what remains and give them one picture
+function deal(idx){for(let k=0;k<300;k++){const L=new Set(idx),order=[];let ok=true;while(L.size){const A=[...L],fr=A.filter(i=>isFree(i,A));if(fr.length<3){ok=false;break}fr.sort(()=>Math.random()-.5);const g=fr.slice(0,3);order.push(g);g.forEach(i=>L.delete(i))}
+ if(!ok)continue;window.ORD=order;const pool=SYM.slice().sort(()=>Math.random()-.5).slice(0,KIND[st.s]);order.forEach((g,n)=>{const s=pool[n%pool.length];g.forEach(i=>T[i].s=s)});return true}return false}
+function start(){T=positions().map(p=>({...p,s:"",on:true}));tray=[];hist=[];deal(T.map((_,i)=>i));layout();draw()}
+function layout(){let mx=0,my=0;T.forEach(t=>{mx=Math.max(mx,t.x+1);my=Math.max(my,t.y+1)});const w=Math.min(innerWidth-20,520);TW=Math.floor(w/(mx+.2));TH=Math.round(TW*1.18);$("wrap").style.width=Math.ceil(mx*TW+8)+"px";$("wrap").style.height=Math.ceil(my*TH+10)+"px"}
+function draw(){const L=live();$("wrap").innerHTML=L.map(i=>{const t=T[i],f=isFree(i,L);return `<div class="t${f?"":" blk"}" data-i="${i}" style="left:${t.x*TW-t.z*3}px;top:${t.y*TH-t.z*4}px;width:${TW-4}px;height:${TH-4}px;font-size:${Math.round(TW*.6)}px;z-index:${t.z*10+Math.round(t.y)}">${t.s}</div>`}).join("");
+ $("wrap").querySelectorAll(".t:not(.blk)").forEach(e=>e.onclick=()=>pick(+e.dataset.i));
+ drawTray();$("info").textContent=`बची टाइलें · Tiles left: ${L.length+tray.length}`}
+function drawTray(pop){let h="";for(let k=0;k<SLOTS;k++){const s=tray[k];h+=`<div class="sl${s?" f":""}${pop&&pop.includes(k)?" pop":""}">${s?T[s].s:""}</div>`}$("tray").innerHTML=h}
+function pick(i){if(busy)return;FX.S.tap();T[i].on=false;hist.push(i);
+ // keep same pictures together in the tray
+ let at=tray.length;for(let k=tray.length-1;k>=0;k--)if(T[tray[k]].s===T[i].s){at=k+1;break}tray.splice(at,0,i);
+ const same=tray.map((j,k)=>T[j].s===T[i].s?k:-1).filter(k=>k>=0);draw();
+ if(same.length===3){busy=1;drawTray(same);setTimeout(()=>{FX.S.good();tray=tray.filter((_,k)=>!same.includes(k));hist=[];busy=0;draw();check()},330)}else check()}
+function check(){if(!live().length&&!tray.length){FX.S.good();FX.confetti&&FX.confetti();show("🎉 शाबाश! सब टाइलें हट गईं।<br>Well done, all tiles cleared!")}
+ else if(tray.length>=SLOTS){FX.S.bad();show("पट्टी भर गई। कोई बात नहीं 🙂<br>The tray is full. No worries.<br><br><button class='btn' id='mU'>↩ आखिरी वापस · Undo</button>")}}
+function show(h){$("mtx").innerHTML=h+"<br><br><button class='btn g' id='mN'>🆕 नया खेल · New</button>";$("msg").style.display="flex";$("mN").onclick=()=>{$("msg").style.display="none";start()};const u=$("mU");if(u)u.onclick=()=>{$("msg").style.display="none";undo()}}
+function undo(){const i=hist.pop();if(i==null)return;FX.S.tap();tray=tray.filter(j=>j!==i);T[i].on=true;draw()}
+function hint(){const L=live(),fr=L.filter(i=>isFree(i,L));let best=null;
+ for(const j of tray){const m=fr.find(i=>T[i].s===T[j].s);if(m!=null){best=m;break}}
+ if(best==null){const c={};fr.forEach(i=>c[T[i].s]=(c[T[i].s]||0)+1);best=fr.find(i=>c[T[i].s]>=2)??fr[0]}
+ const e=$("wrap").querySelector(`[data-i="${best}"]`);if(e){e.classList.remove("hint");void e.offsetWidth;e.classList.add("hint")}}
+function mix(){FX.S.tap();const L=live(),S=L.map(i=>T[i].s).sort(()=>Math.random()-.5);L.forEach((i,k)=>T[i].s=S[k]);draw()}
+$("bHint").onclick=hint;$("bUndo").onclick=undo;$("bMix").onclick=mix;$("bNew").onclick=()=>{FX.S.tap();start()};
+addEventListener("resize",()=>{layout();draw()});opts();start();
+</script></body></html>
