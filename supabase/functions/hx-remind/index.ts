@@ -1,0 +1,42 @@
+// hx-remind: runs every minute (pg_cron + pg_net). Sends the push for calendar reminders (notes kind "rem")
+// and Home 2 office reminders (cfg kind "orem") whose date + time has come, once per day.
+// Home 1 reminders go only to the person they are for (or everyone in that home when "all").
+import webpush from "npm:web-push@3.6.7";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
+const waLink = (ph: string, msg: string) => { let d = String(ph || "").replace(/\D/g, ""); if (d.length === 10) d = "91" + d; return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg || ""); };
+
+Deno.serve(async (req) => {
+  try {
+    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: sec } = await sb.from("hx_secrets").select("k,v").in("k", ["cron_key", "vapid_public", "vapid_private"]);
+    const S: Record<string, string> = {}; (sec || []).forEach((r: any) => S[r.k] = r.v);
+    if (!S.cron_key || req.headers.get("x-cron-key") !== S.cron_key) return json({ error: "no" }, 403);
+    webpush.setVapidDetails("https://myhomezy.vercel.app", S.vapid_public, S.vapid_private);
+    const ist = new Date(Date.now() + 5.5 * 3600e3), today = ist.toISOString().slice(0, 10), now = ist.toISOString().slice(11, 16);
+    const back = new Date(ist.getTime() - 30 * 60e3).toISOString().slice(11, 16);
+    const inWin = (t: string) => t <= now && (back > now ? true : t >= back);
+    const { data: docs } = await sb.from("hx_docs").select("household_id,col,id,data").eq("deleted", false).in("col", ["notes", "cfg"]).in("data->>kind", ["rem", "orem"]).neq("data->>time", "");
+    let sent = 0;
+    for (const d of docs || []) {
+      const x: any = d.data || {}; if (!x.time || x.sent === today) continue;
+      const dayOk = x.date === today || (x.kind === "rem" && x.yearly && String(x.date || "").slice(5) === today.slice(5));
+      if (!dayOk || !inWin(String(x.time))) continue;
+      if (x.kind === "orem" && x.done) continue;
+      let q = sb.from("hx_push_subs").select("sub").eq("household_id", d.household_id);
+      const to = x.kind === "orem" ? (x.by || "") : (x.for && x.for !== "all" ? x.for : "");
+      if (to) q = q.eq("member_id", to);
+      const { data: subs } = await q;
+      const body = "⏰ " + String(x.text || "").slice(0, 150) + (x.kind === "orem" && x.who ? " · " + x.who : "");
+      const url = x.kind === "orem" ? (x.ph ? waLink(x.ph, x.msg || x.text || "") : "/#orem") : "/#cal";
+      const payload = JSON.stringify({ title: x.kind === "orem" && x.ph ? "⏰ Homezy · 📲 WhatsApp" : "⏰ Homezy", body, url, tag: (x.kind === "orem" ? "hx-or-" : "hx-rem-") + d.id });
+      await Promise.all((subs || []).map(async (s: any) => {
+        try { await webpush.sendNotification(s.sub, payload, { TTL: 3600, urgency: "high" }); sent++; }
+        catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await sb.rpc("hx_sub_drop", { p_endpoint: s.sub && s.sub.endpoint }); }
+      }));
+      await sb.from("hx_docs").update({ data: { ...x, sent: today }, updated_at: new Date().toISOString() }).eq("household_id", d.household_id).eq("col", d.col).eq("id", d.id);
+    }
+    return json({ ok: true, sent });
+  } catch (e) { return json({ error: String(e) }, 500); }
+});

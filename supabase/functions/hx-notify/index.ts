@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
     const { data, error } = await sb.rpc("hx_notify_targets", { p_token: token, p_for: to || "all" });
     if (error) return json({ error: error.message }, 403);
     webpush.setVapidDetails("https://myhomezy.vercel.app", data.pub, data.priv);
-    const META: Record<string, [string, string, string]> = { chat: ["💬 ", "/#chat", "hx-chat"], msg: ["✉️ ", "/#msgs", "hx-msg"], task: ["📋 ", "/#tasks", "hx-task"], ann: ["📢 ", "/#home", "hx-ann"], list: ["🛒 ", "/#list", "hx-list"] };
+    const META: Record<string, [string, string, string]> = { chat: ["💬 ", "/#chat", "hx-chat"], msg: ["✉️ ", "/#msgs", "hx-msg"], task: ["📋 ", "/#tasks", "hx-task"], ann: ["📢 ", "/#home", "hx-ann"], list: ["🛒 ", "/#list", "hx-list"], menu: ["🍽️ ", "/#tasks", "hx-menu"], rem: ["⏰ ", "/#cal", "hx-rem"] };
     const m = META[kind] || META.chat;
     const payload = JSON.stringify({ title: m[0] + (data.from || "Homezy"), body: String(text).slice(0, 180), url: m[1], tag: m[2] });
     let sent = 0, dropped = 0;

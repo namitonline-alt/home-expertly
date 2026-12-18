@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07181f"><title>Mahjong Jodi · Homezy</title><link rel="stylesheet" href="common.css">
+<style>
+.opt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 10px 0}
+.opt button{padding:8px 12px;font-size:14px}
+#info{display:flex;gap:8px;justify-content:center;margin:10px 6px 4px;flex-wrap:wrap}
+#wrap{position:relative;margin:8px auto 10px}
+.t{position:absolute;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+ background:linear-gradient(180deg,#fffdf6,#efe6cf);border:1px solid #cdbf9c;color:#222;
+ box-shadow:3px 4px 0 #b9a77c,4px 6px 8px #0006;transition:transform .15s,filter .2s,opacity .25s}
+.t.blk{filter:brightness(.72) saturate(.75)}
+.t.sel{background:linear-gradient(180deg,#bff7ef,#7fe3d6);border-color:#1fa99c;transform:translate(-2px,-3px)}
+.t.hint{animation:hint .8s ease-in-out 3}
+.t.gone{opacity:0;transform:scale(.6);pointer-events:none}
+@keyframes hint{50%{transform:translate(-2px,-4px) scale(1.08);box-shadow:0 0 0 4px #ffc53d,4px 6px 8px #0006}}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 10px 18px}
+.bar .btn{padding:11px 16px;font-size:16px}
+</style></head><body>
+<header><a href="/#games">‹ Homezy</a><h1>🀄 Mahjong Jodi</h1><button id="snd">🔊</button></header>
+<div class="opt" id="o1"></div>
+<div id="info"></div>
+<div id="wrap"></div>
+<div class="bar"><button class="btn g" id="bHint">💡 मदद · Hint</button><button class="btn g" id="bUndo">↩ वापस · Undo</button><button class="btn g" id="bMix">🔀 मिलाओ · Shuffle</button><button class="btn g" id="bNew">🆕 नया खेल · New</button></div>
+<p class="muted" style="text-align:center;margin:0 14px 24px;max-width:520px">एक जैसी दो खुली टाइलें दबाओ, वो हट जाएँगी। खुली टाइल वो है जिसके ऊपर कुछ न हो और बाएँ या दाएँ एक तरफ़ खाली हो (चमकती हुई)। कोई जल्दी नहीं, आराम से खेलिए। · Tap two matching free tiles to remove them. A free tile has nothing on top and one open side (the bright ones). No timer, play at ease.</p>
+<script src="fx.js"></script>
+<script>
+const $=id=>document.getElementById(id);FX.sndBtn($("snd"));
+const SYM=["🥭","🍎","🍌","🍇","🍉","🍍","🍒","🥥","🍐","🍊","🍓","🥝","🌸","🌻","🌷","🌼","🪷","🍀","🪔","🫖","🔔","⭐","🌙","☀️","🕰️","🧸","🎁","🪁","🦚","🐘","🐢","🦋","🐟","🐇","🐄","🐦","📚","🎵","☂️","🏵️","🧶","🍋"];
+// layouts: [cols,rows,x0,y0] per layer, in tile units; upper layers sit half a tile in
+const LAY=[
+ {n:"आसान · Easy",L:[[6,4,0,0],[4,2,1,1],[2,1,2,1.5]]},
+ {n:"मध्यम · Medium",L:[[8,4,0,0],[6,2,1,1],[4,1,2,1.5]]},
+ {n:"मुश्किल · Hard",L:[[8,6,0,0],[6,4,1,1],[4,2,2,2],[2,1,3,2.5]]}];
+let st=JSON.parse(localStorage.getItem("hz_mj")||'{"s":0}'),T=[],sel=-1,hist=[],done=0,TW=40,TH=52;
+function opts(){$("o1").innerHTML=LAY.map((l,i)=>`<button class="btn ${st.s===i?"on":"g"}" data-v="${i}">${l.n}</button>`).join("");$("o1").querySelectorAll("button").forEach(b=>b.onclick=()=>{FX.S.tap();st.s=+b.dataset.v;localStorage.setItem("hz_mj",JSON.stringify(st));opts();start()})}
+function positions(){const P=[];LAY[st.s].L.forEach(([c,r,x0,y0],z)=>{for(let y=0;y<r;y++)for(let x=0;x<c;x++)P.push({x:x0+x,y:y0+y,z})});return P}
+const over=(a,b)=>Math.abs(a.x-b.x)<1&&Math.abs(a.y-b.y)<1;
+function isFree(i,live){const a=T[i];if(a.gone)return false;let L=false,R=false;for(const j of live){if(j===i)continue;const b=T[j];if(b.z===a.z+1&&over(a,b))return false;if(b.z===a.z&&Math.abs(a.y-b.y)<1){if(Math.abs(b.x-(a.x-1))<.01)L=true;if(Math.abs(b.x-(a.x+1))<.01)R=true}}return !(L&&R)}
+const liveIdx=()=>T.map((t,i)=>t.gone?-1:i).filter(i=>i>=0);
+// assign symbols so the board is always solvable: simulate removing two free tiles at a time
+function deal(idx){for(let tries=0;tries<200;tries++){const live=new Set(idx),order=[];let ok=true;const saveG=idx.map(i=>T[i].gone);while(live.size){const L=[...live],fr=L.filter(i=>isFree(i,L));if(fr.length<2){ok=false;break}fr.sort(()=>Math.random()-.5);const a=fr[0],b=fr[1];order.push([a,b]);live.delete(a);live.delete(b);T[a].gone=T[b].gone=true}
+  idx.forEach((i,k)=>T[i].gone=saveG[k]);if(!ok)continue;const pool=SYM.slice().sort(()=>Math.random()-.5);order.forEach((p,k)=>{const s=pool[k%pool.length];T[p[0]].s=T[p[1]].s=s});return true}return false}
+function start(){T=positions().map(p=>({...p,s:"",gone:false}));sel=-1;hist=[];done=0;deal(T.map((_,i)=>i));layout();draw()}
+function layout(){const L=LAY[st.s].L[0],w=Math.min(innerWidth-28,560);TW=Math.floor(w/(L[0]+.3));TH=Math.round(TW*1.28);const maxH=innerHeight-300;if(TH*L[1]+16>maxH&&maxH>200){TH=Math.floor((maxH-16)/L[1]);TW=Math.round(TH/1.28)}$("wrap").style.width=(TW*L[0]+10)+"px";$("wrap").style.height=(TH*L[1]+14)+"px"}
+function draw(){const live=liveIdx(),fs=Math.round(TW*.62);$("wrap").innerHTML=T.map((t,i)=>t.gone?"":`<div class="t ${isFree(i,live)?"":"blk"} ${i===sel?"sel":""}" data-i="${i}" style="left:${t.x*TW-t.z*4+6}px;top:${t.y*TH-t.z*5+8}px;width:${TW-3}px;height:${TH-3}px;z-index:${t.z*100+Math.round(t.y*10)+Math.round(t.x)};font-size:${fs}px">${t.s}</div>`).join("");
+ $("wrap").querySelectorAll(".t").forEach(d=>d.onclick=()=>tap(+d.dataset.i));const left=live.length;$("info").innerHTML=`<span class="pill">🀄 ${left} टाइल बचीं · tiles left</span><span class="pill">✅ ${(T.length-left)/2} जोड़ी · pairs</span>`;if(left&&!movesLeft())$("info").innerHTML+=`<span class="pill" style="background:#ffc53d;color:#2a1a00">🔀 कोई जोड़ी नहीं, "मिलाओ" दबाइए · No pairs, tap Shuffle</span>`}
+function movesLeft(){const live=liveIdx(),fr=live.filter(i=>isFree(i,live)),seen={};for(const i of fr){if(seen[T[i].s]!==undefined)return [seen[T[i].s],i];seen[T[i].s]=i}return null}
+function tap(i){const live=liveIdx();if(!isFree(i,live)){FX.vib&&FX.vib(15);return}FX.S.tap();if(sel===-1||sel===i){sel=sel===i?-1:i;draw();return}
+ if(T[sel].s===T[i].s){const a=sel,b=i;T[a].gone=T[b].gone=true;hist.push([a,b]);sel=-1;FX.S.good();FX.vib&&FX.vib(20);draw();if(!liveIdx().length)win()}else{sel=i;draw()}}
+function win(){FX.S.win();FX.confetti();const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="card" style="max-width:360px"><div class="big">🀄</div><h2 style="margin:8px 0">शाबाश! सब जोड़ियाँ पूरी · Well done!</h2><p style="font-size:17px">${T.length/2} जोड़ी · pairs ✅</p><button class="btn" id="again">🆕 फिर खेलें · Play again</button></div>`;document.body.appendChild(o);$("again").onclick=()=>{o.remove();start()}}
+$("bHint").onclick=()=>{const m=movesLeft();if(!m){FX.S.tap();return}draw();m.forEach(i=>{const d=$("wrap").querySelector(`[data-i="${i}"]`);if(d)d.classList.add("hint")})};
+$("bUndo").onclick=()=>{const h=hist.pop();if(!h)return;h.forEach(i=>T[i].gone=false);sel=-1;FX.S.tap();draw()};
+$("bMix").onclick=()=>{const live=liveIdx();deal(live);sel=-1;FX.S.pow();draw()};
+$("bNew").onclick=()=>{FX.S.tap();start()};
+addEventListener("resize",()=>{layout();draw()});
+opts();start();
+</script></body></html>
