@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HomeZy – ऐप कैसे चलाएँ</title>
+<title>HomeZy – How to use the app</title>
 <style>
 :root{--pri:#1B7F7A;--pri2:#0F5C58;--acc:#B8975A;--bg:#EEF6F5;--ink:#16303A;--mut:#5B6F75;--line:#D3E3E1;--sos:#D93B3B;--card:#fff}
 *{box-sizing:border-box}
@@ -67,21 +67,21 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.25}
 </head>
 <body>
 <div class="wrap">
- <div class="top"><div class="logo">HomeZy<small>Ease in every corner</small></div><a class="badge" href="/" style="text-decoration:none;color:var(--pri);border-color:var(--pri);font-size:14px">↩ ऐप पर वापस</a></div>
+ <div class="top"><div class="logo">HomeZy<small>Ease in every corner</small></div><a class="badge" href="/" style="text-decoration:none;color:var(--pri);border-color:var(--pri);font-size:14px">↩ Back to app</a></div>
  <div class="tabs" id="tabs"></div>
  <div class="phone">
   <div class="ph-bar"><span class="pill">☰</span><b>HomeZy</b><span style="flex:1"></span><span class="pill sos">SOS</span><span class="pill">हिं</span><span class="av" style="background:#C98A55;width:24px;height:24px;font-size:11px">र</span></div>
   <div class="step" id="step"></div>
   <div class="dots" id="dots"></div>
-  <div class="nav"><button class="prev" id="prev">‹ पीछे</button><button class="say" id="say" aria-label="बोलकर सुनाएँ">🔊</button><button class="next" id="next">आगे ›</button></div>
+  <div class="nav"><button class="prev" id="prev">‹ Back</button><button class="say" id="say" aria-label="बोलकर सुनाएँ">🔊</button><button class="next" id="next">Next ›</button></div>
  </div>
- <p class="note">👵👴 बुज़ुर्गों के लिए: हर स्क्रीन पर सिर्फ़ एक चीज़, बड़े अक्षर, और “आगे” दबाते ही ऐप ख़ुद बोलकर समझाती है। उँगली से बाएँ-दाएँ खिसकाकर भी आगे-पीछे जा सकते हैं।<br><br>ये ट्यूटोरियल कभी भी ☰ मेन्यू › 📖 “ऐप कैसे चलाएँ” से दोबारा देखें।</p>
+ <p class="note">👵👴 Made for everyone: one thing per screen, big letters, and the app explains each step aloud when you tap “Next”. Swipe left or right too.<br><br>Watch again anytime: ☰ › App settings › 📖 Tutorial.</p>
 </div>
 <script>
 const A=["#1B7F7A","#C98A55","#6A5ACD","#D96A6A"];
 const av=(l,i)=>`<span class="av" style="background:${A[i%4]}">${l}</span>`;
 const T={
-start:{n:"शुरुआत",i:"🚀",steps:[
+start:{n:"Getting started",i:"🚀",steps:[
  ["📲","ऐप ऐसे खुलती है","WhatsApp पर आया HomeZy का लिंक दबाएँ — ऐप खुल जाएगी। Play Store से कुछ डाउनलोड नहीं करना।","Tap the HomeZy link you got on WhatsApp. Nothing to download from the Play Store.",`<div class="card">💬 नमस्ते 🙏 हमारे घर की HomeZy ऐप:<br><b style="color:var(--pri)">myhomezy.vercel.app/?h=…</b></div><div class="mb">👆 लिंक दबाएँ</div>`],
  ["📌","फ़ोन की स्क्रीन पर आइकन बनाएँ","एक बार ⋮ › “Add to Home screen” दबा दें। अब बाकी ऐप्स की तरह आइकन से खुलेगी।","Tap ⋮ › “Add to Home screen” once. It then opens from an icon like any app.",`<div class="row"><div class="mb g">⋮ मेन्यू</div><div class="mb">➕ Add to Home screen</div></div>`],
  ["🙋","अपना नाम चुनें, PIN डालें","लिस्ट में अपना नाम दबाएँ। पहली बार PIN है 1234 — फिर अपना नया 4 अंकों का PIN बनाएँ।","Tap your name. The first PIN is 1234 — then make your own 4-digit PIN.",`<div style="text-align:center">${av("र",1)} ${av("न",0)} ${av("सं",2)} ${av("आ",3)}</div><div class="pin"><i>•</i><i>•</i><i>•</i><i>•</i></div>`],
@@ -118,20 +118,21 @@ biz:{n:"Business",i:"💼",steps:[
  ["🤝","छोटा लेन-देन","छोटा उधार लिया / दिया — एक एंट्री में ₹10,000 तक। किसे दिखाना है, आप चुनें।","Small lend & borrow, up to ₹10,000 per entry, private by choice.",`<div class="card">↗️ दिया: ₹2,000 — रमेश<br><span style="font-size:13px;color:var(--mut)">🔒 सिर्फ़ मुझे दिखे</span></div>`],
  ["👥","हेड / पार्टनर जोड़ें","Business होम पर “👥 हेड / पार्टनर जोड़ें” — विदेश में बैठा बेटा भी जुड़ जाए और सब देखे।","Add a partner — even one abroad sees everything.",`<div class="mb">👥 हेड / पार्टनर जोड़ें</div><div class="card">📲 WhatsApp पर लिंक और PIN चला जाएगा</div>`]
 ]}};
+const ENT={"start": ["How the app opens", "Put an icon on your phone screen", "Pick your name, enter the PIN", "The top bar", "Use your voice", "Changing homes (Home 1 · Home 2 · Business)", "Can't read? Listen"], "home": ["Your home's app", "The names strip", "Today's jobs", "Shopping list", "Today's food", "Medicine reminders", "Car papers", "Where is it kept?", "Calendar and birthdays", "Games, horoscope, English", "SOS in an emergency"], "biz": ["Your Business app", "This week at a glance", "Add a new client", "The client file", "Many items at once", "Read or not? No confusion", "Where the work has reached", "Quick messages", "Office staff", "Heads' Room", "Office reminders", "Small lend & borrow", "Add a head / partner"]};
 let tab=(["start","home","biz"].includes((location.hash||"").slice(1))?location.hash.slice(1):"start"),i=0,AUTO=true;
 const $=id=>document.getElementById(id);
 function draw(){const S=T[tab].steps,s=S[i];
  $("tabs").innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k===tab?"on":""}" data-t="${k}"><span>${v.i}</span>${v.n}</button>`).join("");
- if(i>=S.length){$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>बस इतना ही!</h2><p class="txt">अब आप ${T[tab].n} चला सकते हैं। कुछ भूल जाएँ तो ☰ › ट्यूटोरियल से दोबारा देख लें।</p><p class="en">That's it! Watch again anytime from ☰ › Tutorial.</p>${tab!=="biz"?`<a class="mb g" href="/" style="text-decoration:none">↩ ऐप पर वापस जाएँ</a><div class="mb" data-t="${tab==="start"?"home":"biz"}">आगे: ${tab==="start"?"🏠 Home 1 / Home 2":"💼 Business"} ›</div>`:`<a class="mb" href="/" style="text-decoration:none">↩ ऐप पर वापस जाएँ</a><div class="mb g" data-t="start">🚀 फिर से शुरुआत देखें</div>`}</div>`}
- else $("step").innerHTML=`<div class="cnt">${T[tab].i} ${T[tab].n} · ${i+1} / ${S.length}</div><div class="ic">${s[0]}</div><h2>${s[1]}</h2><p class="txt">${s[2]}</p><p class="en">${s[3]}</p><div class="mock"><div class="lbl">ऐप में ऐसा दिखेगा · IN THE APP</div>${s[4]}</div>`;
+ if(i>=S.length){$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>That's it!</h2><p class="txt">Now you can use ${T[tab].n}. Forgot something? Watch again from ☰ › App settings › Tutorial.</p><p class="en">बस इतना ही! दोबारा देखना हो तो ☰ › App settings › ट्यूटोरियल।</p>${tab!=="biz"?`<a class="mb g" href="/" style="text-decoration:none">↩ Back to the app</a><div class="mb" data-t="${tab==="start"?"home":"biz"}">Next: ${tab==="start"?"🏠 Home 1 / Home 2":"💼 Business"} ›</div>`:`<a class="mb" href="/" style="text-decoration:none">↩ Back to the app</a><div class="mb g" data-t="start">🚀 Watch the start again</div>`}</div>`}
+ else $("step").innerHTML=`<div class="cnt">${T[tab].i} ${T[tab].n} · ${i+1} / ${S.length}</div><div class="ic">${s[0]}</div><h2>${ENT[tab][i]||s[1]}</h2><p class="txt">${s[3]}</p><p class="en">${s[1]} — ${s[2]}</p><div class="mock"><div class="lbl">IN THE APP · ऐप में ऐसा दिखेगा</div>${s[4]}</div>`;
  $("dots").innerHTML=S.map((_,k)=>`<i class="${k===i?"on":""}" data-d="${k}"></i>`).join("");
- $("prev").style.visibility=i?"visible":"hidden";$("next").textContent=i>=S.length?"↺ फिर से":i===S.length-1?"✔ पूरा":"आगे ›";
+ $("prev").style.visibility=i?"visible":"hidden";$("next").textContent=i>=S.length?"↺ Again":i===S.length-1?"✔ Done":"Next ›";
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;i=0;speechSynthesis.cancel();draw();scrollTo({top:0,behavior:"smooth"});return}
  const d=e.target.closest("[data-d]");if(d){i=+d.dataset.d;draw();return}});
 $("next").onclick=()=>{const n=T[tab].steps.length;i=i>=n?0:i+1;speechSynthesis.cancel();draw();if(AUTO)sayNow()};
 $("prev").onclick=()=>{if(i>0)i--;speechSynthesis.cancel();draw();if(AUTO)sayNow()};
-function sayNow(){const s=T[tab].steps[i];if(!s)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s[1]+"। "+s[2]);u.lang="hi-IN";u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+function sayNow(){const s=T[tab].steps[i];if(!s)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((ENT[tab][i]||s[1])+". "+s[3]);u.lang="en-IN";u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
 $("say").onclick=sayNow;
 let x0=null;$("step").addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});$("step").addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){if(dx<0)$("next").click();else $("prev").click()}x0=null});
 draw();
