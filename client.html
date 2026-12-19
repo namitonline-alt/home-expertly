@@ -30,6 +30,7 @@ textarea{width:100%;font:inherit;font-size:17px;border:1.5px solid #C9C6BC;borde
 .note{font-size:13px;color:#4A514D;line-height:1.5;margin:10px 0 0}
 .msg{padding:12px;border-radius:12px;background:#E7F1EC;color:#0A4F49;font-weight:700;margin:0 0 12px}
 .err{background:#FCEDEA;color:#8E2418}
+.st{margin-top:8px;font-weight:700;font-size:15px;color:#b3261e}.st.ok{color:#1a7f4b}.send.rd{margin-top:10px}
 </style>
 </head>
 <body>
@@ -40,7 +41,7 @@ textarea{width:100%;font:inherit;font-size:17px;border:1.5px solid #C9C6BC;borde
 var SB="https://sawiwcleqyczvjyadqbu.supabase.co/rest/v1/rpc/",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNhd2l3Y2xlcXljenZqeWFkcWJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDM3NjgsImV4cCI6MjExMTY3OTc2OH0.79xPNJqSUAPpWNzmwgJ6Z72zUXWWrMNPEYyDdN6OXns";
 var key=(location.hash||"").replace(/^#/,"").replace(/[^A-Za-z0-9]/g,"");
 var app=document.getElementById("app"),MODE="",IMG="",MSG="";
-var TY={f:["✅","क्या तय हुआ","What was decided"],t:["💬","बात","Message"],c:["✏️","बदलाव","Change"]};
+var TY={f:["✅","क्लाइंट की ज़रूरत","Your requirement"],t:["💬","बात हुई","Talk"],c:["✏️","बदलाव माँगा","Change asked"]};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rpc(fn,args){return fetch(SB+fn,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(function(r){return r.json()})}
 function day(ts){try{return new Date(Number(ts)).toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"})}catch(e){return""}}
@@ -57,14 +58,15 @@ function draw(){
  }else{
   h+='<div class="big"><button data-m="c"><span>✏️</span>बदलाव भेजें<br><small>Send a change</small></button><button data-m="t"><span>💬</span>मैसेज भेजें<br><small>Send a message</small></button><label><span>📷</span>फ़ोटो भेजें<br><small>Send a photo</small><input type="file" accept="image/*" id="ph0" style="display:none"></label></div>';
  }
- var L=D.items||[];
+ var L=(D.items||[]).slice().sort(function(a,b){var pa=a.sk&&!a.seen?1:0,pb=b.sk&&!b.seen?1:0;return pb-pa||(b.ts||0)-(a.ts||0)});var NP=L.filter(function(x){return x.sk&&!x.seen}).length;if(NP)h+='<div class="msg" style="background:#fdecea;color:#8a1c12">📌 '+NP+' नई बात पढ़नी बाकी है — नीचे “मैंने पढ़ लिया” दबाएँ।<br>'+NP+' new item(s) to read — tap “I have read it” below.</div>';
  h+='<h2>📜 अब तक क्या-क्या हुआ / Everything so far ('+L.length+')</h2>';
  if(!L.length)h+='<p>अभी कुछ नहीं लिखा गया। / Nothing yet.</p>';
  var last="";
  L.forEach(function(x){var y=TY[x.ty]||TY.f,d=day(x.ts);if(d!==last){h+='<div class="dt">📅 '+esc(d)+'</div>';last=d}
-  h+='<div class="item"><b>'+y[0]+' '+(x.from==="client"?'आपने भेजा / You sent':y[1]+' / '+y[2])+'</b>'+(x.tp?'<span class="tag">📁 '+esc(x.tp)+'</span>':'')+(x.t?'<p>'+esc(x.t)+'</p>':'')+(x.imgs||[]).map(function(s){return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(String(s))?'<img src="'+esc(s)+'" alt="">':''}).join("")+'</div>'});
+  h+='<div class="item"><b>'+y[0]+' '+(x.from==="client"?'आपने भेजा / You sent':y[1]+' / '+y[2])+'</b>'+(x.tp?'<span class="tag">📁 '+esc(x.tp)+'</span>':'')+(x.t?'<p>'+esc(x.t)+'</p>':'')+(x.imgs||[]).map(function(s){return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(String(s))?'<img src="'+esc(s)+'" alt="">':''}).join("")+(x.from==="client"&&(x.ty==="c"||x.ty==="t")?'<div class="st '+(x.rd?'ok':'')+'">'+(x.rd?'✔ उन्होंने पढ़ लिया / They have read it':'⏳ अभी उन्होंने नहीं पढ़ा / Not read yet')+'</div>':'')+(x.sk?(x.seen?'<div class="st ok">✔ आपने पढ़ लिया / You have read it</div>':'<button class="send rd" data-sk="'+esc(x.sk)+'">✔ मैंने पढ़ लिया / I have read it</button>'):'')+'</div>'});
  h+='<p class="note">🔒 ये पेज सिर्फ़ आपके लिए है। इस लिंक को किसी और के साथ शेयर न करें।<br>This page is only for you. Please do not share this link.</p>';
  app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll("[data-sk]"),function(b){b.onclick=function(){b.disabled=true;b.textContent="⏳ …";rpc("hx_orem_seen",{p_key:b.getAttribute("data-sk")}).then(function(){MSG="✅ धन्यवाद! उन्हें पता चल गया। / Thank you! They now know.";load()}).catch(function(){b.disabled=false;b.textContent="✔ मैंने पढ़ लिया / I have read it";alert("इंटरनेट नहीं है / No internet")})}});
  [].forEach.call(app.querySelectorAll("[data-m]"),function(b){b.onclick=function(){MODE=b.getAttribute("data-m");MSG="";IMG="";draw();var t=document.getElementById("tx");if(t)t.focus()}});
  var p0=document.getElementById("ph0");if(p0)p0.onchange=function(){pick(p0,function(){MODE="t";MSG="";draw()})};
  var p=document.getElementById("ph");if(p)p.onchange=function(){var v=(document.getElementById("tx")||{}).value||"";pick(p,function(){draw();var t=document.getElementById("tx");if(t)t.value=v})};
