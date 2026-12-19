@@ -1,4 +1,4 @@
-// Shared effects for Homezy games: sound, confetti, HiDPI canvas helper.
+// Shared effects for HomeZy games: sound, confetti, HiDPI canvas helper.
 (function(){
 let ac=null;const on=()=>localStorage.getItem("hz_snd")!=="0";
 function tone(f,d,type,vol,delay){if(!on())return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
