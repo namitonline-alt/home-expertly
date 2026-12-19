@@ -373,7 +373,8 @@ function bellCard(){if(pushOK()&&Notification.permission==="granted"&&ls.get("pu
 function push(op){if(HC0)op.h=HC0;OUT=OUT.filter(x=>!(x.c===op.c&&x.id===op.id));OUT.push(op);saveOut();flush()}
 function flush(){if(hxStale()){hxFollow();return}if(OUT.some(o=>o.h&&HC0&&o.h!==HC0)){OUT=OUT.filter(o=>!(o.h&&HC0&&o.h!==HC0));saveOut()}if(!SESS||!navigator.onLine||!OUT.length||flushing)return;flushing=true;const q=[];let qb=0;for(const o of OUT){const z=JSON.stringify(o).length;if(q.length&&(qb+z>700000||q.length>=40))break;q.push(o);qb+=z}
  rpc("hx_push",{p_token:SESS.token,p_ops:q}).then(()=>{OUT=OUT.filter(x=>!q.includes(x));saveOut();q.forEach(notifyOp);if(OUT.length)setTimeout(flush,300)}).catch(e=>{if(/session/i.test(e.message))logout();else if(/plan expired/i.test(e.message)){OUT=[];saveOut();toast(X("Plan खत्म — बदलाव save नहीं होंगे","Plan ended — changes won't be saved"));loadHome()}else if(/permission|size/i.test(e.message)){OUT=OUT.filter(x=>!q.includes(x));saveOut();toast("⚠️ "+e.message)}}).finally(()=>{flushing=false})}
-async function pull(){if(hxStale()){hxFollow();return}if(!SESS||!navigator.onLine)return;try{if(ls.get("fullsync","")!=="v4"){SINCE="1970-01-01T00:00:00Z"}const full=String(SINCE||"").startsWith("1970");const res=await rpc("hx_pull",{p_token:SESS.token,p_since:SINCE},full?90000:30000);let ch=0;
+/* namit 19 Dec: after switching homes a phone could keep the sync point but lose the people list (name showed as "p4"); then fetch everything once */
+let FIXSYNC=0;async function pull(){if(hxStale()){hxFollow();return}if(!SESS||!navigator.onLine)return;try{if(ls.get("fullsync","")!=="v4"){SINCE="1970-01-01T00:00:00Z"}else if(!FIXSYNC&&ME&&!S.people.some(p=>p.id===ME)){FIXSYNC=1;SINCE="1970-01-01T00:00:00Z"}const full=String(SINCE||"").startsWith("1970");const res=await rpc("hx_pull",{p_token:SESS.token,p_since:SINCE},full?90000:30000);let ch=0;
  if(full){const keep=new Set(OUT.map(o=>o.c+":"+o.id));for(const c of COLS)if(S[c])S[c]=S[c].filter(x=>keep.has(c+":"+x.id));ls.set("fullsync","v4");ch=1}
  for(const d of res.docs||[]){if(!S[d.col])continue;if(OUT.some(o=>o.c===d.col&&o.id===d.id))continue;S[d.col]=S[d.col].filter(x=>x.id!==d.id);if(!d.deleted)S[d.col].push({...d.data,id:d.id});ch++}
  SINCE=res.now;ls.set("since",SINCE);persist();setTimeout(filePrefetch,3000);if(ch)render()}catch(e){if(/session/i.test(e.message))logout()}}
@@ -410,7 +411,7 @@ let tt,VACT=0;function toast(s){clearTimeout(tt);if(TALK()||Date.now()-VACT<6000
 
 /* ---------- people & access ---------- */
 let ME=SESS?SESS.me:null,PINBUF="",PICK=null;try{if(!ME)PICK=sessionStorage.getItem("hx_pick")||null}catch(e){}
-const per=id=>S.people.find(p=>p.id===id)||{name:id||"?"};
+const per=id=>S.people.find(p=>p.id===id)||{name:(id&&id===ME&&(()=>{try{const m=JSON.parse(localStorage.getItem("hx3_homes")||"{}")[HCODE];return m&&m.me}catch(e){return""}})())||id||"?"};
 const HID=()=>{const p=S.people.find(x=>x.id===ME);return p&&!p.adm&&Array.isArray(p.hideT)?p.hideT:[]},isHid=v=>v!=="tasks"&&v!=="astro"&&HID().includes(["spend","save","team","lend","shagun"].includes(v)?"bills":v);
 const pn=id=>nmL(per(id));
 const isFam=()=>!!(ME&&per(ME).fam),isAdm=()=>!!(ME&&per(ME).adm),admNames=()=>S.people.filter(x=>x.adm).map(nmL).join(", ");
