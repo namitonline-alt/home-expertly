@@ -126,6 +126,11 @@ biz:{n:()=>"Business",i:"💼",steps:[
 /* rimcy 19 Dec: one short tutorial for each feature — pick it from the list */
 const FT={
 home:[
+ ["front","➕","More / Show less","और / कम दिखाएँ",[
+  ["6️⃣","Six buttons in front","The home page shows only 6 main buttons, so it stays simple. Everything else waits inside “➕ More”.","सामने सिर्फ़ 6 बटन","होम पेज पर सिर्फ़ 6 मुख्य बटन दिखते हैं, ताकि आसान रहे। बाकी सब “➕ और” के अंदर है।"],
+  ["➕","Open More","Tap “➕ More” to see all the other things. Tap “▲ Show less” to close it again.","“और” खोलें","बाकी सब चीज़ें देखने के लिए “➕ और” दबाएँ। बंद करने के लिए “▲ कम दिखाएँ” दबाएँ।"],
+  ["✏️","Choose what is in front","Inside More, tap “Choose what is in front”. The buttons wiggle: tap ⬆ to bring one to the front, ⬇ to send it inside. Then tap “Done”.","सामने क्या रखें","“और” के अंदर “सामने क्या रखें” दबाएँ। बटन हिलने लगेंगे: ⬆ = सामने लाएँ, ⬇ = अंदर भेजें। फिर “हो गया” दबाएँ।"],
+  ["👆","Change the order","Hold a button and drag it to a new place. Your choice is saved only for you.","क्रम बदलें","किसी बटन को दबाकर रखें और नई जगह खींचें। आपकी पसंद सिर्फ़ आपके लिए सेव होती है।"]]],
  ["place","📍","Where kept","कहाँ रखा है",[
   ["✍️","Write where you keep things","Tap “Where kept”, then “Add”. Write the thing and the place, like “Passport — cupboard, top shelf”. You can speak instead of typing.","चीज़ें कहाँ रखी हैं, लिखें","“कहाँ रखा है” › “जोड़ें” दबाएँ। चीज़ और जगह लिखें, जैसे “पासपोर्ट — अलमारी, ऊपर वाला ख़ाना”। लिखने की जगह बोल भी सकते हैं।"],
   ["📷","Add a photo of the place","Take a photo of the drawer or box, so anyone in the family can find it easily.","जगह की फ़ोटो लगाएँ","दराज़ या डिब्बे की फ़ोटो लें, ताकि घर का कोई भी आसानी से ढूँढ ले।"],
@@ -165,6 +170,11 @@ home:[
   ["🔊","Listen and save","Tap 🔊 to hear it. Tap 📖 to save it in your own word book.","सुनें और सेव करें","🔊 दबाकर सुनें। 📖 दबाकर अपनी शब्द-किताब में सेव करें।"]]]
 ],
 biz:[
+ ["front","➕","More / Show less","और / कम दिखाएँ",[
+  ["6️⃣","Six buttons in front","The home page shows only 6 main buttons, so it stays simple. Everything else waits inside “➕ More”.","सामने सिर्फ़ 6 बटन","होम पेज पर सिर्फ़ 6 मुख्य बटन दिखते हैं, ताकि आसान रहे। बाकी सब “➕ और” के अंदर है।"],
+  ["➕","Open More","Tap “➕ More” to see all the other things. Tap “▲ Show less” to close it again.","“और” खोलें","बाकी सब चीज़ें देखने के लिए “➕ और” दबाएँ। बंद करने के लिए “▲ कम दिखाएँ” दबाएँ।"],
+  ["✏️","Choose what is in front","Inside More, tap “Choose what is in front”. The buttons wiggle: tap ⬆ to bring one to the front, ⬇ to send it inside. Then tap “Done”.","सामने क्या रखें","“और” के अंदर “सामने क्या रखें” दबाएँ। बटन हिलने लगेंगे: ⬆ = सामने लाएँ, ⬇ = अंदर भेजें। फिर “हो गया” दबाएँ।"],
+  ["👆","Change the order","Hold a button and drag it to a new place. Your choice is saved only for you.","क्रम बदलें","किसी बटन को दबाकर रखें और नई जगह खींचें। आपकी पसंद सिर्फ़ आपके लिए सेव होती है।"]]],
  ["wcli","🤝","Clients","क्लाइंट्स",[
   ["➕","Add a client","Tap “New client”. Write the name and number, or pick from phone contacts.","नया क्लाइंट","“नया क्लाइंट” दबाएँ। नाम और नंबर लिखें, या फ़ोन की contact list से चुनें।"],
   ["✅","Write what they need","Open the client and tap “Client requirement”. Write each item on its own line: thread, colour, quantity.","क्लाइंट की ज़रूरत लिखें","क्लाइंट खोलें, “क्लाइंट की ज़रूरत” दबाएँ। हर चीज़ अलग लाइन में: धागा, कलर, मात्रा।"],
@@ -195,7 +205,7 @@ biz:[
 
 const FALL=[...FT.home.map(x=>["home",...x]),...FT.biz.map(x=>["biz",...x])];
 const fGet=k=>FALL.find(x=>x[1]===k);
-const VIEWOF={folders:"",cal:"cal"};
+const VIEWOF={folders:"",cal:"cal",front:""};
 let FK=(()=>{const h=(location.hash||"").slice(1);return h.startsWith("f-")&&fGet(h.slice(2))?h.slice(2):""})();
 let AUTO=(()=>{try{return localStorage.getItem("hxtut_voice")!=="0"}catch(e){return true}})(),TALKING=false;
 function fSteps(){const f=fGet(FK);if(!f)return[];return f[5].map(st=>[st[0],()=>X(st[1],st[3]),()=>X(st[2],st[4]),()=>""])}
