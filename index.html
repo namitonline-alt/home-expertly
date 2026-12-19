@@ -285,7 +285,6 @@ let HSWAPMSG="";
  const meta=HMETA(),isKnown=u!=="__new"&&!!localStorage.getItem("hxh_"+u),others=Object.keys(meta).filter(k=>k!==cur&&localStorage.getItem("hxh_"+k));
  if((!ss||ss==="null")&&!isKnown&&u!=="__new")return;
  if(!isKnown&&others.length>=(localStorage.getItem("hx3_homes_own3")==="1"?2:1)){HSWAPMSG="max2";history.replaceState(null,"","/?h="+cur);return}
- {let ok=false;try{const P=JSON.parse(localStorage.getItem("hx_swpass")||"null");ok=!!P&&P.c===u&&Date.now()-P.t<60000;localStorage.removeItem("hx_swpass")}catch(e){}try{if(!ok)ok=sessionStorage.getItem("hx_swpass")===u;sessionStorage.removeItem("hx_swpass")}catch(e){}if(isKnown&&!ok){HSWAPMSG="pin:"+u;history.replaceState(null,"","/?h="+cur);return}}
  const keep={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("hx3_")&&!HGLOB.test(k)&&k!=="hx3_data"&&k!=="hx3_dts")keep[k]=localStorage.getItem(k)}
  localStorage.setItem("hxh_"+cur,JSON.stringify(keep));
  Object.keys(keep).forEach(k=>localStorage.removeItem(k));localStorage.removeItem("hx3_data");localStorage.setItem("hx3_dts","0");
@@ -2491,7 +2490,7 @@ render();
 
 if(SESS){pull();flush()}else loadMembers();
 const APPV="2026.12.23-j";
-if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{let hadCtl=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadCtl||rl){hadCtl=true;return}rl=true;let last=0;try{last=+sessionStorage.getItem("hxrl")||0}catch(e){}if(Date.now()-last<60000)return;try{sessionStorage.setItem("hxrl",Date.now())}catch(e){}const go=()=>{if(!document.getElementById("ov").innerHTML)location.reload();else{const b=document.createElement("button");b.textContent="✨ New update ready — tap to refresh";b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:99999;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;background:#1B7F7A;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.3)";b.onclick=()=>location.reload();document.body.appendChild(b)}};setTimeout(go,300)});r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* pull down to refresh */
 (function(){let y0=null,dy=0;const ind=document.createElement("div");ind.id="ptr";ind.style.cssText="position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:50;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .15s";document.body.appendChild(ind);
