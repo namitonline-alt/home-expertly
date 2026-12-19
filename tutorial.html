@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeZy – ऐप कैसे चलाएँ</title>
+<style>
+:root{--pri:#1B7F7A;--pri2:#0F5C58;--acc:#B8975A;--bg:#EEF6F5;--ink:#16303A;--mut:#5B6F75;--line:#D3E3E1;--sos:#D93B3B;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:460px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:26px;color:var(--pri)}
+.logo small{display:block;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;font-style:italic;color:var(--pri)}
+.badge{margin-left:auto;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.tabs button{border:2px solid var(--pri);background:#fff;color:var(--pri);border-radius:14px;padding:10px 4px;font:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer}
+.tabs button span{display:block;font-size:22px}
+.tabs button.on{background:var(--pri);color:#fff}
+.phone{background:#fff;border-radius:28px;box-shadow:0 14px 40px -18px rgba(15,92,88,.45);border:1px solid var(--line);overflow:hidden}
+.ph-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#F5FAF9)}
+.ph-bar b{font-family:Georgia,serif;font-style:italic;color:var(--pri);font-size:18px}
+.ph-bar .pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.ph-bar .sos{background:var(--sos);color:#fff;border:0}
+.step{padding:18px 18px 8px;min-height:430px;display:flex;flex-direction:column}
+.cnt{font-size:13px;font-weight:800;color:var(--acc);letter-spacing:.04em}
+.ic{font-size:64px;line-height:1;margin:10px 0 6px}
+h2{margin:0 0 8px;font-size:26px;line-height:1.25}
+.txt{font-size:20px;line-height:1.6;margin:0 0 6px}
+.en{font-size:13.5px;color:var(--mut);line-height:1.45;margin:0 0 12px}
+.mock{margin-top:auto;background:var(--bg);border:1.5px dashed #9FC9C5;border-radius:18px;padding:12px}
+.mock .lbl{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em;margin-bottom:8px}
+.mb{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:#fff;border-radius:14px;padding:11px 10px;font-weight:800;font-size:15.5px;margin:6px 0;text-align:center}
+.mb.g{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.mb.r{background:#fff;color:var(--sos);border:2px solid var(--sos)}
+.mb.sos{background:var(--sos)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.row3 .mb{flex-direction:column;padding:10px 4px;font-size:13.5px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:8px 2px;font-size:11px;font-weight:700;line-height:1.2}
+.stat b{display:block;font-size:20px}
+.stat.hot{border-color:var(--sos)}.stat.hot b{color:var(--sos)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px;margin:3px 2px}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 3px 7px rgba(0,0,0,.25)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;font-size:15px}
+.pin{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.pin i{width:42px;height:48px;border:2px solid var(--pri);border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:800;background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700}
+.tile span{display:block;font-size:24px}
+.fab{display:inline-flex;align-items:center;gap:6px;background:var(--pri);color:#fff;border-radius:999px;padding:10px 16px;font-weight:800}
+.biz{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-style:italic;font-weight:800;text-align:center;border-radius:12px;padding:6px;font-size:16px}
+.red{border:2.5px solid var(--sos);border-radius:14px;padding:8px;background:#fff}
+.nav{display:flex;align-items:center;gap:8px;padding:12px 14px 16px}
+.nav button{border:0;border-radius:16px;padding:16px 16px;font:inherit;font-weight:800;font-size:19px;cursor:pointer}
+.prev{background:#fff;color:var(--pri);border:1.5px solid var(--pri)!important}
+.next{background:var(--pri);color:#fff;flex:1}
+.say{background:#FFF6E5;color:#8A5A00;border:1.5px solid #E8C77A!important}
+.dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:0 14px 4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--pri);width:20px;border-radius:5px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:14px 6px 0;line-height:1.5}
+.end{text-align:center}
+.end .ic{font-size:64px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="logo">HomeZy<small>Ease in every corner</small></div><a class="badge" href="/" style="text-decoration:none;color:var(--pri);border-color:var(--pri);font-size:14px">↩ ऐप पर वापस</a></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="phone">
+  <div class="ph-bar"><span class="pill">☰</span><b>HomeZy</b><span style="flex:1"></span><span class="pill sos">SOS</span><span class="pill">हिं</span><span class="av" style="background:#C98A55;width:24px;height:24px;font-size:11px">र</span></div>
+  <div class="step" id="step"></div>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button class="prev" id="prev">‹ पीछे</button><button class="say" id="say" aria-label="बोलकर सुनाएँ">🔊</button><button class="next" id="next">आगे ›</button></div>
+ </div>
+ <p class="note">👵👴 बुज़ुर्गों के लिए: हर स्क्रीन पर सिर्फ़ एक चीज़, बड़े अक्षर, और “आगे” दबाते ही ऐप ख़ुद बोलकर समझाती है। उँगली से बाएँ-दाएँ खिसकाकर भी आगे-पीछे जा सकते हैं।<br><br>ये ट्यूटोरियल कभी भी ☰ मेन्यू › 📖 “ऐप कैसे चलाएँ” से दोबारा देखें।</p>
+</div>
+<script>
+const A=["#1B7F7A","#C98A55","#6A5ACD","#D96A6A"];
+const av=(l,i)=>`<span class="av" style="background:${A[i%4]}">${l}</span>`;
+const T={
+start:{n:"शुरुआत",i:"🚀",steps:[
+ ["📲","ऐप ऐसे खुलती है","WhatsApp पर आया HomeZy का लिंक दबाएँ — ऐप खुल जाएगी। Play Store से कुछ डाउनलोड नहीं करना।","Tap the HomeZy link you got on WhatsApp. Nothing to download from the Play Store.",`<div class="card">💬 नमस्ते 🙏 हमारे घर की HomeZy ऐप:<br><b style="color:var(--pri)">myhomezy.vercel.app/?h=…</b></div><div class="mb">👆 लिंक दबाएँ</div>`],
+ ["📌","फ़ोन की स्क्रीन पर आइकन बनाएँ","एक बार ⋮ › “Add to Home screen” दबा दें। अब बाकी ऐप्स की तरह आइकन से खुलेगी।","Tap ⋮ › “Add to Home screen” once. It then opens from an icon like any app.",`<div class="row"><div class="mb g">⋮ मेन्यू</div><div class="mb">➕ Add to Home screen</div></div>`],
+ ["🙋","अपना नाम चुनें, PIN डालें","लिस्ट में अपना नाम दबाएँ। पहली बार PIN है 1234 — फिर अपना नया 4 अंकों का PIN बनाएँ।","Tap your name. The first PIN is 1234 — then make your own 4-digit PIN.",`<div style="text-align:center">${av("र",1)} ${av("न",0)} ${av("सं",2)} ${av("आ",3)}</div><div class="pin"><i>•</i><i>•</i><i>•</i><i>•</i></div>`],
+ ["🧭","ऊपर की पट्टी","☰ = पूरा मेन्यू · SOS = मुसीबत में मदद · हिं = भाषा बदलें · आपकी फ़ोटो = आपका खाता।","☰ menu · SOS for help · language · your account.",`<div class="row"><div class="mb g">☰ मेन्यू</div><div class="mb sos">🆘 SOS</div></div><div class="row"><div class="mb g">हिं / EN भाषा</div><div class="mb g">👤 मेरा खाता</div></div>`],
+ ["🎤","बोलकर चलाएँ","नीचे 🎤 “पूछें” दबाएँ और बोलें — जैसे “लिस्ट खोलो”, “दूध डाल दो”, “क्लाइंट पेज खोलो”। जो सुना वो नीचे लिखा आता है।","Tap 🎤 and speak a command. What it heard is written at the bottom.",`<div style="text-align:center"><span class="fab">🎤 पूछें</span></div><div class="card">🗣️ लिस्ट में दूध डाल दो<br>🔊 जुड़ गया: दूध</div>`],
+ ["🔐","घर बदलना (Home 1 · Home 2 · Business)","☰ मेन्यू में घर का नाम दबाएँ। हर बार अपना Switch PIN माँगा जाएगा — ताकि कोई और आपके फ़ोन से दूसरा घर न खोल सके।","Tap the home name in ☰. Your Switch PIN is asked every time.",`<div class="mb g">🏠 Home 1</div><div class="mb g">🏡 Home 2</div><div class="mb g">💼 HomeZy Business</div><div class="pin"><i>•</i><i>•</i><i>•</i><i>•</i></div>`],
+ ["🔊","पढ़ नहीं सकते? सुन लें","हर पेज पर 🔊 दबाएँ — ऐप पूरा पेज पढ़कर सुना देगी। बुज़ुर्गों और बच्चों के लिए आसान।","Tap 🔊 and the app reads the page aloud.",`<div class="mb" style="background:#FFF6E5;color:#8A5A00;border:1.5px solid #E8C77A">🔊 पेज पढ़कर सुनाएँ</div>`]
+]},
+home:{n:"Home 1 / Home 2",i:"🏠",steps:[
+ ["🏠","आपके घर का ऐप","Home 1 और Home 2 दोनों एक जैसे चलते हैं — बस घर के लोग और बातें अलग। एक घर का कुछ भी दूसरे घर में नहीं दिखता।","Home 1 and Home 2 work the same way; each home's data stays separate.",`<div class="row"><div class="mb">🏠 Home 1</div><div class="mb g">🏡 Home 2</div></div><div class="card">🔒 Home 1 की बातें Home 2 में नहीं दिखतीं</div>`],
+ ["👨‍👩‍👧","नाम की पट्टी","ऊपर घर के सब लोग दिखते हैं। किसी के नाम पर दबाएँ — उनके काम, दवाई और बातें खुल जाएँगी।","Tap a family member to see their jobs, medicine and messages.",`<div>${["मैं","नमित","संजीव","आशा"].map((n,i)=>`<span class="chip">${av(n[0],i)} ${n}</span>`).join("")}</div>`],
+ ["✅","आज के काम","किसी को काम सौंपें — “आशा को बर्तन धोने का काम दो”। काम हो जाए तो ✔ लगाएँ।","Assign jobs and tick them when done.",`<div class="card">🧹 बर्तन धोना — आशा <span style="float:right">⬜</span></div><div class="card">🛒 सब्ज़ी लाना — नमित <span style="float:right">✅</span></div>`],
+ ["🛒","सामान की लिस्ट","जो चाहिए लिखें या बोलें — “दूध, ब्रेड डाल दो”। ले आएँ तो ✔ — सबके फ़ोन पर अपडेट।","Write or say what you need; tick when bought.",`<div class="card">🥛 दूध · 🍞 ब्रेड · 🧅 प्याज़</div><div class="mb">🎤 बोलकर जोड़ें</div>`],
+ ["🍽️","आज का खाना","नाश्ता, लंच, डिनर का मेन्यू लिखें। “आज डिनर में क्या है?” पूछें — ऐप बता देगी।","Plan meals; ask what's for dinner.",`<div class="row3"><div class="mb g">☀️<br>नाश्ता</div><div class="mb g">🌤️<br>लंच</div><div class="mb g">🌙<br>डिनर</div></div>`],
+ ["💊","दवाई याद दिलाना","किसकी कौन सी दवाई कब — समय पर याद दिलाएगी। ली या नहीं, घर वाले दूर से भी देख सकें।","Medicine reminders; family can see if it was taken.",`<div class="card">💊 BP की गोली — सुबह 9 बजे <span style="float:right">✅ ली</span></div>`],
+ ["🚗","गाड़ी के काग़ज़","PUC, बीमा, सर्विस की तारीख डालें — ख़त्म होने से पहले ऐप याद दिला देगी।","Car PUC, insurance and service dates with reminders.",`<div class="row"><div class="mb g">🌫️ PUC · 12 दिन</div><div class="mb g">🛡️ बीमा · 2 महीने</div></div>`],
+ ["📍","कौन सी चीज़ कहाँ रखी है","“पासपोर्ट अलमारी के ऊपर वाले ख़ाने में” — लिख दें। बाद में पूछें “पासपोर्ट कहाँ है?”","Note where things are kept; ask later.",`<div class="card">🗣️ पासपोर्ट कहाँ है?<br>🔊 अलमारी, ऊपर वाला ख़ाना</div>`],
+ ["📅","कैलेंडर और जन्मदिन","जन्मदिन, सालगिरह, ज़रूरी तारीखें — समय पर याद।","Calendar, birthdays and anniversaries.",`<div class="card">🎂 संजीव का जन्मदिन — 3 दिन बाद</div>`],
+ ["🎮","गेम्स, राशिफल, English","खाली समय में आसान गेम्स, मेरा दैनिक राशिफल और English के नए शब्द — 🔊 से सुन भी सकते हैं।","Games, daily horoscope and English words with read-aloud.",`<div class="tiles"><div class="tile"><span>🎮</span>गेम्स</div><div class="tile"><span>🔮</span>राशिफल</div><div class="tile"><span>📘</span>English</div></div>`],
+ ["🆘","मुसीबत में SOS","ऊपर लाल SOS दबाएँ — घर वालों को तुरंत ख़बर और आपकी लोकेशन चली जाएगी।","Tap SOS to alert family with your location.",`<div class="mb sos" style="font-size:20px;padding:16px">🆘 SOS</div>`]
+]},
+biz:{n:"Business",i:"💼",steps:[
+ ["💼","आपका Business ऐप","यहाँ आपके काम, clients और staff की हर डिटेल। पैसों का हिसाब नहीं — सिर्फ़ बातें, ज़रूरतें और काम। घर वालों को यहाँ का कुछ नहीं दिखता।","Every detail of clients, staff and work. No money accounts. Family sees nothing here.",`<div class="biz">💼 HomeZy Business</div><div class="tiles" style="margin-top:8px"><div class="tile"><span>🤝</span>क्लाइंट्स</div><div class="tile"><span>👷</span>स्टाफ़</div><div class="tile"><span>🏛️</span>हेड्स</div><div class="tile"><span>⏰</span>रिमाइंडर</div><div class="tile"><span>🤝</span>लेन-देन</div><div class="tile"><span>📅</span>कैलेंडर</div></div>`],
+ ["🗓️","इस हफ़्ते — एक नज़र में","होम पेज पर पिछले 7 दिन: नए क्लाइंट, ज़रूरतें, क्लाइंट के मैसेज और 📌 पढ़ना बाकी। दूर बैठे पार्टनर भी बिना फ़ोन किए सब देख लें।","Last 7 days at a glance — partners see everything without a call.",`<div class="row4"><div class="stat"><b>3</b>🆕 नए</div><div class="stat"><b>5</b>✅ ज़रूरतें</div><div class="stat"><b>2</b>👤 मैसेज</div><div class="stat hot"><b>1</b>📌 बाकी</div></div>`],
+ ["➕","नया क्लाइंट जोड़ें","क्लाइंट्स › “➕ नया क्लाइंट”। नाम और नंबर लिखें, या 📇 फ़ोन की contact list से चुन लें। हेड्स को अपने-आप ख़बर चली जाती है।","Add a client; pick from phone contacts. Heads are told automatically.",`<div class="mb">➕ नया क्लाइंट</div><div class="mb g">📇 फ़ोन की contact list से चुनें</div>`],
+ ["📂","क्लाइंट की फ़ाइल","क्लाइंट का नाम दबाएँ — कॉल, WhatsApp और उसकी पूरी कहानी तारीख वार। लिखने के लिए 3 बटन।","Tap a client to see everything date-wise. Three buttons to write.",`<div class="row3"><div class="mb">✅<br>क्लाइंट की ज़रूरत</div><div class="mb">💬<br>बात हुई</div><div class="mb">✏️<br>बदलाव माँगा</div></div>`],
+ ["📝","एक साथ कई चीज़ें","ज़रूरत में हर चीज़ अलग लाइन में — धागा, कलर, साइज़। “➕ और चीज़ जोड़ें” दबाते जाएँ। 🎤 से बोलकर भी लिखें, 📷 फ़ोटो भी।","Write each item on its own row; speak or add photos too.",`<div class="row"><div class="card" style="margin:0">धागा</div><div class="card" style="margin:0">Cotton 40s</div></div><div class="row" style="margin-top:6px"><div class="card" style="margin:0">कलर</div><div class="card" style="margin:0">नेवी ब्लू</div></div><div class="row"><div class="mb g">➕ और चीज़</div><div class="mb">🎤 बोलकर लिखें</div></div>`],
+ ["📌","पढ़ा या नहीं? — कोई ग़लतफ़हमी नहीं","ज़रूरत और बदलाव लाल डिब्बे में ऊपर रहते हैं जब तक सामने वाला ✔ न कर दे। “📲 WhatsApp पर भेजें” — क्लाइंट लिंक खोलकर “मैंने पढ़ लिया” दबाता है।","Requirements stay pinned until the other side ticks them read.",`<div class="red"><b>📌 पढ़ना बाकी (1)</b><div class="card">✅ धागा: Cotton 40s · कलर: नेवी<br><b style="color:var(--sos);font-size:13px">⏳ क्लाइंट ने अभी नहीं पढ़ा</b></div><div class="mb">📲 क्लाइंट को WhatsApp पर भेजें</div></div>`],
+ ["📍","काम कहाँ तक पहुँचा","हर क्लाइंट का स्टेज चुनें। ऊपर फ़िल्टर से सिर्फ़ “काम चालू” वाले देखें।","Set each client's stage and filter by it.",`<div class="row"><div class="mb g">🆕 नया</div><div class="mb g">✅ ऑर्डर पक्का</div><div class="mb">🛠️ काम चालू</div><div class="mb g">📦 पूरा / डिलीवर</div></div>`],
+ ["⚡","तुरंत मैसेज","“आपका ऑर्डर तैयार है” जैसे मैसेज एक दबाव में WhatsApp पर। अपने मैसेज भी जोड़ सकते हैं।","Ready messages sent in one tap.",`<div class="mb g" style="justify-content:flex-start">📲 आपका ऑर्डर तैयार है। कब ले जाएँगे?</div><div class="mb g" style="justify-content:flex-start">📲 आपका सामान आज भेज दिया है।</div>`],
+ ["👷","ऑफ़िस स्टाफ़","स्टाफ़ को काम दें, “काम कैसे करना है” की फ़ोटो के साथ। स्टाफ़ “✅📷 काम हो गया” दबाकर फ़ोटो भेजता है — सब हेड्स को ख़बर।","Give staff tasks with photos; they send a photo when done.",`<div class="card">🧵 लॉट 24 की डाइंग — विक्की</div><div class="mb">✅📷 काम हो गया, फ़ोटो भेजो</div>`],
+ ["🏛️","हेड्स की बैठक","सिर्फ़ मालिकों / हेड्स की अपनी चैट — फ़ोटो, एडिट, सर्च। नए क्लाइंट और ज़रूरतें यहाँ अपने-आप आती हैं, “📂 फ़ाइल खोलें” के साथ।","Private chat for heads; new clients and requirements arrive automatically.",`<div class="card"><b>नमित</b> · 10:42<br>🆕 नया क्लाइंट: Indira<div class="mb" style="margin-bottom:0">📂 फ़ाइल खोलें</div></div>`],
+ ["⏰","ऑफ़िस रिमाइंडर","किसी को समय पर याद दिलाना — WhatsApp / SMS पर। सामने वाला देख ले तो 👀 दिखता है।","Office reminders by WhatsApp/SMS with a seen tick.",`<div class="card">⏰ शर्मा जी को सैंपल भेजना — 4 बजे<br><b style="color:#1a7f4b;font-size:13px">👀 सामने वाले ने देख लिया</b></div>`],
+ ["🤝","छोटा लेन-देन","छोटा उधार लिया / दिया — एक एंट्री में ₹10,000 तक। किसे दिखाना है, आप चुनें।","Small lend & borrow, up to ₹10,000 per entry, private by choice.",`<div class="card">↗️ दिया: ₹2,000 — रमेश<br><span style="font-size:13px;color:var(--mut)">🔒 सिर्फ़ मुझे दिखे</span></div>`],
+ ["👥","हेड / पार्टनर जोड़ें","Business होम पर “👥 हेड / पार्टनर जोड़ें” — विदेश में बैठा बेटा भी जुड़ जाए और सब देखे।","Add a partner — even one abroad sees everything.",`<div class="mb">👥 हेड / पार्टनर जोड़ें</div><div class="card">📲 WhatsApp पर लिंक और PIN चला जाएगा</div>`]
+]}};
+let tab=(["start","home","biz"].includes((location.hash||"").slice(1))?location.hash.slice(1):"start"),i=0,AUTO=true;
+const $=id=>document.getElementById(id);
+function draw(){const S=T[tab].steps,s=S[i];
+ $("tabs").innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k===tab?"on":""}" data-t="${k}"><span>${v.i}</span>${v.n}</button>`).join("");
+ if(i>=S.length){$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>बस इतना ही!</h2><p class="txt">अब आप ${T[tab].n} चला सकते हैं। कुछ भूल जाएँ तो ☰ › ट्यूटोरियल से दोबारा देख लें।</p><p class="en">That's it! Watch again anytime from ☰ › Tutorial.</p>${tab!=="biz"?`<a class="mb g" href="/" style="text-decoration:none">↩ ऐप पर वापस जाएँ</a><div class="mb" data-t="${tab==="start"?"home":"biz"}">आगे: ${tab==="start"?"🏠 Home 1 / Home 2":"💼 Business"} ›</div>`:`<a class="mb" href="/" style="text-decoration:none">↩ ऐप पर वापस जाएँ</a><div class="mb g" data-t="start">🚀 फिर से शुरुआत देखें</div>`}</div>`}
+ else $("step").innerHTML=`<div class="cnt">${T[tab].i} ${T[tab].n} · ${i+1} / ${S.length}</div><div class="ic">${s[0]}</div><h2>${s[1]}</h2><p class="txt">${s[2]}</p><p class="en">${s[3]}</p><div class="mock"><div class="lbl">ऐप में ऐसा दिखेगा · IN THE APP</div>${s[4]}</div>`;
+ $("dots").innerHTML=S.map((_,k)=>`<i class="${k===i?"on":""}" data-d="${k}"></i>`).join("");
+ $("prev").style.visibility=i?"visible":"hidden";$("next").textContent=i>=S.length?"↺ फिर से":i===S.length-1?"✔ पूरा":"आगे ›";
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;i=0;speechSynthesis.cancel();draw();scrollTo({top:0,behavior:"smooth"});return}
+ const d=e.target.closest("[data-d]");if(d){i=+d.dataset.d;draw();return}});
+$("next").onclick=()=>{const n=T[tab].steps.length;i=i>=n?0:i+1;speechSynthesis.cancel();draw();if(AUTO)sayNow()};
+$("prev").onclick=()=>{if(i>0)i--;speechSynthesis.cancel();draw();if(AUTO)sayNow()};
+function sayNow(){const s=T[tab].steps[i];if(!s)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s[1]+"। "+s[2]);u.lang="hi-IN";u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+$("say").onclick=sayNow;
+let x0=null;$("step").addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});$("step").addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){if(dx<0)$("next").click();else $("prev").click()}x0=null});
+draw();
+</script>
+</body>
+</html>
