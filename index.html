@@ -1961,7 +1961,7 @@ function render(){try{seniorAuto()}catch(e){}if(typeof SDRAG!=="undefined"&&(SDR
  nav.innerHTML=[["home","🏠",X("घर","Home"),"#FFE7C7"],["list","📝",X("लिस्ट","List"),"#D9F5E3"],["chat","💬",X("बातें","Chat"),"#DCEBFF"],["call","📞",X("कॉल","Call"),"#FFE0E6"],["more","✨",X("और","More"),"#FFF3C4"]].map(([v,e,l,c])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i nvi" style="--nc:${c}">${e}</span>${l}</button>`).join("")}
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus()}}
  const fb=document.getElementById("fab");if(fb)fb.innerHTML=VIEW==="home"&&EASY()?"":`<button class="${listening&&onFinal==="gv"?"live":""}" data-mic="gv" aria-label="${X("बोलकर चलाएँ","Speak a command")}">🎤</button><span class="fl">${listening&&onFinal==="gv"?X("सुन रहा हूँ","Listening"):X("पूछें","Ask")}</span>`;
- if(listening&&onFinal==="gv"){const q=document.getElementById("qa");if(q){clearTimeout(QAT);q.innerHTML=`<div class="a">🎤 ${X("सुन रहा हूँ… पूछिए","Listening… ask now")}${heardTxt?`<br><b>${esc(heardTxt)}</b>`:""}</div>`}}
+ if(listening&&onFinal==="gv"){const q=document.getElementById("qa");if(q){clearTimeout(QAT);q.innerHTML=`<div class="a">🎤 ${X("सुन रहा हूँ… पूछिए","Listening… ask now")}${heardTxt?`<br><b>${esc(heardTxt)}</b>`:`<br><span style="font-size:13px;opacity:.85">${XH("जैसे: “क्लाइंट खोलो” या “लिस्ट में दूध”","e.g. \u201copen clients\u201d or \u201cadd milk to list\u201d","Jaise: \u201cclient kholo\u201d ya \u201clist mein doodh\u201d")}</span>`}</div>`}}
  if(ME&&!window.__ah){window.__ah=1;setTimeout(autoHere,1500)}
  if(ME&&!ls.get("tut",0)&&!document.getElementById("tut").innerHTML)setTimeout(()=>tutorial(0),600);
  try{dayAuto()}catch(e){}
