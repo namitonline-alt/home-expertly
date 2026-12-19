@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Snakes & Ladders · HomeZy</title><link rel="stylesheet" href="common.css"><script src="fx.js"></script>
+<style>
+#wrap{width:min(96vw,560px);margin:8px auto 0}
+#pl{display:grid;gap:6px;margin-bottom:8px}
+.pc{display:flex;align-items:center;gap:7px;background:#ffffff14;border:2px solid #ffffff22;border-radius:14px;padding:7px 9px;font-weight:800;font-size:15px;min-width:0}
+.pc.on{border-color:var(--gold);background:#ffc53d22}
+.pc i{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid #fff}
+.pc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.pc small{font-weight:600;opacity:.8}
+#bd{position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px #0007,0 0 0 3px #ffffff30}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);width:100%;height:100%}
+.c{position:relative;font-size:clamp(9px,2.4vw,13px);font-weight:800;color:#2b4a45;padding:2px 3px}
+.c.a{background:#f3faf8}.c.b{background:#d7efe9}.c.g100{background:#ffe7a3}
+#ov2{position:absolute;inset:0;pointer-events:none}
+.tk{position:absolute;width:7.2%;height:7.2%;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 6px #0006;transition:left .16s linear,top .16s linear;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:clamp(10px,2.6vw,15px);font-weight:900;color:#fff}
+.tk.on{animation:bob .7s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(-50%,-66%)}}
+#ctl{display:flex;align-items:center;gap:12px;margin:12px 0}
+#dice{width:84px;height:84px;border-radius:20px;background:#fff;color:#1d2b2a;display:grid;place-items:center;flex:none;box-shadow:0 6px 0 #0003,0 10px 20px #0004;border:0;font:inherit}
+#dice.roll{animation:rl .5s ease-out}@keyframes rl{0%{transform:rotate(0) scale(.9)}50%{transform:rotate(200deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+.pip{display:grid;grid-template-columns:repeat(3,14px);grid-template-rows:repeat(3,14px);gap:4px}.pip b{border-radius:50%}
+#msg{flex:1;font-weight:800;font-size:18px;line-height:1.3}
+#roll{width:100%;font-size:21px;padding:16px}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}
+.bar button{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;font-weight:700}
+#ov{position:fixed;inset:0;z-index:20;background:#041015cc;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#ov .box{background:#123a46;border:1px solid #ffffff2a;border-radius:22px;padding:18px;width:min(440px,100%);text-align:center;max-height:94vh;overflow:auto}
+#ov h2{margin:0 0 6px;font-size:24px}
+.seg{display:flex;gap:6px;margin:6px 0}.seg button{flex:1;background:#ffffff14;border:2px solid #ffffff30;border-radius:12px;color:#fff;padding:12px 4px;font:inherit;font-size:17px;font-weight:800}
+.seg button.on{border-color:var(--gold);background:#ffc53d33}
+.lab{text-align:left;font-weight:800;margin-top:10px;font-size:15px}
+.prow{display:flex;gap:6px;align-items:center;margin:6px 0}.prow i{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid #fff}
+.prow input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px;border-radius:12px;border:2px solid #ffffff30;background:#ffffff10;color:#fff}
+.prow button{background:#ffffff14;border:2px solid #ffffff30;border-radius:12px;color:#fff;padding:10px 8px;font:inherit;font-size:14px;font-weight:800;white-space:nowrap}
+.prow button.on{border-color:var(--gold);background:#ffc53d33}
+</style></head><body>
+<header><a href="/#games">‹ HomeZy</a><h1>🐍 Snakes & Ladders</h1><button id="snd">🔊</button></header>
+<div id="wrap"><div id="pl"></div><div id="bd"><div id="grid"></div><svg id="art" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div id="ov2"></div></div>
+<div id="ctl"><button id="dice" aria-label="dice"></button><div id="msg"></div></div>
+<button class="btn" id="roll">🎲</button>
+<div class="bar"><button id="ng">🔄 <span data-t="New game|नया गेम"></span></button></div>
+<p class="muted" style="margin:0 6px 16px;text-align:center;font-size:14px" data-t="Ladders take you up, snakes bring you down. Roll a 6 to roll again. Reach 100 first to win.|सीढ़ी ऊपर ले जाती है, साँप नीचे। 6 आए तो फिर से फेंकें। पहले 100 पर पहुँचे वो जीता।"></p></div>
+<div id="ov"><div class="box" id="ob"></div></div>
+<script>
+const LG=(()=>{try{let v=localStorage.getItem("hx3_lang")||"en";try{v=JSON.parse(v)}catch(e){}return v}catch(e){return"en"}})(),T=(e,h)=>LG==="hi"?h:e;
+document.querySelectorAll("[data-t]").forEach(el=>{const[e,h]=el.dataset.t.split("|");el.textContent=T(e,h)});
+const LAD={4:25,13:46,33:49,42:63,50:69,62:81,74:92},SNK={27:5,40:3,43:18,54:31,66:45,76:58,89:53,99:41};
+const COL=["#E0473C","#2E9E5B","#2F6FD6","#F2A900"],CN=[T("Red","लाल"),T("Green","हरा"),T("Blue","नीला"),T("Yellow","पीला")];
+const xy=n=>{const rb=Math.floor((n-1)/10),ps=(n-1)%10,c=rb%2===0?ps:9-ps,r=9-rb;return[c*10+5,r*10+5]};
+// board
+(function(){let h="";for(let r=0;r<10;r++)for(let c=0;c<10;c++){const rb=9-r,n=rb%2===0?rb*10+c+1:rb*10+(10-c);h+=`<div class="c ${n===100?"g100":(r+c)%2?"b":"a"}">${n===100?"🏆":n}</div>`}document.getElementById("grid").innerHTML=h;
+ let s="";for(const a in LAD){const[x1,y1]=xy(+a),[x2,y2]=xy(LAD[a]);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L*2.2,ny=dx/L*2.2;
+  s+=`<g stroke-linecap="round"><line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}" stroke="#8a5a2b" stroke-width="1.3"/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x2-nx}" y2="${y2-ny}" stroke="#8a5a2b" stroke-width="1.3"/>`;
+  const k=Math.max(3,Math.round(L/4));for(let i=1;i<k;i++){const t=i/k,px=x1+dx*t,py=y1+dy*t;s+=`<line x1="${px+nx}" y1="${py+ny}" x2="${px-nx}" y2="${py-ny}" stroke="#c58b4d" stroke-width="1"/>`}s+="</g>"}
+ const SC=["#3c9d4f","#d9622b","#2f6fd6","#c94f7c","#7a9a1e","#e08a1e","#1f8f8a","#b5482f"];let si=0;
+ for(const a in SNK){const[x1,y1]=xy(+a),[x2,y2]=xy(SNK[a]);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,w=Math.min(6,L/5);let d=`M${x1},${y1}`;const seg=4;
+  for(let i=1;i<=seg;i++){const t=i/seg,tm=(i-.5)/seg,s2=i%2?1:-1;d+=` Q${x1+dx*tm+nx*w*s2},${y1+dy*tm+ny*w*s2} ${x1+dx*t},${y1+dy*t}`}
+  const c=SC[si++%SC.length];s+=`<path d="${d}" fill="none" stroke="#0004" stroke-width="3.4" stroke-linecap="round" transform="translate(.4,.6)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff6" stroke-width=".8" stroke-dasharray="1.2 2.2" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="2.6" fill="${c}" stroke="#0005" stroke-width=".4"/><circle cx="${x1-.9}" cy="${y1-.6}" r=".55" fill="#fff"/><circle cx="${x1+.9}" cy="${y1-.6}" r=".55" fill="#fff"/><circle cx="${x1-.9}" cy="${y1-.6}" r=".25" fill="#111"/><circle cx="${x1+.9}" cy="${y1-.6}" r=".25" fill="#111"/>`}
+ document.getElementById("art").innerHTML=s})();
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function diceHTML(v,c){if(!v)return`<span style="font-size:42px">🎲</span>`;return`<div class="pip">${[0,1,2,3,4,5,6,7,8].map(i=>`<b style="background:${PIPS[v].includes(i)?c||"#1d2b2a":"transparent"}"></b>`).join("")}</div>`}
+let G=null,BUSY=false;const SK="hz_snl1";const save=()=>{try{localStorage.setItem(SK,JSON.stringify(G))}catch(e){}};
+function draw(){const p=document.getElementById("pl");p.style.gridTemplateColumns=`repeat(${G.p.length},minmax(0,1fr))`;
+ p.innerHTML=G.p.map((x,i)=>`<div class="pc ${i===G.turn&&!G.win?"on":""}"><i style="background:${COL[x.c]}"></i><span>${x.ai?"🤖 ":""}${esc(x.n)}<br><small>${x.pos?T("On ","खाना ")+x.pos:T("Start","शुरू")}</small></span></div>`).join("");
+ const pos={};G.p.forEach((x,i)=>{const k=x.pos||0;(pos[k]=pos[k]||[]).push(i)});let h="";
+ G.p.forEach((x,i)=>{const k=x.pos||0,grp=pos[k],j=grp.indexOf(i),off=grp.length>1?[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]][j]:[0,0];let X,Y;if(!k){X=4+i*3.2;Y=97}else{[X,Y]=xy(k)}
+  h+=`<div class="tk ${i===G.turn&&!G.win?"on":""}" id="tk${i}" style="left:${X+off[0]}%;top:${Y+off[1]}%;background:${COL[x.c]}">${i+1}</div>`});
+ document.getElementById("ov2").innerHTML=h;const cur=G.p[G.turn];
+ document.getElementById("dice").innerHTML=diceHTML(G.dice,COL[cur.c]);
+ document.getElementById("msg").textContent=G.win!=null?"🏆 "+G.p[G.win].n+T(" wins!"," जीत गए!"):(G.msg||"")+(G.msg?"\n":"")+(cur.ai?"🤖 "+cur.n+T(" is playing…"," खेल रहा है…"):cur.n+T(", your turn",", आपकी बारी"));
+ const rb=document.getElementById("roll");rb.style.display=G.win!=null||cur.ai?"none":"";rb.disabled=BUSY;rb.style.background=`linear-gradient(180deg,${COL[cur.c]},${COL[cur.c]}cc)`;rb.style.color="#fff";rb.textContent="🎲 "+T("Roll the dice","पासा फेंकें")+" · "+cur.n}
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function roll(){if(BUSY||G.win!=null)return;BUSY=true;const cur=G.p[G.turn],dc=document.getElementById("dice");
+ dc.classList.remove("roll");void dc.offsetWidth;dc.classList.add("roll");for(let i=0;i<6;i++){G.dice=1+Math.floor(Math.random()*6);draw();FX.S.tap();await wait(70)}
+ const v=1+Math.floor(Math.random()*6);G.dice=v;G.msg=cur.n+T(" rolled "+v," ने "+v+" फेंका");draw();await wait(350);
+ const from=cur.pos||0;let to=from+v;
+ if(to>100){G.msg=T("Need exactly "+(100-from)+" to reach 100","100 के लिए ठीक "+(100-from)+" चाहिए");}
+ else{for(let s=from+1;s<=to;s++){cur.pos=s;draw();FX.S.tap();await wait(170)}
+  if(LAD[to]){await wait(250);cur.pos=LAD[to];FX.S.pow();G.msg="🪜 "+T("A ladder! Up to "+LAD[to],"सीढ़ी! ऊपर "+LAD[to]+" पर");try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+  else if(SNK[to]){await wait(250);cur.pos=SNK[to];FX.S.bad();G.msg="🐍 "+T("Oh, a snake! Down to "+SNK[to],"अरे, साँप! नीचे "+SNK[to]+" पर");try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
+  draw();await wait(300);if(cur.pos===100){G.win=G.turn;save();draw();FX.S.win();FX.confetti&&FX.confetti(140);BUSY=false;setTimeout(endOv,900);return}}
+ if(v!==6)G.turn=(G.turn+1)%G.p.length;else G.msg+=T(" · 6! Roll again"," · 6! फिर से फेंकें");
+ save();BUSY=false;draw();next()}
+function next(){const cur=G.p[G.turn];if(G.win==null&&cur.ai)setTimeout(roll,900)}
+function showOv(h){document.getElementById("ob").innerHTML=h;document.getElementById("ov").style.display="flex"}
+const hideOv=()=>document.getElementById("ov").style.display="none";
+function endOv(){showOv(`<h2>🏆 ${esc(G.p[G.win].n)} ${T("wins!","जीत गए!")}</h2><button class="btn" id="eAg" style="width:100%;margin-top:10px">🔄 ${T("Play again","फिर से खेलें")}</button><button class="btn" id="eNw" style="width:100%;margin-top:8px;background:#ffffff1a;color:#fff">⚙️ ${T("Change players","खिलाड़ी बदलें")}</button>`);
+ document.getElementById("eAg").onclick=()=>{G.p.forEach(x=>x.pos=0);G.turn=0;G.win=null;G.dice=0;G.msg="";save();hideOv();draw();next()};document.getElementById("eNw").onclick=()=>menu()}
+let PK=(()=>{try{return JSON.parse(localStorage.getItem(SK+"_pk"))}catch(e){return null}})()||{n:2,p:[{n:T("Player 1","खिलाड़ी 1"),ai:0},{n:T("Computer","कंप्यूटर"),ai:1},{n:T("Player 3","खिलाड़ी 3"),ai:0},{n:T("Player 4","खिलाड़ी 4"),ai:0}]};
+function menu(){const rd=()=>{document.querySelectorAll("[data-pn]").forEach(el=>PK.p[+el.dataset.pn].n=el.value)};
+ showOv(`<h2>🐍 ${T("Snakes & Ladders","साँप-सीढ़ी")}</h2><p style="opacity:.85;margin:0 0 6px">${T("Play together on this phone. Pass the phone, or let the computer play.","इसी फ़ोन पर साथ खेलें। फ़ोन आगे बढ़ाएँ, या कंप्यूटर को खिलाएँ।")}</p>
+ <div class="lab">${T("How many players?","कितने खिलाड़ी?")}</div><div class="seg">${[2,3,4].map(n=>`<button data-n="${n}" class="${PK.n===n?"on":""}">${n}</button>`).join("")}</div>
+ <div class="lab">${T("Names","नाम")}</div>${PK.p.slice(0,PK.n).map((x,i)=>`<div class="prow"><i style="background:${COL[i]}"></i><input data-pn="${i}" value="${esc(x.n)}" maxlength="14" aria-label="${CN[i]}"><button data-ai="${i}" class="${x.ai?"on":""}">🤖 ${T("Computer","कंप्यूटर")}</button></div>`).join("")}
+ <button class="btn" id="mGo" style="width:100%;margin-top:14px;font-size:19px">▶ ${T("Start","शुरू करें")}</button>${G&&G.win==null&&G.p.some(x=>x.pos)?`<button class="btn" id="mBk" style="width:100%;margin-top:8px;background:#ffffff1a;color:#fff">↩ ${T("Back to my game","मेरे गेम पर वापस")}</button>`:""}`);
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{rd();PK.n=+b.dataset.n;menu()});
+ document.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>{rd();const i=+b.dataset.ai,x=PK.p[i];x.ai=x.ai?0:1;if(x.ai&&/^(Player|खिलाड़ी)/.test(x.n))x.n=T("Computer","कंप्यूटर");else if(!x.ai&&/^(Computer|कंप्यूटर)/.test(x.n))x.n=T("Player ","खिलाड़ी ")+(i+1);menu()});
+ document.getElementById("mGo").onclick=()=>{rd();const ps=PK.p.slice(0,PK.n);if(ps.every(x=>x.ai)){ps[0].ai=0;ps[0].n=T("Player 1","खिलाड़ी 1")}try{localStorage.setItem(SK+"_pk",JSON.stringify(PK))}catch(e){}
+  G={p:ps.map((x,i)=>({n:(x.n||"").trim()||CN[i],ai:x.ai,c:i,pos:0})),turn:0,win:null,dice:0,msg:""};save();hideOv();draw();next()};
+ const bk=document.getElementById("mBk");if(bk)bk.onclick=()=>{hideOv();next()}}
+document.getElementById("roll").onclick=roll;document.getElementById("dice").onclick=()=>{if(!G.p[G.turn].ai)roll()};document.getElementById("ng").onclick=menu;
+FX.sndBtn(document.getElementById("snd"));
+try{G=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){G=null}
+if(G&&G.p&&G.win==null){draw();next()}else{G={p:[{n:"",c:0,pos:0},{n:"",c:1,pos:0}],turn:0,win:null,dice:0};draw();menu()}
+</script></body></html>
