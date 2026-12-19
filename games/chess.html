@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Chess · HomeZy</title><link rel="stylesheet" href="common.css"><script src="fx.js"></script>
+<style>
+#bd{display:grid;grid-template-columns:repeat(8,1fr);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px #0007,0 0 0 3px #ffffff30;margin:8px auto 0;touch-action:manipulation}
+.sq{position:relative;display:grid;place-items:center;aspect-ratio:1;cursor:pointer}
+.sq.l{background:#e9f6f2}.sq.d{background:#5fae9f}
+.sq.last.l{background:#f7e9a8}.sq.last.d{background:#c9b65a}
+.sq.sel{box-shadow:inset 0 0 0 4px #ffb020}
+.sq.hint{box-shadow:inset 0 0 0 4px #3a86ff;animation:hpl 1s ease-in-out infinite alternate}@keyframes hpl{to{box-shadow:inset 0 0 0 7px #3a86ffaa}}
+.sq .pc{will-change:transform}
+.sq.chk{background:radial-gradient(circle,#ffb35c 0%,#ff8c42 55%,transparent 75%)}
+.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans","Apple Symbols",serif;line-height:1;pointer-events:none}
+.pc.w{color:#fff;-webkit-text-stroke:1.6px #1f2a2a;text-shadow:0 2px 2px #0005}
+.pc.b{color:#1d2424;-webkit-text-stroke:1px #ffffff55;text-shadow:0 2px 2px #0004}
+.dot{position:absolute;width:30%;height:30%;border-radius:50%;background:#12362c55;pointer-events:none}
+.ring{position:absolute;inset:6%;border-radius:50%;border:4px solid #12362c66;pointer-events:none}
+.co{position:absolute;font-size:10px;font-weight:800;opacity:.6;pointer-events:none}
+.co.f{right:3px;bottom:2px}.co.r{left:3px;top:2px}
+.l .co{color:#3d8a7d}.d .co{color:#e9f6f2}
+#st{margin:10px 12px 0;text-align:center;font-weight:800;font-size:19px;min-height:26px}
+#cap{display:flex;justify-content:space-between;gap:8px;margin:6px 12px 0;font-size:20px;min-height:24px}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}
+.bar button{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;font-weight:700}
+#ov{position:fixed;inset:0;z-index:20;background:#041015cc;display:none;align-items:center;justify-content:center;padding:16px}
+#ov .box{background:#123a46;border:1px solid #ffffff2a;border-radius:22px;padding:20px;width:min(420px,100%);text-align:center}
+#ov h2{margin:0 0 6px;font-size:24px}#ov p{margin:4px 0 12px;opacity:.85}
+.opt{display:block;width:100%;margin:8px 0;text-align:left;background:#ffffff14;border:2px solid #ffffff30;border-radius:16px;color:#fff;padding:14px;font:inherit;font-size:18px;font-weight:800}
+.opt small{display:block;font-weight:500;font-size:14px;opacity:.85;margin-top:2px}
+.opt.on{border-color:var(--gold);background:#ffc53d22}
+.seg{display:flex;gap:6px;margin:6px 0 4px}.seg button{flex:1;background:#ffffff14;border:2px solid #ffffff30;border-radius:12px;color:#fff;padding:10px 4px;font:inherit;font-size:15px;font-weight:700}
+.seg button.on{border-color:var(--gold);background:#ffc53d33}
+.lab{text-align:left;font-weight:800;margin-top:10px;font-size:15px}
+.prom{display:flex;gap:8px;justify-content:center}.prom button{width:70px;height:70px;border-radius:16px;border:2px solid #ffffff40;background:#e9f6f2;font-size:46px}
+</style></head><body>
+<header><a href="/#games">‹ HomeZy</a><h1>♞ Chess</h1><button id="snd">🔊</button><button id="nw">☰</button></header>
+<div id="cap"><span id="capT"></span><span id="capB"></span></div>
+<div id="bd"></div>
+<div id="st"></div>
+<div class="bar"><button id="un">↩ <span data-t="Undo|पीछे"></span></button><button id="fl">⇅ <span data-t="Turn board|बोर्ड घुमाएँ"></span></button><button id="hn">💡 <span data-t="Hint|सुझाव"></span></button><button id="ng">🔄 <span data-t="New game|नया गेम"></span></button></div>
+<p class="muted" style="margin:0 14px 16px;text-align:center;font-size:14px" data-t="Tap a piece, then tap where it should go. Dots show the moves you can make.|मोहरा दबाएँ, फिर जहाँ ले जाना है वहाँ दबाएँ। बिंदु दिखाते हैं कहाँ चल सकते हैं।"></p>
+<div id="ov"><div class="box" id="ob"></div></div>
+<script>
+const LG=(()=>{try{let v=localStorage.getItem("hx3_lang")||"en";try{v=JSON.parse(v)}catch(e){}return v}catch(e){return"en"}})();
+const T=(e,h)=>LG==="hi"?h:e;
+document.querySelectorAll("[data-t]").forEach(el=>{const [e,h]=el.dataset.t.split("|");el.textContent=T(e,h)});
+const GL={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};const VS="\uFE0E";
+const VAL={P:100,N:320,B:330,R:500,Q:900,K:0};
+// piece-square tables (white view, index 0 = a8)
+const PST={P:[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+N:[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+B:[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+R:[0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+Q:[-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+K:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]};
+const isW=p=>p&&p===p.toUpperCase(),col=p=>p?(isW(p)?"w":"b"):null,up=p=>p.toUpperCase();
+const START="rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR";
+function newPos(){return{b:START.split("").map(c=>c==="."?"":c),t:"w",c:{K:1,Q:1,k:1,q:1},ep:-1,h:0}}
+const rc=i=>[i>>3,i&7],ix=(r,c)=>r*8+c,on=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+const DN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],DK=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],DB=[[-1,-1],[-1,1],[1,-1],[1,1]],DR=[[-1,0],[1,0],[0,-1],[0,1]];
+function attacked(b,sq,by){const [r,c]=rc(sq);
+ const pr=by==="w"?1:-1;for(const dc of [-1,1]){const rr=r+pr,cc=c+dc;if(on(rr,cc)){const p=b[ix(rr,cc)];if(p&&col(p)===by&&up(p)==="P")return true}}
+ for(const [dr,dc] of DN){const rr=r+dr,cc=c+dc;if(on(rr,cc)){const p=b[ix(rr,cc)];if(p&&col(p)===by&&up(p)==="N")return true}}
+ for(const [dr,dc] of DK){const rr=r+dr,cc=c+dc;if(on(rr,cc)){const p=b[ix(rr,cc)];if(p&&col(p)===by&&up(p)==="K")return true}}
+ for(const [D,s] of [[DB,"BQ"],[DR,"RQ"]])for(const [dr,dc] of D){let rr=r+dr,cc=c+dc;while(on(rr,cc)){const p=b[ix(rr,cc)];if(p){if(col(p)===by&&s.includes(up(p)))return true;break}rr+=dr;cc+=dc}}
+ return false}
+const kingSq=(b,s)=>b.indexOf(s==="w"?"K":"k");
+const inCheck=(P,s)=>attacked(P.b,kingSq(P.b,s),s==="w"?"b":"w");
+function pseudo(P){const b=P.b,s=P.t,M=[];
+ for(let i=0;i<64;i++){const p=b[i];if(!p||col(p)!==s)continue;const [r,c]=rc(i),u=up(p);
+  const add=(to,x)=>M.push({f:i,t:to,p,x:x||{}});
+  if(u==="P"){const d=s==="w"?-1:1,st=s==="w"?6:1,last=s==="w"?0:7;const one=ix(r+d,c);
+   const pushP=(to,cap,ep)=>{if((to>>3)===last)for(const q of "QRBN")M.push({f:i,t:to,p,x:{pr:s==="w"?q:q.toLowerCase(),cap,ep}});else M.push({f:i,t:to,p,x:{cap,ep,dbl:Math.abs((to>>3)-r)===2}})};
+   if(on(r+d,c)&&!b[one]){pushP(one);if(r===st&&!b[ix(r+2*d,c)])pushP(ix(r+2*d,c))}
+   for(const dc of [-1,1]){const rr=r+d,cc=c+dc;if(!on(rr,cc))continue;const to=ix(rr,cc);if(b[to]&&col(b[to])!==s)pushP(to,1);else if(to===P.ep)pushP(to,1,1)}}
+  else if(u==="N"||u==="K"){for(const [dr,dc] of (u==="N"?DN:DK)){const rr=r+dr,cc=c+dc;if(!on(rr,cc))continue;const to=ix(rr,cc);if(!b[to]||col(b[to])!==s)add(to,{cap:!!b[to]})}
+   if(u==="K"){const o=s==="w"?"b":"w",R=s==="w"?7:0;if(i===ix(R,4)&&!attacked(b,i,o)){
+    if(P.c[s==="w"?"K":"k"]&&!b[ix(R,5)]&&!b[ix(R,6)]&&b[ix(R,7)]===(s==="w"?"R":"r")&&!attacked(b,ix(R,5),o)&&!attacked(b,ix(R,6),o))add(ix(R,6),{cs:"k"});
+    if(P.c[s==="w"?"Q":"q"]&&!b[ix(R,3)]&&!b[ix(R,2)]&&!b[ix(R,1)]&&b[ix(R,0)]===(s==="w"?"R":"r")&&!attacked(b,ix(R,3),o)&&!attacked(b,ix(R,2),o))add(ix(R,2),{cs:"q"})}}}
+  else{const D=u==="B"?DB:u==="R"?DR:DK;for(const [dr,dc] of D){let rr=r+dr,cc=c+dc;while(on(rr,cc)){const to=ix(rr,cc);if(b[to]){if(col(b[to])!==s)add(to,{cap:1});break}add(to);rr+=dr;cc+=dc}}}}
+ return M}
+function make(P,m){const b=P.b.slice(),s=P.t,c={...P.c};let cap=b[m.t];b[m.t]=m.x.pr||m.p;b[m.f]="";
+ if(m.x.ep){const ci=m.t+(s==="w"?8:-8);cap=b[ci];b[ci]=""}
+ if(m.x.cs){const R=s==="w"?7:0;if(m.x.cs==="k"){b[ix(R,5)]=b[ix(R,7)];b[ix(R,7)]=""}else{b[ix(R,3)]=b[ix(R,0)];b[ix(R,0)]=""}}
+ if(up(m.p)==="K"){if(s==="w"){c.K=0;c.Q=0}else{c.k=0;c.q=0}}
+ for(const [sq,k] of [[63,"K"],[56,"Q"],[7,"k"],[0,"q"]])if(m.f===sq||m.t===sq)c[k]=0;
+ return{b,t:s==="w"?"b":"w",c,ep:m.x.dbl?(m.f+m.t)/2:-1,h:(up(m.p)==="P"||cap)?0:P.h+1,cap}}
+function legal(P){return pseudo(P).filter(m=>{const N=make(P,m);return!attacked(N.b,kingSq(N.b,P.t),N.t)})}
+function key(P){return P.b.map(x=>x||".").join("")+P.t+Object.entries(P.c).filter(e=>e[1]).map(e=>e[0]).join("")+P.ep}
+function insufficient(b){const L=b.filter(x=>x&&up(x)!=="K");if(!L.length)return true;if(L.length===1&&"NB".includes(up(L[0])))return true;return false}
+// ---- computer ----
+function evalPos(P){let s=0;for(let i=0;i<64;i++){const p=P.b[i];if(!p)continue;const u=up(p);const v=VAL[u]+PST[u][isW(p)?i:(7-(i>>3))*8+(i&7)];s+=isW(p)?v:-v}return P.t==="w"?s:-s}
+let NODES=0;
+function search(P,d,a,be){NODES++;const ms=legal(P);if(!ms.length)return inCheck(P,P.t)?-100000-d:0;if(d===0)return quies(P,a,be,3);
+ ms.sort((x,y)=>(y.x.cap?VAL[up(P.b[y.t]||"P")]*10-VAL[up(y.p)]:0)+(y.x.pr?800:0)-((x.x.cap?VAL[up(P.b[x.t]||"P")]*10-VAL[up(x.p)]:0)+(x.x.pr?800:0)));
+ for(const m of ms){const v=-search(make(P,m),d-1,-be,-a);if(v>=be)return be;if(v>a)a=v}return a}
+function quies(P,a,be,q){NODES++;const sp=evalPos(P);if(sp>=be)return be;if(sp>a)a=sp;if(q===0||NODES>60000)return a;
+ const ms=legal(P).filter(m=>m.x.cap||m.x.pr);for(const m of ms){const v=-quies(make(P,m),-be,-a,q-1);if(v>=be)return be;if(v>a)a=v}return a}
+function best(P,lvl){NODES=0;const ms=legal(P);if(!ms.length)return null;
+ const d=lvl===0?1:lvl===1?2:3;if(lvl===2){let a=-1e9,bm=ms[0];ms.sort((x,y)=>(y.x.cap?1:0)-(x.x.cap?1:0));for(const m of ms){const v=-search(make(P,m),d-1,-1e9,-a);if(v>a){a=v;bm=m}}return bm}let sc=ms.map(m=>({m,v:-search(make(P,m),d-1,-1e9,1e9)}));
+ if(lvl===0){sc.forEach(o=>o.v+=Math.random()*180-90)}else if(lvl===1){sc.forEach(o=>o.v+=Math.random()*30-15)}
+ sc.sort((a,b)=>b.v-a.v);return sc[0].m}
+// ---- game state ----
+let G=null,SEL=-1,FLIP=false,BUSY=false,HINT=null;
+const SK="hz_chess";
+function save(){try{localStorage.setItem(SK,JSON.stringify(G))}catch(e){}}
+function start(mode,lvl,me){G={mode,lvl,me,P:newPos(),hist:[],keys:{},last:null,over:""};G.keys[key(G.P)]=1;SEL=-1;FLIP=mode==="ai"&&me==="b";save();hideOv();draw();aiTurn()}
+function status(){const P=G.P,ms=legal(P),chk=inCheck(P,P.t);const nm=s=>s==="w"?T("White","सफ़ेद"):T("Black","काला");
+ if(!ms.length){if(chk){const win=P.t==="w"?"b":"w";G.over=G.mode==="ai"?(win===G.me?T("Checkmate! You win 🎉","शह और मात! आप जीत गए 🎉"):T("Checkmate. The computer wins this time. Try again!","शह और मात। इस बार कंप्यूटर जीता। फिर से खेलें!")):T("Checkmate! "+nm(win)+" wins 🎉","शह और मात! "+nm(win)+" जीता 🎉")}else G.over=T("Draw: no move left (stalemate) 🤝","बराबरी: कोई चाल नहीं बची 🤝");return G.over}
+ if(insufficient(P.b)){G.over=T("Draw: not enough pieces to win 🤝","बराबरी: जीतने लायक मोहरे नहीं 🤝");return G.over}
+ if(P.h>=100){G.over=T("Draw: 50 moves with no capture 🤝","बराबरी: 50 चालों में कुछ नहीं कटा 🤝");return G.over}
+ if((G.keys[key(P)]||0)>=3){G.over=T("Draw: same position 3 times 🤝","बराबरी: एक ही स्थिति 3 बार 🤝");return G.over}
+ G.over="";const who=G.mode==="ai"?(P.t===G.me?T("Your turn","आपकी बारी"):T("Computer is thinking…","कंप्यूटर सोच रहा है…")):T(nm(P.t)+"'s turn",nm(P.t)+" की बारी");
+ return who+(chk?T(" · Check! Save your king"," · शह! राजा बचाएँ"):"")}
+function capList(){const cnt={w:[],b:[]};const st=START.split("").filter(c=>c!==".");const have=G.P.b.filter(Boolean);const left=[...have];
+ st.forEach(p=>{const i=left.indexOf(p);if(i>=0)left.splice(i,1);else cnt[col(p)].push(p)});
+ // promoted pieces may appear; ignore extras
+ return cnt}
+function draw(){const bd=document.getElementById("bd"),S=Math.floor(Math.min(innerWidth-20,innerHeight-260,560)/8);bd.style.width=S*8+"px";
+ const P=G.P,ms=SEL>=0?legal(P).filter(m=>m.f===SEL):[],tg=new Set(ms.map(m=>m.t)),ck=inCheck(P,P.t)?kingSq(P.b,P.t):-1;let h="";
+ for(let vi=0;vi<64;vi++){const i=FLIP?63-vi:vi,[r,c]=rc(i),p=P.b[i],lt=(r+c)%2===0;
+  let cls="sq "+(lt?"l":"d");if(G.last&&(G.last.f===i||G.last.t===i))cls+=" last";if(HINT&&(HINT.f===i||HINT.t===i))cls+=" hint";if(i===SEL)cls+=" sel";if(i===ck)cls+=" chk";
+  h+=`<div class="${cls}" data-i="${i}">${p?`<span class="pc ${col(p)}" style="font-size:${Math.round(S*.78)}px">${GL[up(p)]+VS}</span>`:""}${tg.has(i)?(p?'<span class="ring"></span>':'<span class="dot"></span>'):""}${(FLIP?r===0:r===7)?`<span class="co f">${"abcdefgh"[c]}</span>`:""}${(FLIP?c===7:c===0)?`<span class="co r">${8-r}</span>`:""}</div>`}
+ bd.innerHTML=h;document.getElementById("st").textContent=status();
+ const cl=capList(),sh=a=>a.map(p=>GL[up(p)]+VS).join("");document.getElementById("capT").innerHTML=`<span class="pc w" style="-webkit-text-stroke:1px #1f2a2a">${sh(cl.w)}</span>`;document.getElementById("capB").innerHTML=`<span class="pc b" style="color:#cfe">${sh(cl.b)}</span>`;
+ if(G.over&&!G.shown){G.shown=1;save();setTimeout(()=>{if(/🎉/.test(G.over)&&!(G.mode==="ai"&&G.P.t===G.me))FX.confetti&&FX.confetti(120),FX.S.win();endOv()},500)}}
+function animFrom(m){const a=document.querySelector(`[data-i="${m.f}"]`),b=document.querySelector(`[data-i="${m.t}"]`);if(!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),pc=b.querySelector(".pc");if(!pc)return;pc.style.transition="none";pc.style.transform=`translate(${ra.left-rb.left}px,${ra.top-rb.top}px)`;pc.style.zIndex=3;pc.style.position="relative";requestAnimationFrame(()=>requestAnimationFrame(()=>{pc.style.transition="transform .22s ease-out";pc.style.transform=""}))}
+function doMove(m){G.hist.push({P:G.P,last:G.last,keys:{...G.keys}});G.P=make(G.P,m);delete G.P.cap;G.last={f:m.f,t:m.t};G.keys[key(G.P)]=(G.keys[key(G.P)]||0)+1;SEL=-1;
+ try{inCheck(G.P,G.P.t)?FX.S.pow():m.x.cap?FX.S.good():FX.S.tap();navigator.vibrate&&navigator.vibrate(20)}catch(e){}save();draw();animFrom(m);HINT=null}
+function aiTurn(){if(G.mode!=="ai"||G.over||G.P.t===G.me||BUSY)return;BUSY=true;draw();setTimeout(()=>{const m=best(G.P,G.lvl);BUSY=false;if(m)doMove(m);else draw()},350)}
+document.getElementById("bd").addEventListener("click",e=>{const el=e.target.closest(".sq");if(!el||G.over||BUSY)return;if(G.mode==="ai"&&G.P.t!==G.me)return;const i=+el.dataset.i,P=G.P,p=P.b[i];
+ if(SEL>=0){const ms=legal(P).filter(m=>m.f===SEL&&m.t===i);if(ms.length){if(ms.length>1&&ms[0].x.pr){promo(ms);return}doMove(ms[0]);aiTurn();return}}
+ if(p&&col(p)===P.t){SEL=SEL===i?-1:i;try{FX.S.tap()}catch(x){}}else SEL=-1;draw()});
+function promo(ms){const s=G.P.t;showOv(`<h2>${T("Your pawn reached the end!","आपका प्यादा आख़िर तक पहुँचा!")}</h2><p>${T("Choose what it becomes","चुनें, ये क्या बनेगा")}</p><div class="prom">${"QRBN".split("").map(q=>`<button data-pr="${q}"><span class="pc ${s}">${GL[q]+VS}</span></button>`).join("")}</div>`);
+ document.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const q=s==="w"?b.dataset.pr:b.dataset.pr.toLowerCase();hideOv();doMove(ms.find(m=>m.x.pr===q));aiTurn()})}
+function showOv(h){document.getElementById("ob").innerHTML=h;document.getElementById("ov").style.display="flex"}
+function hideOv(){document.getElementById("ov").style.display="none"}
+function endOv(){showOv(`<h2>${G.over}</h2><button class="opt" id="eAg">🔄 ${T("Play again","फिर से खेलें")}</button><button class="opt" id="eSee">👀 ${T("Look at the board","बोर्ड देखें")}</button>`);
+ document.getElementById("eAg").onclick=()=>start(G.mode,G.lvl,G.me);document.getElementById("eSee").onclick=hideOv}
+let PICK={mode:"ai",lvl:0,me:"w"};
+function menu(first){const p=PICK;showOv(`<h2>♞ ${T("Chess","शतरंज")}</h2><p>${T("How do you want to play?","कैसे खेलना है?")}</p>
+ <button class="opt ${p.mode==="two"?"on":""}" data-m="two">👥 ${T("Two players","दो लोग")}<small>${T("Sit together and take turns on this phone.","साथ बैठकर इसी फ़ोन पर बारी-बारी चलें।")}</small></button>
+ <button class="opt ${p.mode==="ai"?"on":""}" data-m="ai">🤖 ${T("Play with the computer","कंप्यूटर के साथ खेलें")}<small>${T("Good for practice, any time.","अभ्यास के लिए, कभी भी।")}</small></button>
+ ${p.mode==="ai"?`<div class="lab">${T("How hard?","कितना मुश्किल?")}</div><div class="seg">${[T("Easy","आसान"),T("Medium","थोड़ा मुश्किल"),T("Hard","मुश्किल")].map((n,i)=>`<button data-l="${i}" class="${p.lvl===i?"on":""}">${n}</button>`).join("")}</div>
+ <div class="lab">${T("Your pieces","आपके मोहरे")}</div><div class="seg"><button data-c="w" class="${p.me==="w"?"on":""}">⚪ ${T("White (moves first)","सफ़ेद (पहले चलते हैं)")}</button><button data-c="b" class="${p.me==="b"?"on":""}">⚫ ${T("Black","काला")}</button></div>`:""}
+ <button class="btn" id="mGo" style="width:100%;margin-top:14px">▶ ${T("Start","शुरू करें")}</button>${!first&&G&&!G.over?`<button class="opt" id="mBack" style="text-align:center">↩ ${T("Back to my game","मेरे गेम पर वापस")}</button>`:""}`);
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{PICK.mode=b.dataset.m;menu(first)});document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{PICK.lvl=+b.dataset.l;menu(first)});document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{PICK.me=b.dataset.c;menu(first)});
+ document.getElementById("mGo").onclick=()=>{try{localStorage.setItem(SK+"_pick",JSON.stringify(PICK))}catch(e){}start(PICK.mode,PICK.lvl,PICK.me)};const bk=document.getElementById("mBack");if(bk)bk.onclick=hideOv}
+document.getElementById("ng").onclick=()=>menu(false);document.getElementById("nw").onclick=()=>menu(false);
+document.getElementById("hn").onclick=()=>{if(BUSY||G.over)return;if(G.mode==="ai"&&G.P.t!==G.me)return;BUSY=true;document.getElementById("st").textContent=T("Thinking of a good move…","अच्छी चाल सोच रहे हैं…");setTimeout(()=>{const m=best(G.P,2);BUSY=false;HINT=m?{f:m.f,t:m.t}:null;SEL=m?m.f:-1;draw();if(m)document.getElementById("st").textContent=T("💡 Try the blue squares","💡 नीले खानों वाली चाल आज़माएँ")},60)};
+document.getElementById("fl").onclick=()=>{FLIP=!FLIP;draw()};
+document.getElementById("un").onclick=()=>{if(BUSY||!G.hist.length)return;let n=G.mode==="ai"?(G.P.t===G.me?2:1):1;while(n-->0&&G.hist.length){const h=G.hist.pop();G.P=h.P;G.last=h.last;G.keys=h.keys}G.over="";G.shown=0;SEL=-1;save();draw()};
+addEventListener("resize",()=>G&&draw());
+FX.sndBtn(document.getElementById("snd"));
+try{const pk=JSON.parse(localStorage.getItem(SK+"_pick")||"null");if(pk)PICK=pk}catch(e){}
+try{G=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){G=null}
+if(G&&G.P&&!G.over){FLIP=G.mode==="ai"&&G.me==="b";draw();aiTurn()}else{G={mode:"two",lvl:0,me:"w",P:newPos(),hist:[],keys:{},last:null,over:""};draw();menu(true)}
+</script></body></html>
