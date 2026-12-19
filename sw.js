@@ -1,12 +1,12 @@
 // Homezy service worker: app shell offline, network-first for the page, cache fonts.
-const V="hx-v305";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png","/chime.wav"];
+const V="hx-v306";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png","/chime.wav"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="hx-share").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;const u=new URL(r.url);
  if(r.method==="POST"&&u.origin===location.origin&&u.pathname==="/share"){e.respondWith((async()=>{try{const fd=await r.formData(),fs=fd.getAll("files").filter(f=>f&&f.size),c=await caches.open("hx-share");for(const[i,f]of fs.entries())await c.put("/share-file/"+Date.now()+"-"+i,new Response(f,{headers:{"content-type":f.type||"application/octet-stream","x-name":encodeURIComponent(f.name||"report")}}));return Response.redirect("/?share="+fs.length,303)}catch(x){return Response.redirect("/",303)}})());return}
  if(r.method!=="GET")return;
  if(u.hostname.endsWith("supabase.co"))return; // data sync always live
- if(r.mode==="navigate"&&(u.pathname.startsWith("/games/")||/^\/(privacy|terms)\.html$/.test(u.pathname))){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r)));return}
+ if(r.mode==="navigate"&&(u.pathname.startsWith("/games/")||/^\/[a-z0-9_-]+\.html$/i.test(u.pathname)&&u.pathname!=="/index.html")){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r)));return}
  if(r.mode==="navigate"){const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put("/index.html",cp))}return res});e.waitUntil(net.catch(()=>{}));
   // slow internet: if the network takes more than 4 s, open the saved copy at once (the new one is saved for next time)
   e.respondWith(caches.match("/index.html").then(cached=>{if(!cached)return net;return Promise.race([net.catch(()=>cached),new Promise(ok=>setTimeout(()=>ok(cached),4000))])}));return}
