@@ -123,8 +123,84 @@ biz:{n:()=>"Business",i:"💼",steps:[
  ["⏰",()=>X("Office reminders","ऑफ़िस रिमाइंडर"),()=>X("Remind someone on time by WhatsApp or SMS. When they see it, you get a 👀 tick.","किसी को समय पर याद दिलाना — WhatsApp / SMS पर। सामने वाला देख ले तो 👀 दिखता है।"),()=>`<div class="card">⏰ ${X("Send the sample to Mr Sharma — 4 pm","शर्मा जी को सैंपल भेजना — 4 बजे")}<br><b style="color:#1a7f4b;font-size:13px">👀 ${X("They have seen it","सामने वाले ने देख लिया")}</b></div>`],
  ["👥",()=>X("Add a head / partner","हेड / पार्टनर जोड़ें"),()=>X("On the Business home, tap “Add a head / partner”. Even a son living abroad can join and see everything.","Business होम पर “👥 हेड / पार्टनर जोड़ें” — विदेश में बैठा बेटा भी जुड़ जाए और सब देखे।"),()=>`<div class="mb">👥 ${X("Add a head / partner","हेड / पार्टनर जोड़ें")}</div><div class="card">📲 ${X("The link and PIN go on WhatsApp","WhatsApp पर लिंक और PIN चला जाएगा")}</div>`]
 ]}};
+/* rimcy 19 Dec: one short tutorial for each feature — pick it from the list */
+const FT={
+home:[
+ ["place","📍","Where kept","कहाँ रखा है",[
+  ["✍️","Write where you keep things","Tap “Where kept”, then “Add”. Write the thing and the place, like “Passport — cupboard, top shelf”. You can speak instead of typing.","चीज़ें कहाँ रखी हैं, लिखें","“कहाँ रखा है” › “जोड़ें” दबाएँ। चीज़ और जगह लिखें, जैसे “पासपोर्ट — अलमारी, ऊपर वाला ख़ाना”। लिखने की जगह बोल भी सकते हैं।"],
+  ["📷","Add a photo of the place","Take a photo of the drawer or box, so anyone in the family can find it easily.","जगह की फ़ोटो लगाएँ","दराज़ या डिब्बे की फ़ोटो लें, ताकि घर का कोई भी आसानी से ढूँढ ले।"],
+  ["🗣️","Ask anytime","Tap 🎤 and ask “Where is the passport?”. The app tells you the place out loud.","कभी भी पूछें","🎤 दबाकर पूछें “पासपोर्ट कहाँ है?” — ऐप बोलकर जगह बता देगी।"],
+  ["🔒","Keep it private if you like","Choose who can see each entry: everyone, only some people, or only you.","चाहें तो छुपाकर रखें","हर चीज़ के लिए चुनें कौन देखे: सब, कुछ लोग, या सिर्फ़ आप।"]]],
+ ["today","✅","Assign a job","काम सौंपें",[
+  ["➕","Give a job","Tap “Assign a job”. Write the job, choose who will do it, and the day and time.","काम दें","“काम सौंपें” दबाएँ। काम लिखें, किसे करना है चुनें, दिन और समय रखें।"],
+  ["🔁","Jobs that repeat","Mark it daily or weekly, like “water the plants every morning”. It comes back by itself.","रोज़ वाले काम","रोज़ या हफ़्ते वाला चुनें, जैसे “हर सुबह पौधों को पानी”। ये अपने-आप दोबारा आएगा।"],
+  ["🔔","They get a reminder","The person gets a notification on time on their own phone.","उन्हें याद दिलाया जाता है","जिसे काम दिया है, उसके फ़ोन पर समय पर सूचना आती है।"],
+  ["✔","Tick when done","When the job is done, tick it. Everyone sees it is finished.","हो जाए तो ✔","काम हो जाए तो ✔ लगाएँ। सबको दिख जाता है कि काम पूरा हुआ।"]]],
+ ["list","🛒","Shopping list","सामान की लिस्ट",[
+  ["🗣️","Add by speaking","Say “add milk, bread and onions”. All three are added at once.","बोलकर जोड़ें","बोलें “दूध, ब्रेड और प्याज़ डाल दो” — तीनों एक साथ जुड़ जाएँगे।"],
+  ["👨‍👩‍👧","Same list on every phone","Whoever goes to the market sees the same list on their phone.","सबके फ़ोन पर एक ही लिस्ट","जो भी बाज़ार जाए, उसके फ़ोन पर वही लिस्ट दिखती है।"],
+  ["✔","Tick when bought","Tick each thing in the shop. Bought items move down by themselves.","ख़रीदा तो ✔","दुकान में हर चीज़ पर ✔ लगाएँ। ख़रीदी चीज़ें अपने-आप नीचे चली जाती हैं।"]]],
+ ["tasks","🍽️","Menu / food","खाना / मेन्यू",[
+  ["📝","Plan the meals","Write what to cook for breakfast, lunch and dinner, and who will cook.","खाने की प्लानिंग","नाश्ता, लंच, डिनर में क्या बनेगा और कौन बनाएगा — लिख दें।"],
+  ["🛒","Missing things go to the list","If something is missing for a dish, add it to the shopping list in one tap.","कमी वाली चीज़ लिस्ट में","किसी डिश के लिए कुछ कम है तो एक दबाव में सामान की लिस्ट में डालें।"],
+  ["🗣️","Ask what is for dinner","Ask “what is for dinner?” and the app tells you.","पूछें आज क्या बनेगा","पूछें “आज डिनर में क्या है?” — ऐप बता देगी।"]]],
+ ["meds","💊","Medicine","दवाई",[
+  ["➕","Add the medicine","Write the name, for whom, and the times, like 9 am and 9 pm. You can add a photo of the strip.","दवाई जोड़ें","नाम, किसकी है, और समय लिखें, जैसे सुबह 9 और रात 9। पत्ते की फ़ोटो भी लगा सकते हैं।"],
+  ["⏰","Reminder on time","At the time, the phone rings softly and shows which medicine to take.","समय पर याद","समय होते ही फ़ोन धीरे से बजेगा और बताएगा कौन सी दवाई लेनी है।"],
+  ["✔","Taken or not","Tap “Taken”. Family can see from far away whether it was taken.","ली या नहीं","“ले ली” दबाएँ। घर वाले दूर से भी देख सकते हैं कि दवाई ली या नहीं।"],
+  ["📄","Reports and prescriptions","Keep doctor's slips and reports here as a photo or PDF, so they are never lost.","रिपोर्ट और पर्चे","डॉक्टर का पर्चा और रिपोर्ट यहीं फ़ोटो या PDF में रखें, कभी खोएँगे नहीं।"]]],
+ ["cal","📅","Calendar & birthdays","कैलेंडर और जन्मदिन",[
+  ["🎂","Add birthdays and anniversaries","Add the date once. Every year the app reminds you a few days before.","जन्मदिन और सालगिरह","तारीख एक बार डालें। हर साल कुछ दिन पहले ऐप याद दिलाएगी।"],
+  ["📌","Important dates","Bills, functions, school meetings — put them on the calendar so nobody forgets.","ज़रूरी तारीखें","बिल, फ़ंक्शन, स्कूल मीटिंग — कैलेंडर में डालें ताकि कोई न भूले।"]]],
+ ["veh","🚗","Car papers","गाड़ी के काग़ज़",[
+  ["🚗","Add your vehicle","Add the car or scooter with its number.","गाड़ी जोड़ें","कार या स्कूटर नंबर के साथ जोड़ें।"],
+  ["📅","Dates of papers","Write the PUC, insurance and service dates. The app reminds you before they run out.","काग़ज़ों की तारीख","PUC, बीमा और सर्विस की तारीख लिखें। ख़त्म होने से पहले ऐप याद दिलाएगी।"]]],
+ ["games","🎮","Games","गेम्स",[
+  ["🎮","Easy games","Simple games for free time: Mahjong, Memory, Blocks. No ads.","आसान गेम्स","खाली समय के लिए आसान गेम्स: महजोंग, मेमोरी, ब्लॉक्स। कोई विज्ञापन नहीं।"],
+  ["🎲","Play with family","Snakes & Ladders with chosen family members — only they can see and play.","घर वालों के साथ खेलें","चुने हुए घर वालों के साथ साँप-सीढ़ी — सिर्फ़ वही देख और खेल सकते हैं।"]]],
+ ["astro","🔮","Daily horoscope","दैनिक राशिफल",[
+  ["🔮","Your day, every morning","Add your birth details once. Every morning a short reading for your day.","हर सुबह आपका दिन","जन्म की जानकारी एक बार डालें। हर सुबह आपके दिन का छोटा राशिफल।"]]],
+ ["gzw","📘","Learn English","English सीखें",[
+  ["📘","A new word every day","Each day a new English word with its Hindi meaning and an example.","रोज़ एक नया शब्द","हर दिन एक नया English शब्द, हिंदी मतलब और उदाहरण के साथ।"],
+  ["🔊","Listen and save","Tap 🔊 to hear it. Tap 📖 to save it in your own word book.","सुनें और सेव करें","🔊 दबाकर सुनें। 📖 दबाकर अपनी शब्द-किताब में सेव करें।"]]]
+],
+biz:[
+ ["wcli","🤝","Clients","क्लाइंट्स",[
+  ["➕","Add a client","Tap “New client”. Write the name and number, or pick from phone contacts.","नया क्लाइंट","“नया क्लाइंट” दबाएँ। नाम और नंबर लिखें, या फ़ोन की contact list से चुनें।"],
+  ["✅","Write what they need","Open the client and tap “Client requirement”. Write each item on its own line: thread, colour, quantity.","क्लाइंट की ज़रूरत लिखें","क्लाइंट खोलें, “क्लाइंट की ज़रूरत” दबाएँ। हर चीज़ अलग लाइन में: धागा, कलर, मात्रा।"],
+  ["📌","Make sure they read it","It stays on top in red until the client taps “I have read it” from WhatsApp, or you tick “Client said yes”.","पक्का करें कि पढ़ लिया","ये लाल डिब्बे में ऊपर रहता है जब तक क्लाइंट WhatsApp से “पढ़ लिया” न दबाए, या आप “क्लाइंट ने हाँ बोल दिया” न दबाएँ।"],
+  ["📍","Stage of the work","Set New, Order confirmed, In work or Done. Filter on top to see one group.","काम का स्टेज","नया, ऑर्डर पक्का, काम चालू या पूरा चुनें। ऊपर फ़िल्टर से एक ग्रुप देखें।"],
+  ["⭐","15 main clients","Only 15 main clients stay on screen; find the rest with search. Star the ones you want in front.","15 मुख्य क्लाइंट","स्क्रीन पर 15 मुख्य क्लाइंट; बाकी सर्च में। जिन्हें सामने रखना है उन पर ⭐।"]]],
+ ["wstf","👷","Office staff","ऑफ़िस स्टाफ़",[
+  ["➕","Add staff","Add each staff member with name and number. They get the app link on WhatsApp.","स्टाफ़ जोड़ें","हर स्टाफ़ को नाम और नंबर के साथ जोड़ें। उन्हें WhatsApp पर ऐप का लिंक मिलेगा।"],
+  ["📋","Give work with a photo","Write the work and add a photo of how it should be done.","फ़ोटो के साथ काम दें","काम लिखें और “काम कैसे करना है” की फ़ोटो लगाएँ।"],
+  ["📷","They send proof","Staff tap “Work done, send a photo”. All heads are told at once.","वो सबूत भेजते हैं","स्टाफ़ “काम हो गया, फ़ोटो भेजो” दबाते हैं। सब हेड्स को तुरंत ख़बर।"]]],
+ ["hroom","🏛️","Heads' Room","हेड्स की बैठक",[
+  ["👥","Only the heads","Choose which heads are in the room. Staff and clients never see it.","सिर्फ़ हेड्स","चुनें कौन-कौन हेड बैठक में हैं। स्टाफ़ और क्लाइंट को कभी नहीं दिखता।"],
+  ["💬","Talk, photos, search","Write or speak, send photos, edit or delete, and search old messages.","बात, फ़ोटो, सर्च","लिखें या बोलें, फ़ोटो भेजें, बदलें या हटाएँ, पुराने मैसेज सर्च करें।"],
+  ["🆕","News comes by itself","New clients, requirements and stage changes arrive here automatically, with “Open the file”.","ख़बर अपने-आप","नए क्लाइंट, ज़रूरतें और स्टेज बदलना यहाँ अपने-आप आते हैं, “फ़ाइल खोलें” के साथ।"]]],
+ ["orem","⏰","Office reminders","ऑफ़िस रिमाइंडर",[
+  ["⏰","Set a reminder","Write what to remind, for whom, the date and time.","रिमाइंडर लगाएँ","क्या याद दिलाना है, किसे, तारीख और समय लिखें।"],
+  ["📲","Send on WhatsApp or SMS","At the time, send it in one tap. The message has a “Seen” link.","WhatsApp या SMS से भेजें","समय पर एक दबाव में भेजें। मैसेज में “देख लिया” का लिंक होता है।"],
+  ["👀","See if they saw it","When they tap the link, you see “They have seen it” with the time.","देखा या नहीं","वो लिंक दबाएँ तो आपको समय के साथ “देख लिया” दिखता है।"]]],
+ ["lend","🤝","Lend & borrow","लेन-देन",[
+  ["✍️","Small amounts only","Write small amounts given or taken, up to ₹10,000 per entry. For more, make separate entries.","सिर्फ़ छोटी रकम","छोटी लेन-देन लिखें, एक एंट्री में ₹10,000 तक। ज़्यादा हो तो अलग-अलग एंट्री।"],
+  ["🔒","Who can see it","Choose: everyone, only some people, or only you.","कौन देखे","चुनें: सब, कुछ लोग, या सिर्फ़ आप।"]]],
+ ["folders","📁","Your own folders","अपने फ़ोल्डर",[
+  ["➕","Make a folder","In “More”, tap “Create your own folder”, like Machines or Suppliers.","फ़ोल्डर बनाएँ","“और” में “अपना फ़ोल्डर बनाएँ” दबाएँ, जैसे मशीनें या सप्लायर।"],
+  ["✏️","Write, edit, delete","Any head can write inside, edit or delete. Each line shows who wrote it and when.","लिखें, बदलें, हटाएँ","कोई भी हेड अंदर लिख, बदल या हटा सकता है। हर लाइन पर लिखा होता है किसने और कब।"]]],
+ ["vnote","🎙️","Voice notes","वॉइस नोट",[
+  ["🎙️","Speak instead of writing","Record a voice note when typing is hard. Everyone in the business can listen.","लिखने की जगह बोलें","लिखना मुश्किल हो तो आवाज़ रिकॉर्ड करें। business में सब सुन सकते हैं।"]]]
+]};
+
+const FALL=[...FT.home.map(x=>["home",...x]),...FT.biz.map(x=>["biz",...x])];
+const fGet=k=>FALL.find(x=>x[1]===k);
+const VIEWOF={folders:"",cal:"cal"};
+let FK=(()=>{const h=(location.hash||"").slice(1);return h.startsWith("f-")&&fGet(h.slice(2))?h.slice(2):""})();
 let AUTO=(()=>{try{return localStorage.getItem("hxtut_voice")!=="0"}catch(e){return true}})(),TALKING=false;
-let tab=(["start","home","biz"].includes((location.hash||"").slice(1))?location.hash.slice(1):"start"),i=0;
+function fSteps(){const f=fGet(FK);if(!f)return[];return f[5].map(st=>[st[0],()=>X(st[1],st[3]),()=>X(st[2],st[4]),()=>""])}
+Object.defineProperty(T,"f",{get(){const f=fGet(FK);return{n:()=>f?X(f[3],f[4]):"",i:f?f[2]:"📚",steps:fSteps()}},enumerable:false});
+let tab=FK?"f":(["start","home","biz"].includes((location.hash||"").slice(1))?location.hash.slice(1):"start"),i=0;
 const $=id=>document.getElementById(id);
 /* soft, fluent voice: pick the most natural voice the phone has */
 let VO=[];function loadV(){try{VO=speechSynthesis.getVoices()||[]}catch(e){VO=[]}}loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
@@ -141,9 +217,11 @@ function draw(){const S=T[tab].steps,s=S[i];document.documentElement.lang=L;
  $("lsel").innerHTML=[["en","English"],["hi","हिंदी"]].map(([k,n])=>`<button class="${L===k?"on":""}" data-l="${k}">🌐 ${n}</button>`).join("");
  $("lp").textContent=L==="hi"?"हिं":"EN";$("back").textContent=X("↩ Back to app","↩ ऐप पर वापस");
  $("note").innerHTML=X("👵👴 Made for everyone: one thing per screen, big letters, and the app explains each step aloud when you tap “Next”. You can swipe left or right too.<br><br>Watch again anytime: ☰ › App settings › 📖 Tutorial.","👵👴 सबके लिए: हर स्क्रीन पर एक ही चीज़, बड़े अक्षर, और “आगे” दबाते ही ऐप बोलकर समझाती है। उँगली से खिसकाकर भी आगे-पीछे जाएँ।<br><br>दोबारा देखें: ☰ › App settings › 📖 Tutorial।");
- $("tabs").innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k===tab?"on":""}" data-t="${k}"><span>${v.i}</span>${v.n()}</button>`).join("");
- if(i>=S.length){$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>${X("That's it!","बस इतना ही!")}</h2><p class="txt">${X("Now you can use "+T[tab].n()+". Forgot something? Watch again from ☰ › App settings › Tutorial.","अब आप "+T[tab].n()+" चला सकते हैं। कुछ भूल जाएँ तो ☰ › App settings › Tutorial से दोबारा देखें।")}</p><a class="mb${tab==="biz"?"":" g"}" href="/" style="text-decoration:none">↩ ${X("Back to the app","ऐप पर वापस जाएँ")}</a>${tab!=="biz"?`<div class="mb" data-t="${tab==="start"?"home":"biz"}">${X("Next","आगे")}: ${tab==="start"?"🏠 Home 1 / Home 2":"💼 Business"} ›</div>`:`<div class="mb g" data-t="start">🚀 ${X("Watch the start again","फिर से शुरुआत देखें")}</div>`}</div>`}
- else $("step").innerHTML=`<div class="cnt">${T[tab].i} ${T[tab].n()} · ${i+1} / ${S.length}</div><div class="ic">${s[0]}</div><h2>${s[1]()}</h2><p class="txt">${s[2]()}</p><div class="mock"><div class="lbl">${X("IN THE APP","ऐप में ऐसा दिखेगा")}</div>${s[3]()}</div>`;
+ $("tabs").innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k===tab?"on":""}" data-t="${k}"><span>${v.i}</span>${v.n()}</button>`).join("")+`<label style="grid-column:1/-1;display:block;margin-top:4px;font-weight:800;font-size:15px">📚 ${X("Learn one feature","एक फ़ीचर सीखें")}<select id="fsel" style="display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;padding:12px;border-radius:14px;border:2px solid var(--pri);background:${tab==="f"?"var(--pri)":"#fff"};color:${tab==="f"?"#fff":"var(--pri)"};font-weight:800"><option value="">${X("— Choose a feature —","— फ़ीचर चुनें —")}</option><optgroup label="🏠 Home 1 / Home 2">${FT.home.map(x=>`<option value="${x[0]}" ${FK===x[0]&&tab==="f"?"selected":""}>${x[1]} ${X(x[2],x[3])}</option>`).join("")}</optgroup><optgroup label="💼 Business">${FT.biz.map(x=>`<option value="${x[0]}" ${FK===x[0]&&tab==="f"?"selected":""}>${x[1]} ${X(x[2],x[3])}</option>`).join("")}</optgroup></select></label>`;
+ {const sel=$("fsel");if(sel)sel.onchange=()=>{if(!sel.value)return;FK=sel.value;tab="f";i=0;stopTalk();draw();sayNow();scrollTo({top:0,behavior:"smooth"})}}
+ if(i>=S.length&&tab==="f"){const v=VIEWOF[FK]!==undefined?VIEWOF[FK]:FK;$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>${X("Now try it yourself!","अब ख़ुद आज़माएँ!")}</h2><p class="txt">${X("Open "+T.f.n()+" and do it once. You can come back here anytime.","“"+T.f.n()+"” खोलें और एक बार करके देखें। यहाँ कभी भी वापस आ सकते हैं।")}</p><a class="mb" href="/${v?"#"+v:""}" style="text-decoration:none">👉 ${X("Try it now","अभी आज़माएँ")}</a><div class="mb g" data-t="start">📚 ${X("Choose another feature above","ऊपर से दूसरा फ़ीचर चुनें")}</div></div>`}
+ else if(i>=S.length){$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>${X("That's it!","बस इतना ही!")}</h2><p class="txt">${X("Now you can use "+T[tab].n()+". Forgot something? Watch again from ☰ › App settings › Tutorial.","अब आप "+T[tab].n()+" चला सकते हैं। कुछ भूल जाएँ तो ☰ › App settings › Tutorial से दोबारा देखें।")}</p><a class="mb${tab==="biz"?"":" g"}" href="/" style="text-decoration:none">↩ ${X("Back to the app","ऐप पर वापस जाएँ")}</a>${tab!=="biz"?`<div class="mb" data-t="${tab==="start"?"home":"biz"}">${X("Next","आगे")}: ${tab==="start"?"🏠 Home 1 / Home 2":"💼 Business"} ›</div>`:`<div class="mb g" data-t="start">🚀 ${X("Watch the start again","फिर से शुरुआत देखें")}</div>`}</div>`}
+ else $("step").innerHTML=`<div class="cnt">${T[tab].i} ${T[tab].n()} · ${i+1} / ${S.length}</div><div class="ic">${s[0]}</div><h2>${s[1]()}</h2><p class="txt">${s[2]()}</p>${s[3]()?`<div class="mock"><div class="lbl">${X("IN THE APP","ऐप में ऐसा दिखेगा")}</div>${s[3]()}</div>`:""}`;
  sayBtn();
  $("dots").innerHTML=S.map((_,k)=>`<i class="${k===i?"on":""}" data-d="${k}"></i>`).join("");
  $("prev").textContent=X("‹ Back","‹ पीछे");$("prev").style.visibility=i?"visible":"hidden";$("next").textContent=i>=S.length?X("↺ Again","↺ फिर से"):i===S.length-1?X("✔ Done","✔ पूरा"):X("Next ›","आगे ›");
@@ -158,6 +236,7 @@ $("say").onclick=()=>{if(TALKING)stopTalk();else sayNow(true)};
 $("vt").onclick=()=>{AUTO=!AUTO;try{localStorage.setItem("hxtut_voice",AUTO?"1":"0")}catch(e){}if(!AUTO)stopTalk();else sayNow();sayBtn()};
 addEventListener("pagehide",stopTalk);document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTalk()});
 let x0=null;$("step").addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});$("step").addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){if(dx<0)$("next").click();else $("prev").click()}x0=null});
+addEventListener("hashchange",()=>location.reload());
 draw();
 </script>
 </body>
