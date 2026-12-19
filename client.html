@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>HomeZy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#F4F7F5;color:#1C1B19;font-size:17px}
+.top{background:#12362c;color:#fff;padding:18px 18px 16px}
+.top small{display:block;opacity:.85;font-size:14px}
+.top h1{margin:4px 0 0;font-size:24px}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+.big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 14px}
+.big button,.big label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;border:0;border-radius:16px;background:#0F6E66;color:#fff;font:inherit;font-weight:700;font-size:15px;text-align:center;padding:8px;cursor:pointer}
+.big span{font-size:30px}
+h2{font-size:18px;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid #D9DED9}
+.item{background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.item b{font-size:15px}
+.item p{margin:4px 0 0;font-size:17px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.item img{width:110px;height:110px;object-fit:cover;border-radius:10px;margin-top:6px}
+.dt{margin:12px 0 4px;font-weight:800;color:#0F6E66;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:#E7F1EC;color:#0A4F49;border-radius:8px;padding:2px 8px;margin-left:4px}
+.box{background:#fff;border:2px solid #0F6E66;border-radius:16px;padding:14px;margin:0 0 14px}
+textarea{width:100%;font:inherit;font-size:17px;border:1.5px solid #C9C6BC;border-radius:12px;padding:10px;min-height:96px}
+.send{width:100%;margin-top:10px;min-height:52px;border:0;border-radius:14px;background:#0F6E66;color:#fff;font:inherit;font-weight:800;font-size:18px}
+.ghost{width:100%;margin-top:8px;min-height:46px;border:1.5px solid #C9C6BC;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:#1C1B19}
+.note{font-size:13px;color:#4A514D;line-height:1.5;margin:10px 0 0}
+.msg{padding:12px;border-radius:12px;background:#E7F1EC;color:#0A4F49;font-weight:700;margin:0 0 12px}
+.err{background:#FCEDEA;color:#8E2418}
+</style>
+</head>
+<body>
+<div class="top"><small id="biz">HomeZy</small><h1 id="who">…</h1></div>
+<div class="wrap" id="app"><p>⏳ …</p></div>
+<script>
+(function(){
+var SB="https://sawiwcleqyczvjyadqbu.supabase.co/rest/v1/rpc/",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNhd2l3Y2xlcXljenZqeWFkcWJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDM3NjgsImV4cCI6MjExMTY3OTc2OH0.79xPNJqSUAPpWNzmwgJ6Z72zUXWWrMNPEYyDdN6OXns";
+var key=(location.hash||"").replace(/^#/,"").replace(/[^A-Za-z0-9]/g,"");
+var app=document.getElementById("app"),MODE="",IMG="",MSG="";
+var TY={f:["✅","क्या तय हुआ","What was decided"],t:["💬","बात","Message"],c:["✏️","बदलाव","Change"]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rpc(fn,args){return fetch(SB+fn,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(function(r){return r.json()})}
+function day(ts){try{return new Date(Number(ts)).toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"})}catch(e){return""}}
+var D=null;
+function load(){rpc("hx_cli_view",{p_key:key}).then(function(j){if(!j||!j.ok){app.innerHTML='<div class="msg err">⚠️ ये लिंक अब नहीं चलता।<br>This link no longer works.</div>';document.getElementById("who").textContent="HomeZy";return}D=j;draw()}).catch(function(){app.innerHTML='<div class="msg err">📶 इंटरनेट नहीं है। फिर से खोलें।<br>No internet. Please open again.</div>'})}
+function draw(){
+ document.getElementById("who").textContent="🤝 "+(D.name||"");
+ document.getElementById("biz").textContent=(D.biz?D.biz+" · ":"")+"HomeZy";
+ var h="";
+ if(MSG)h+='<div class="msg">'+MSG+'</div>';
+ if(MODE){
+  var lab=MODE==="c"?"✏️ आप क्या बदलवाना चाहते हैं? / What would you like changed?":"💬 अपना मैसेज लिखें / Write your message";
+  h+='<div class="box"><b>'+lab+'</b><textarea id="tx" placeholder="..."></textarea>'+(IMG?'<img src="'+IMG+'" style="width:110px;height:110px;object-fit:cover;border-radius:10px;margin-top:8px">':'')+'<label class="ghost" style="display:flex;align-items:center;justify-content:center;cursor:pointer">📷 '+(IMG?'दूसरी फ़ोटो चुनें / Change photo':'फ़ोटो जोड़ें (चाहें तो) / Add a photo (optional)')+'<input type="file" accept="image/*" id="ph" style="display:none"></label><button class="send" id="go">📨 भेजें / Send</button><button class="ghost" id="cx">रहने दें / Cancel</button></div>';
+ }else{
+  h+='<div class="big"><button data-m="c"><span>✏️</span>बदलाव भेजें<br><small>Send a change</small></button><button data-m="t"><span>💬</span>मैसेज भेजें<br><small>Send a message</small></button><label><span>📷</span>फ़ोटो भेजें<br><small>Send a photo</small><input type="file" accept="image/*" id="ph0" style="display:none"></label></div>';
+ }
+ var L=D.items||[];
+ h+='<h2>📜 अब तक क्या-क्या हुआ / Everything so far ('+L.length+')</h2>';
+ if(!L.length)h+='<p>अभी कुछ नहीं लिखा गया। / Nothing yet.</p>';
+ var last="";
+ L.forEach(function(x){var y=TY[x.ty]||TY.f,d=day(x.ts);if(d!==last){h+='<div class="dt">📅 '+esc(d)+'</div>';last=d}
+  h+='<div class="item"><b>'+y[0]+' '+(x.from==="client"?'आपने भेजा / You sent':y[1]+' / '+y[2])+'</b>'+(x.tp?'<span class="tag">📁 '+esc(x.tp)+'</span>':'')+(x.t?'<p>'+esc(x.t)+'</p>':'')+(x.imgs||[]).map(function(s){return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(String(s))?'<img src="'+esc(s)+'" alt="">':''}).join("")+'</div>'});
+ h+='<p class="note">🔒 ये पेज सिर्फ़ आपके लिए है। इस लिंक को किसी और के साथ शेयर न करें।<br>This page is only for you. Please do not share this link.</p>';
+ app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll("[data-m]"),function(b){b.onclick=function(){MODE=b.getAttribute("data-m");MSG="";IMG="";draw();var t=document.getElementById("tx");if(t)t.focus()}});
+ var p0=document.getElementById("ph0");if(p0)p0.onchange=function(){pick(p0,function(){MODE="t";MSG="";draw()})};
+ var p=document.getElementById("ph");if(p)p.onchange=function(){var v=(document.getElementById("tx")||{}).value||"";pick(p,function(){draw();var t=document.getElementById("tx");if(t)t.value=v})};
+ var cx=document.getElementById("cx");if(cx)cx.onclick=function(){MODE="";IMG="";draw()};
+ var go=document.getElementById("go");if(go)go.onclick=function(){var t=(document.getElementById("tx").value||"").trim();if(!t&&!IMG){alert("पहले कुछ लिखें या फ़ोटो चुनें / Write something or add a photo");return}go.disabled=true;go.textContent="⏳ …";
+  rpc("hx_cli_post",{p_key:key,p_ty:MODE,p_text:t,p_img:IMG}).then(function(j){if(j&&j.ok){MODE="";IMG="";MSG="✅ भेज दिया! उन्हें मिल गया है। / Sent! They have received it.";load()}else{go.disabled=false;go.textContent="📨 भेजें / Send";alert(j&&j.error==="limit"?"आज के लिए बहुत मैसेज हो गए। कल फिर भेजें। / Too many messages today.":"नहीं भेज पाए, फिर से कोशिश करें। / Could not send, please try again.")}}).catch(function(){go.disabled=false;go.textContent="📨 भेजें / Send";alert("इंटरनेट नहीं है / No internet")})};
+}
+function pick(inp,done){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var q=.7,s=c.toDataURL("image/jpeg",q);while(s.length>330000&&q>.3){q-=.1;s=c.toDataURL("image/jpeg",q)}IMG=s;URL.revokeObjectURL(u);done()};im.src=u}
+if(key.length<20){app.innerHTML='<div class="msg err">⚠️ लिंक अधूरा है। / This link is incomplete.</div>';document.getElementById("who").textContent="HomeZy"}else load();
+})();
+</script>
+</body>
+</html>
