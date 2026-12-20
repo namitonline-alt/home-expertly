@@ -281,6 +281,35 @@ html.pro #nstrip>div:first-child .av{background:var(--pri)!important;color:#fff!
 html.pro #nstrip img.av{background:none!important}
 html.pro .stoday .srow:last-of-type,html.pro .sgrp .srow:last-of-type{border-bottom:0}
 html.pro h1,html.pro h2,html.pro h3{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:-.015em}
+
+/* ===== cinematic layer (preview): hero with soft moving light, page entrance, 3D press depth ===== */
+html.pro .shero{position:relative;overflow:hidden;border-radius:28px;padding:20px 18px 6px;margin:2px 0 16px;color:#fff;background:linear-gradient(140deg,color-mix(in oklab,var(--pri) 62%,#04121a) 0%,var(--pri) 58%,color-mix(in oklab,var(--pri) 72%,#d8fffb) 100%);box-shadow:0 22px 44px -18px color-mix(in srgb,var(--pri) 70%,transparent),0 2px 6px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.28)}
+html.pro .shero::before,html.pro .shero::after{content:"";position:absolute;border-radius:50%;filter:blur(34px);pointer-events:none;animation:hxaur 14s ease-in-out infinite alternate}
+html.pro .shero::before{width:240px;height:240px;background:rgba(255,255,255,.30);top:-110px;right:-70px}
+html.pro .shero::after{width:200px;height:200px;background:color-mix(in oklab,var(--pri) 35%,#a8fff4);bottom:-110px;left:-60px;opacity:.55;animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes hxaur{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-26px,18px) scale(1.12)}100%{transform:translate(14px,-10px) scale(.96)}}
+html.pro .shero>*{position:relative;z-index:1}
+html.pro .shero .shello{margin:0 0 14px}
+html.pro .shero .shello b{color:#fff!important;font-size:32px;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+html.pro .shero .shello .sgm,html.pro .shero .shello span:last-child{color:rgba(255,255,255,.82)!important}
+html.pro .shero #nstrip,html.pro .shero #nstrip *{color:#fff!important}
+html.pro .shero #nstrip .av{background:rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.pro .shero #nstrip>div:first-child .av{background:#fff!important;color:var(--pri)!important}
+html.pro .stiles .tile.st .ic,html.pro .srow .sic,html.pro .sall .sic{background:linear-gradient(150deg,color-mix(in srgb,var(--pri) 17%,#fff),color-mix(in srgb,var(--pri) 6%,#fff))!important;box-shadow:inset 0 1px 0 #fff,0 8px 16px -8px color-mix(in srgb,var(--pri) 55%,transparent)!important}
+html.pro .stiles .tile.st,html.pro .srow,html.pro .sall,html.pro .stoday{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+html.pro .stiles .tile.st{box-shadow:0 1px 1px rgba(16,24,40,.03),0 10px 24px -12px rgba(16,24,40,.14)!important}
+html.pro .stiles .tile.st:active,html.pro .sall:active{transform:perspective(700px) translateZ(-14px) scale(.975);box-shadow:0 1px 1px rgba(16,24,40,.03),0 4px 10px -8px rgba(16,24,40,.18)!important}
+html.pro .srow:active{transform:scale(.985)}
+@keyframes hxin{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes hxhero{from{opacity:0;transform:perspective(900px) rotateX(10deg) translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+html.pro #main.cin>*{animation:hxin .62s cubic-bezier(.2,.8,.2,1) both}
+html.pro #main.cin>.shero{animation:hxhero .8s cubic-bezier(.2,.8,.2,1) both}
+html.pro #main.cin>*:nth-child(2){animation-delay:.06s}html.pro #main.cin>*:nth-child(3){animation-delay:.12s}html.pro #main.cin>*:nth-child(4){animation-delay:.18s}html.pro #main.cin>*:nth-child(5){animation-delay:.24s}html.pro #main.cin>*:nth-child(n+6){animation-delay:.3s}
+html.pro #main.cin .stiles>*{animation:hxin .6s cubic-bezier(.2,.8,.2,1) both}
+html.pro #main.cin .stiles>*:nth-child(1){animation-delay:.16s}html.pro #main.cin .stiles>*:nth-child(2){animation-delay:.22s}html.pro #main.cin .stiles>*:nth-child(3){animation-delay:.28s}html.pro #main.cin .stiles>*:nth-child(4){animation-delay:.34s}html.pro #main.cin .stiles>*:nth-child(5){animation-delay:.40s}html.pro #main.cin .stiles>*:nth-child(6){animation-delay:.46s}
+html.pro #main.cin .sgrp .srow{animation:hxin .5s cubic-bezier(.2,.8,.2,1) both}
+html.pro nav .in .nvi{transition:background .25s,transform .25s}html.pro nav .in button.on .nvi{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){html.pro *,html.pro *::before,html.pro *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1830,7 +1859,7 @@ function vHomeS(){const mm=myMsgs(),md=medsNow(),bl=isFam()?S.bills.filter(billD
  if(bl.length&&canMoney())due.push(["bills",LI("bill"),X("इस महीने बाकी","Due this month"),bl.map(b=>tx(b.name)).join(" · ")]);
  {const tm=MEALS.map(m=>[m,S.meals.find(x=>x.id===TODAY+"_"+m[0])]).filter(x=>x[1]&&x[1].dishes);if(tm.length)due.push(["tasks",LI("bowl"),X("आज का खाना","Today's meals"),tm.map(([m,x])=>X(m[2],m[3])+" "+tx(x.dishes)).join(" · ")])}
  const MAIN=[["list",LI("cart"),XH("सामान की लिस्ट","Shopping list","Saamaan ki list")],["today",LI("jobs"),XH("काम","Jobs","Kaam")],["meds",LI("pill"),X("दवाइयाँ","Medicines")],["cal",LI("cal"),X("कैलेंडर","Calendar")],["place",LI("pin"),XH("कहाँ रखा है","Where kept","Kahan rakha hai")],["tasks",LI("bowl"),X("मेन्यू","Menu")]].filter(x=>!isHid(x[0])&&TILES()[x[0]]);
- return`${welcomeCard()}${nameStrip()}<div class="shello"><span class="sgm">${sGreet()}</span><b>${esc(pn(ME))}</b><span>${new Date().toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}</span></div>
+ return`${welcomeCard()}<div class="shero"><div class="shello"><span class="sgm">${sGreet()}</span><b>${esc(pn(ME))}</b><span>${new Date().toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}</span></div>${nameStrip()}</div>
  <div class="card stoday"><div class="sth">${XH("आज आपके लिए","For you today","Aaj aapke liye")}</div>${due.length?due.slice(0,4).map(([v,i,t,sub])=>sRow(v,i,t,0,esc(sub))).join(""):`<p class="sok">${LI("check")} ${XH("आज कुछ बाकी नहीं। आपका दिन शुभ हो!","Nothing pending today. Have a lovely day!","Aaj kuch baaki nahi. Aapka din shubh ho!")}</p>`}</div>
  <div class="stiles">${MAIN.map(([k,i,l])=>`<button class="tile st" data-go="${k}">${sBadge(k,o)?`<span class="badge">${sBadge(k,o)}</span>`:""}<span class="ic">${i}</span><span class="stl">${l}</span></button>`).join("")}</div>
  <button class="sall" data-go="more"><span class="sic">${LI("grid")}</span>${XH("बाकी सब चीज़ें","All other features","Baaki sab cheezein")}<span class="sch">›</span></button>
@@ -2091,7 +2120,7 @@ function render(){try{seniorAuto()}catch(e){}if(typeof SDRAG!=="undefined"&&(SDR
  const SWB=ls.get("swback",null),swBar=SWB&&ME!==SWB&&MEMBERS.concat(S.people).some(x=>x.id===SWB)?`<div class="card" style="display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid var(--gold,#B8975A);margin-bottom:10px"><span style="flex:1;font-size:14px">👀 ${X("अभी आप "+esc(pn(ME))+" के खाते में हैं","You are in "+esc(pn(ME))+"'s account")}</span><button class="btn" data-swback="1" style="padding:8px 12px">↩ ${X("वापस "+esc(pn(SWB)),"Back to "+esc(pn(SWB)))}</button></div>`:"";
  const offB=navigator.onLine?"":`<div style="display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--warn2,#fff4e0);border:1px solid var(--warn,#e8a33d);margin-bottom:8px">📴 ${X("बिना नेट के · सेव किया डेटा दिख रहा है","No internet · showing saved data")}</div>`;
  const HL2=homeList().slice().sort((a,b)=>(a.t==="work"?1:0)-(b.t==="work"?1:0)),hBar=SESS&&HL2.length>=1?`<div style="display:flex;gap:7px;margin-bottom:12px">${HL2.map((h)=>{const w=h.t==="work";const lab=w?"💼 "+XH("बिज़नेस","Business","Business"):"🏠 "+homeTag(h,HL2);return `<button ${h.cur?'data-go="home"':`data-hsw="${esc(h.code)}"`} aria-label="${esc(homeTag(h,HL2))}${h.cur?" ("+X("खुला है","open")+")":""}" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 4px;border-radius:15px;font:inherit;font-size:14px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:2px solid ${h.cur?"var(--pri)":"var(--line)"};background:${h.cur?"var(--pri)":"var(--card)"};color:${h.cur?"#fff":"inherit"}">${lab}${h.cur?" ✔":""}</button>`}).join("")}${HL2.filter(h=>h.t!=="work").length<2?`<button data-hsheet="1" aria-label="${X("दूसरा घर जोड़ें","Add Home 2")}" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 4px;border-radius:15px;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;border:2px dashed var(--line);background:var(--card);color:inherit">🏠 Home 2 ➕</button>`:""}</div>`:"";
- m.innerHTML=offB+swBar+(VIEW!=="home"&&VIEW!=="person"&&!((VIEW==="howto"||VIEW==="veh")&&OPEN)?`<button class="backb" data-back>‹ ${X("वापस","Back")}</button>`:"")+helpBtn()+VIEWS[VIEW]();
+ m.innerHTML=offB+swBar+(VIEW!=="home"&&VIEW!=="person"&&!((VIEW==="howto"||VIEW==="veh")&&OPEN)?`<button class="backb" data-back>‹ ${X("वापस","Back")}</button>`:"")+helpBtn()+VIEWS[VIEW]();if(PRO()&&window.__lv!==VIEW){window.__lv=VIEW;m.classList.remove("cin");void m.offsetWidth;m.classList.add("cin");clearTimeout(window.__cinT);window.__cinT=setTimeout(()=>m.classList.remove("cin"),1400)}
  {const HL=homeList(),sn=t=>{t=String(t||"");return t.length>10?t.slice(0,9)+"…":t},o2=HL.length>=2?HL.find(h=>!h.cur):null;
  nav.className="in"+(SIMPLE()?" s4":"");nav.innerHTML=(SIMPLE()?[["home",LI("home"),X("घर","Home"),""],["chat",LI("chat"),X("बातें","Chat"),""],["call",LI("phone"),X("कॉल","Call"),""],["more",LI("grid"),XH("सब कुछ","All","Sab kuch"),""]]:[["home","🏠",X("घर","Home"),"#FFE7C7"],isWork()?["wcli","🤝",XH("क्लाइंट्स","Clients","Clients"),"#D9F5E3"]:["list","📝",X("लिस्ट","List"),"#D9F5E3"],["chat","💬",X("बातें","Chat"),"#DCEBFF"],["call","📞",X("कॉल","Call"),"#FFE0E6"],["more","✨",X("और","More"),"#FFF3C4"]]).map(([v,e,l,c])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i nvi" style="--nc:${c}">${e}</span>${l}</button>`).join("")}
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus()}}
