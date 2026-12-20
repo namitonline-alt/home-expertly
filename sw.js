@@ -1,6 +1,6 @@
 // HomeZy service worker: app shell offline, network-first for the page, cache fonts.
-const V="hx-v344";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png","/chime.wav"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+const V="hx-v345";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png","/chime.wav"];const GAMES=["/games/common.css","/games/fx.js","/games/chess.html","/games/ludo.html","/games/snl.html","/games/mahjong.html","/games/memory.html"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>Promise.all(GAMES.map(g=>c.add(g).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="hx-share").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;const u=new URL(r.url);
  if(r.method==="POST"&&u.origin===location.origin&&u.pathname==="/share"){e.respondWith((async()=>{try{const fd=await r.formData(),fs=fd.getAll("files").filter(f=>f&&f.size),c=await caches.open("hx-share");for(const[i,f]of fs.entries())await c.put("/share-file/"+Date.now()+"-"+i,new Response(f,{headers:{"content-type":f.type||"application/octet-stream","x-name":encodeURIComponent(f.name||"report")}}));return Response.redirect("/?share="+fs.length,303)}catch(x){return Response.redirect("/",303)}})());return}
