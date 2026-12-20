@@ -230,8 +230,57 @@ html[data-v=home] .shello{color:#fff}
 .stiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stiles .tile{min-height:120px;font-size:19px;font-weight:700;padding:14px 8px}.stiles .tile .ic{font-size:44px}
 .sall{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 6px;padding:16px;border-radius:20px;border:2px solid var(--pri);background:var(--card);color:inherit;font:inherit;font-size:19px;font-weight:800;text-align:left;cursor:pointer}.sall>span:first-child{font-size:28px}.sall .sch{margin-left:auto}
 nav .in.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stiles{margin-bottom:70px}
+.stiles{margin-bottom:4px}html.pro[data-v=home] #main{padding-bottom:96px}
 .sgh{font-size:18px;margin:16px 4px 6px}.sgrp{padding:2px 12px;margin:0}
+
+/* ===== PRO look (preview): calm, elegant, adult ===== */
+html.pro{--bg:#F4F6F6;--card:#fff;--line:#E3E8E8;--ink:#14212B;--mut:#64727A}
+html.pro body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);letter-spacing:-.005em}
+html.pro .app,html.pro[data-v=home]:not([data-bg=plain]) .app,html.pro[data-v] .app{background:var(--bg)!important}
+html.pro header{background:rgba(255,255,255,.92)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+html.pro .pill{background:#fff;border-color:var(--line)}
+html.pro #nstrip,html.pro #nstrip *{color:var(--ink)!important;text-shadow:none!important}
+html.pro #nstrip .av{box-shadow:none!important}
+html.pro .li{width:24px;height:24px;display:block}
+html.pro .shello{color:var(--ink)!important;margin:2px 2px 16px}
+html.pro .shello .sgm{font-size:15px;font-weight:500;color:var(--mut);opacity:1}
+html.pro .shello b{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+html.pro .shello span:last-child{font-size:15px;font-weight:500;color:var(--mut);opacity:1}
+html.pro #main>.card,html.pro .card{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.pro .stoday{padding:14px 14px 4px}
+html.pro .sth{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 2px 4px}
+html.pro .sok{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:var(--ink);margin:6px 2px 12px}.sok .li{color:var(--pri)}
+html.pro .srow{min-height:64px;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+html.pro .srow .sic,html.pro .sall .sic,html.pro details .sic{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--pri) 10%,#fff);color:var(--pri);font-size:0;display:flex;align-items:center;justify-content:center;flex:none}
+html.pro .srow .stx b{font-size:17px;font-weight:600}
+html.pro .srow .stx span{font-size:14px;color:var(--mut);opacity:1}
+html.pro .sch{font-size:22px;font-weight:400;color:#A7B2B6;opacity:1}
+html.pro .badge{background:var(--pri)!important;color:#fff!important;font-family:Inter,sans-serif;font-weight:600;font-size:12px;min-width:22px;height:22px;border-radius:11px;box-shadow:none!important;border:0!important}
+html.pro .stiles{gap:12px}
+html.pro .stiles .tile.st{min-height:112px;align-items:flex-start;justify-content:space-between;text-align:left;padding:16px;background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.04)!important}
+html.pro .stiles .tile.st .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--pri) 10%,#fff)!important;color:var(--pri);box-shadow:none!important;display:flex;align-items:center;justify-content:center}
+html.pro .stiles .tile.st .stl{font-size:17px;font-weight:600;color:var(--ink)}
+html.pro .stiles .tile.st .badge{position:absolute;top:14px;right:14px}
+html.pro .stiles .tile.st:active,html.pro .srow:active,html.pro .sall:active{background:color-mix(in srgb,var(--pri) 6%,#fff)!important}
+html.pro .sall{background:#fff;border:1px solid var(--line);border-radius:18px;font-size:17px;font-weight:600;padding:12px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+html.pro .sh2{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 2px 4px}
+html.pro .sgh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:20px 4px 8px}.sgh .li{width:16px;height:16px}
+html.pro .sgrp{padding:2px 14px!important}
+html.pro nav .in{background:rgba(255,255,255,.95)!important;border-top:1px solid var(--line)}
+html.pro nav .in button{color:var(--mut);font-size:12px;font-weight:500;font-family:Inter,sans-serif}
+html.pro nav .in .nvi{background:none!important;box-shadow:none!important;border:0!important;width:auto;height:auto;display:flex;justify-content:center;padding:6px 18px 2px;border-radius:14px}
+html.pro nav .in button.on{color:var(--pri);font-weight:600}html.pro nav .in button.on .nvi{background:color-mix(in srgb,var(--pri) 12%,#fff)!important}
+html.pro .fab button{width:54px;height:54px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px color-mix(in srgb,var(--pri) 35%,transparent)}
+html.pro .fab .fl{display:none}
+html.pro .foot{color:var(--mut);font-size:13px}
+html.pro [data-back]{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html.pro .pill.sosb,html.pro #sos{background:var(--sos)!important;color:#fff!important;border:0!important;font-weight:700;letter-spacing:.04em}
+html.pro nav .in{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.pro #nstrip .av{background:color-mix(in srgb,var(--pri) 14%,#fff)!important;color:var(--pri)!important;font-family:Inter,sans-serif;font-weight:600;border:0!important;outline:0!important}
+html.pro #nstrip>div:first-child .av{background:var(--pri)!important;color:#fff!important}
+html.pro #nstrip img.av{background:none!important}
+html.pro .stoday .srow:last-of-type,html.pro .sgrp .srow:last-of-type{border-bottom:0}
+html.pro h1,html.pro h2,html.pro h3{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:-.015em}
 </style>
 </head>
 <body>
@@ -1736,6 +1785,38 @@ function vSettings(){return`<div class="lock">🔒 ${isWork()?XH("हेड्�
 <h3>${X("घर का link","Home link")}</h3><p class="lead" style="font-size:14px">${X("ये link घर के लोगों को WhatsApp पर भेजें। खोलकर वो अपना नाम और PIN डालेंगे।","Send this link to people at home. They open it and enter their name and PIN.")}</p>
  <div class="btns"><a class="btn k" href="https://wa.me/?text=${enc(hxF(("Namaste 🙏 Our home app HomeZy 🏠 — open this link, pick your name and enter your PIN (first time 1234): ")+location.origin+"/?h="+HCODE))}">WhatsApp ➜</a><button class="btn g" id="cpLink">📋 ${X("link copy करें","Copy link")}</button></div>
  <p class="lead" style="font-size:13px;margin-top:8px">${X("घर का कोड","Home code")}: <b>${esc(HCODE)}</b></p>`}
+const LIP={cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/>',
+jobs:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 11 1.8 1.8L14 9.2"/><path d="M8.5 16.5h7"/>',
+pill:'<path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="m7.5 10.5 6 6"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+bowl:'<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 7.5c0-1.2 1-1.5 1-2.7M12 7.5c0-1.2 1-1.5 1-2.7M16 7.5c0-1.2 1-1.5 1-2.7"/>',
+chat:'<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>',
+phone:'<path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/>',
+car:'<path d="M4 16v-4l2-5.5h12L20 12v4"/><rect x="3" y="12" width="18" height="5" rx="1.5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+wallet:'<rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2"/>',
+game:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="17.5" cy="14" r="1"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+lang:'<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 6 7M11 5c-.5 3-3 6-7 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+msg:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.3 4.5 2.2 4.5 5.4"/>',
+lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+fun:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+check:'<path d="m5 12 4.5 4.5L19 7"/>'};
+function LI(n){return`<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIP[n]||LIP.spark}</svg>`}
+function PRO(){return SIMPLE()}
 /* ---------- SIMPLE layout (preview 20 Dec, namit: "make it simple, systematic, easy for elders") ---------- */
 function SIMPLE(){return!isWork()&&ls.get("simple",1)!==0}
 function sBadge(k,o){const t=TILES()[k];try{return t&&t[2]?t[2](o):0}catch(e){return 0}}
@@ -1743,26 +1824,26 @@ function sRow(v,ic,label,n,sub){return`<button class="srow" data-go="${v}"><span
 function sGreet(){const h=new Date().getHours();return h<12?XH("सुप्रभात","Good morning","Good morning"):h<17?XH("नमस्ते","Good afternoon","Good afternoon"):XH("शुभ संध्या","Good evening","Good evening")}
 function vHomeS(){const mm=myMsgs(),md=medsNow(),bl=isFam()?S.bills.filter(billDue):[],it=S.items.filter(i=>!i.done).length,fx=S.fixes.filter(f=>f.status!=="fixed").length,o={md,mm,sk:[],fx,it};
  const due=[];
- if(mm.length)due.push(["msgs","📌",X("आपके लिए संदेश","Messages for you"),mm.map(n=>tx(n.text).slice(0,40)).join(" · ")]);
- if(md.length)due.push(["meds","💊",X("दवाई का समय","Medicine time"),md.map(m=>tx(m.name)+" ("+pn(m.who)+")").join(" · ")]);
- {const pj=pendJobs().length;if(pj)due.push(["today",JOBI(),X("बाकी काम","Jobs to do"),pj+" "+XH("काम बाकी","pending","kaam baaki")])}
- if(bl.length&&canMoney())due.push(["bills","🧾",X("इस महीने बाकी","Due this month"),bl.map(b=>tx(b.name)).join(" · ")]);
- {const tm=MEALS.map(m=>[m,S.meals.find(x=>x.id===TODAY+"_"+m[0])]).filter(x=>x[1]&&x[1].dishes);if(tm.length)due.push(["tasks","🍽️",X("आज का खाना","Today's meals"),tm.map(([m,x])=>X(m[2],m[3])+" "+tx(x.dishes)).join(" · ")])}
- const MAIN=[["list","🛒",XH("सामान की लिस्ट","Shopping list","Saamaan ki list")],["today",JOBI(),XH("काम","Jobs","Kaam")],["meds","💊",X("दवाइयाँ","Medicines")],["cal",CALI(),X("कैलेंडर","Calendar")],["place","📍",XH("कहाँ रखा है","Where kept","Kahan rakha hai")],["tasks",POTI(),X("मेन्यू","Menu")]].filter(x=>!isHid(x[0])&&TILES()[x[0]]);
- return`${welcomeCard()}${nameStrip()}<div class="shello"><b>${sGreet()}, ${esc(pn(ME))}</b><span>${new Date().toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}</span></div>
- <div class="card stoday"><div class="sth">📋 ${XH("आज आपके लिए","For you today","Aaj aapke liye")}</div>${due.length?due.slice(0,4).map(([v,i,t,sub])=>sRow(v,i,t,0,esc(sub))).join(""):`<p class="sok">✔ ${XH("आज कुछ बाकी नहीं। आपका दिन शुभ हो!","Nothing pending today. Have a lovely day!","Aaj kuch baaki nahi. Aapka din shubh ho!")}</p>`}</div>
- <div class="stiles">${MAIN.map(([k,i,l])=>tile(k,i,l,sBadge(k,o))).join("")}</div>
- <button class="sall" data-go="more"><span>🗂️</span>${XH("बाकी सब चीज़ें","All other features","Baaki sab cheezein")}<span class="sch">›</span></button>
+ if(mm.length)due.push(["msgs",LI("msg"),X("आपके लिए संदेश","Messages for you"),mm.map(n=>tx(n.text).slice(0,40)).join(" · ")]);
+ if(md.length)due.push(["meds",LI("pill"),X("दवाई का समय","Medicine time"),md.map(m=>tx(m.name)+" ("+pn(m.who)+")").join(" · ")]);
+ {const pj=pendJobs().length;if(pj)due.push(["today",LI("jobs"),X("बाकी काम","Jobs to do"),pj+" "+XH("काम बाकी","pending","kaam baaki")])}
+ if(bl.length&&canMoney())due.push(["bills",LI("bill"),X("इस महीने बाकी","Due this month"),bl.map(b=>tx(b.name)).join(" · ")]);
+ {const tm=MEALS.map(m=>[m,S.meals.find(x=>x.id===TODAY+"_"+m[0])]).filter(x=>x[1]&&x[1].dishes);if(tm.length)due.push(["tasks",LI("bowl"),X("आज का खाना","Today's meals"),tm.map(([m,x])=>X(m[2],m[3])+" "+tx(x.dishes)).join(" · ")])}
+ const MAIN=[["list",LI("cart"),XH("सामान की लिस्ट","Shopping list","Saamaan ki list")],["today",LI("jobs"),XH("काम","Jobs","Kaam")],["meds",LI("pill"),X("दवाइयाँ","Medicines")],["cal",LI("cal"),X("कैलेंडर","Calendar")],["place",LI("pin"),XH("कहाँ रखा है","Where kept","Kahan rakha hai")],["tasks",LI("bowl"),X("मेन्यू","Menu")]].filter(x=>!isHid(x[0])&&TILES()[x[0]]);
+ return`${welcomeCard()}${nameStrip()}<div class="shello"><span class="sgm">${sGreet()}</span><b>${esc(pn(ME))}</b><span>${new Date().toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}</span></div>
+ <div class="card stoday"><div class="sth">${XH("आज आपके लिए","For you today","Aaj aapke liye")}</div>${due.length?due.slice(0,4).map(([v,i,t,sub])=>sRow(v,i,t,0,esc(sub))).join(""):`<p class="sok">${LI("check")} ${XH("आज कुछ बाकी नहीं। आपका दिन शुभ हो!","Nothing pending today. Have a lovely day!","Aaj kuch baaki nahi. Aapka din shubh ho!")}</p>`}</div>
+ <div class="stiles">${MAIN.map(([k,i,l])=>`<button class="tile st" data-go="${k}">${sBadge(k,o)?`<span class="badge">${sBadge(k,o)}</span>`:""}<span class="ic">${i}</span><span class="stl">${l}</span></button>`).join("")}</div>
+ <button class="sall" data-go="more"><span class="sic">${LI("grid")}</span>${XH("बाकी सब चीज़ें","All other features","Baaki sab cheezein")}<span class="sch">›</span></button>
  <p class="foot">${navigator.onLine?X("सबके फोन पर एक साथ अपडेट","Synced across phones"):X("📴 बिना नेट के — नेट आते ही सबको पहुँचेगा","📴 Offline — will sync when online")}</p>`}
 function vMoreS(){const T=TILES(),it=S.items.filter(i=>!i.done).length,o={md:[],mm:[],sk:[],fx:0,it};const R=(k,ic,l,sub)=>isHid(k)||!VIEWS[k]?"":sRow(k,ic||(T[k]&&T[k][0]),l||(T[k]&&T[k][1]),sBadge(k,o),sub);
- const G=[["🏠",XH("घर","Home","Ghar"),[R("list","🛒",XH("सामान की लिस्ट","Shopping list","Saamaan ki list")),R("tasks",POTI(),X("मेन्यू","Menu")),R("place"),R("veh"),R("howto")]],
-  ["👨‍👩‍👧",XH("परिवार","Family","Parivaar"),[R("today",JOBI(),XH("काम","Jobs","Kaam")),R("cal"),R("chat"),R("call")]],
-  ["💊",XH("सेहत","Health","Sehat"),[R("meds",0,0,XH("दवाई, रिपोर्ट, मेरी सेहत","Medicines, reports, my health","Dawai, report, meri sehat"))]],
-  ...(canMoney()?[["🔒",XH("पैसे (सिर्फ़ चुने हुए लोग)","Money (chosen people only)","Paise (sirf chune hue log)"),[R("bills","💰",X("घर का हिसाब","Home accounts"))]]]:[]),
-  ["🎮",XH("मनोरंजन और सीखना","Fun and learning","Manoranjan aur seekhna"),[R("games"),R("astro"),R("gzw")]],
-  ["⚙️",XH("मेरी चीज़ें और मदद","My things and help","Meri cheezein aur madad"),[R("vnote","🎙️",XH("मेरे वॉइस नोट्स","My voice notes","Mere voice notes")),isFam()?R("settings","⚙️",X("सेटिंग्स","Settings")):"",R("asearch","🔍",XH("ऐप में खोजें","Search in app","App mein khojo")),R("search","🌐",XH("इंटरनेट पर खोजें","Search the internet","Internet par khojo")),R("review","⭐",X("अपनी राय दें","Give feedback"))]]];
- return`<h2>🗂️ ${XH("सब चीज़ें","All features","Sab cheezein")}</h2>${G.map(([i,t,L])=>{const h=L.join("");return h?`<h3 class="sgh">${i} ${t}</h3><div class="card sgrp">${h}</div>`:""}).join("")}
- <details class="card" style="margin:14px 0 10px;padding:0;overflow:hidden"><summary style="display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none"><span style="font-size:28px">🚀</span><b style="flex:1;font-size:18px">${XH("जल्द आ रहा है","Coming soon","Jald aa raha hai")}</b><span class="ddv" style="width:30px;height:30px;border-radius:50%;background:var(--pri2);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900">▼</span></summary><div style="padding:0 10px 4px">${soonGroups(0)}</div></details>
+ const G=[[LI("home"),XH("घर","Home","Ghar"),[R("list",LI("cart"),XH("सामान की लिस्ट","Shopping list","Saamaan ki list")),R("tasks",LI("bowl"),X("मेन्यू","Menu")),R("place",LI("pin")),R("veh",LI("car")),R("howto",LI("book"))]],
+  [LI("people"),XH("परिवार","Family","Parivaar"),[R("today",LI("jobs"),XH("काम","Jobs","Kaam")),R("cal",LI("cal")),R("chat",LI("chat")),R("call",LI("phone"))]],
+  [LI("heart"),XH("सेहत","Health","Sehat"),[R("meds",LI("pill"),0,XH("दवाई, रिपोर्ट, मेरी सेहत","Medicines, reports, my health","Dawai, report, meri sehat"))]],
+  ...(canMoney()?[[LI("lock"),XH("पैसे (सिर्फ़ चुने हुए लोग)","Money (chosen people only)","Paise (sirf chune hue log)"),[R("bills",LI("wallet"),X("घर का हिसाब","Home accounts"))]]]:[]),
+  [LI("fun"),XH("मनोरंजन और सीखना","Fun and learning","Manoranjan aur seekhna"),[R("games",LI("game")),R("astro",LI("moon")),R("gzw",LI("lang"))]],
+  [LI("help"),XH("मेरी चीज़ें और मदद","My things and help","Meri cheezein aur madad"),[R("vnote",LI("mic"),XH("मेरे वॉइस नोट्स","My voice notes","Mere voice notes")),isFam()?R("settings",LI("gear"),X("सेटिंग्स","Settings")):"",R("asearch",LI("search"),XH("ऐप में खोजें","Search in app","App mein khojo")),R("search",LI("globe"),XH("इंटरनेट पर खोजें","Search the internet","Internet par khojo")),R("review",LI("star"),X("अपनी राय दें","Give feedback"))]]];
+ return`<h2 class="sh2">${XH("सब चीज़ें","All features","Sab cheezein")}</h2>${G.map(([i,t,L])=>{const h=L.join("");return h?`<h3 class="sgh">${i} ${t}</h3><div class="card sgrp">${h}</div>`:""}).join("")}
+ <details class="card" style="margin:14px 0 10px;padding:0;overflow:hidden"><summary style="display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none"><span class="sic">${LI("spark")}</span><b style="flex:1;font-size:17px">${XH("जल्द आ रहा है","Coming soon","Jald aa raha hai")}</b><span class="ddv" style="width:30px;height:30px;border-radius:50%;background:var(--pri2);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900">▼</span></summary><div style="padding:0 10px 4px">${soonGroups(0)}</div></details>
  <div class="gold"></div>${themePicker()}${bellCard()}<button class="btn g" id="logout">↩ ${X("बाहर निकलें / दूसरा व्यक्ति","Log out / switch person")}</button>`}
 function vMore(){if(SIMPLE())return vMoreS();if(isWork())return`<h2>✨ ${X("और","More")}</h2><div class="tiles mtiles">${WTILES().map(([k,i,t])=>tile(k,i,t,0)).join("")}</div><h3 class="mhd">🚀 ${XH("जल्द आ रहा है","Coming soon","Jald aa raha hai")}</h3>${soonGroups(1)}<div class="gold"></div>${themePicker()}${bellCard()}<button class="btn g" id="logout">↩ ${X("बाहर निकलें / दूसरा व्यक्ति","Log out / switch person")}</button>`;const T=TILES(),sk=stockDue(),fx=S.fixes.filter(f=>f.status!=="fixed").length,it=S.items.filter(i=>!i.done).length;return`<h2>✨ ${X("और","More")}</h2><h3 class="mhd" style="margin:4px 0 8px">✅ ${XH("ऐप में अभी है","In the app now","App mein abhi hai")}</h3><div class="tiles mtiles">${moreTiles().map(k=>{const t=T[k];return tile(k,t[0],t[1],t[2]?t[2]({md:[],mm:[],sk,fx,it}):0)}).join("")}</div><h3 class="mhd">🚀 ${XH("जल्द आ रहा है","Coming soon","Jald aa raha hai")}</h3>${soonGroups(1)}<div class="gold"></div>${themePicker()}${bellCard()}<h3>📲 ${X("फोन पर ऐप की तरह","Install on your phone")}</h3><p class="lead" style="font-size:15px">${X("Chrome में ⋮ मेन्यू → “Add to Home screen” / “Install app” दबाएँ। iPhone में Safari → Share → “Add to Home Screen”।","Chrome: ⋮ menu → “Add to Home screen” / “Install app”. iPhone Safari: Share → “Add to Home Screen”.")}</p><button class="btn g" id="logout">↩ ${X("बाहर निकलें / दूसरा व्यक्ति","Log out / switch person")}</button>`}
 function vMoreX(){const I=[["🗓️",X("छुट्टियों का कैलेंडर","Leave calendar"),X("टीम की छुट्टी पहले से सबको पता","Team days off known in advance")],["🧒",X("बच्चों की पिक-अप","Kids' pickup"),X("स्कूल से निकले — परिवार को सूचना","Notify family when kids leave school")],["🪪",X("ज़रूरी कागज़","Document vault"),X("वारंटी, बिल, पॉलिसी एक जगह","Warranties, bills, policies in one place")],["🎂",X("जन्मदिन और त्योहार","Birthdays & festivals"),X("याद और तैयारी की लिस्ट","Reminders and prep lists")],["🧓",X("बड़ों की देखभाल","Elder care"),X("दवाई ली या नहीं — बाहर से भी पता","Know if medicine was taken, even when away")],["🛍️",X("Techno+ दुकान से सीधा ऑर्डर","Direct order to Techno+ shops"),X("लिस्ट सीधे दुकान के बिलिंग में","List goes straight into the shop's billing")]];
@@ -2006,15 +2087,15 @@ function render(){try{seniorAuto()}catch(e){}if(typeof SDRAG!=="undefined"&&(SDR
  document.getElementById("me").innerHTML=ME?av(pn(ME),"s"):"👤";
  const m=document.getElementById("main"),nav=document.getElementById("nav");
  if(!ME){m.innerHTML=vLogin();nav.innerHTML="";return}homeMetaSave();if(HSWAPMSG){const hm=HSWAPMSG;HSWAPMSG="";if(hm.startsWith("pin:")){const c=hm.slice(4);setTimeout(()=>swGate(()=>homeSwitch(c)),400)}else setTimeout(()=>toast("🏠 "+X("एक फ़ोन पर सिर्फ़ "+(OWN3()?3:2)+" घर हो सकते हैं","Only "+(OWN3()?3:2)+" homes per phone")),300)}
- if(!VIEWS[VIEW]||(MONV.includes(VIEW)?!canMoney():FAMV.includes(VIEW)&&!isFam())||isHid(VIEW))VIEW="home";document.documentElement.dataset.v=VIEW;
+ if(!VIEWS[VIEW]||(MONV.includes(VIEW)?!canMoney():FAMV.includes(VIEW)&&!isFam())||isHid(VIEW))VIEW="home";document.documentElement.dataset.v=VIEW;document.documentElement.classList.toggle("pro",PRO());
  const SWB=ls.get("swback",null),swBar=SWB&&ME!==SWB&&MEMBERS.concat(S.people).some(x=>x.id===SWB)?`<div class="card" style="display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid var(--gold,#B8975A);margin-bottom:10px"><span style="flex:1;font-size:14px">👀 ${X("अभी आप "+esc(pn(ME))+" के खाते में हैं","You are in "+esc(pn(ME))+"'s account")}</span><button class="btn" data-swback="1" style="padding:8px 12px">↩ ${X("वापस "+esc(pn(SWB)),"Back to "+esc(pn(SWB)))}</button></div>`:"";
  const offB=navigator.onLine?"":`<div style="display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--warn2,#fff4e0);border:1px solid var(--warn,#e8a33d);margin-bottom:8px">📴 ${X("बिना नेट के · सेव किया डेटा दिख रहा है","No internet · showing saved data")}</div>`;
  const HL2=homeList().slice().sort((a,b)=>(a.t==="work"?1:0)-(b.t==="work"?1:0)),hBar=SESS&&HL2.length>=1?`<div style="display:flex;gap:7px;margin-bottom:12px">${HL2.map((h)=>{const w=h.t==="work";const lab=w?"💼 "+XH("बिज़नेस","Business","Business"):"🏠 "+homeTag(h,HL2);return `<button ${h.cur?'data-go="home"':`data-hsw="${esc(h.code)}"`} aria-label="${esc(homeTag(h,HL2))}${h.cur?" ("+X("खुला है","open")+")":""}" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 4px;border-radius:15px;font:inherit;font-size:14px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:2px solid ${h.cur?"var(--pri)":"var(--line)"};background:${h.cur?"var(--pri)":"var(--card)"};color:${h.cur?"#fff":"inherit"}">${lab}${h.cur?" ✔":""}</button>`}).join("")}${HL2.filter(h=>h.t!=="work").length<2?`<button data-hsheet="1" aria-label="${X("दूसरा घर जोड़ें","Add Home 2")}" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 4px;border-radius:15px;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;border:2px dashed var(--line);background:var(--card);color:inherit">🏠 Home 2 ➕</button>`:""}</div>`:"";
  m.innerHTML=offB+swBar+(VIEW!=="home"&&VIEW!=="person"&&!((VIEW==="howto"||VIEW==="veh")&&OPEN)?`<button class="backb" data-back>‹ ${X("वापस","Back")}</button>`:"")+helpBtn()+VIEWS[VIEW]();
  {const HL=homeList(),sn=t=>{t=String(t||"");return t.length>10?t.slice(0,9)+"…":t},o2=HL.length>=2?HL.find(h=>!h.cur):null;
- nav.className="in"+(SIMPLE()?" s4":"");nav.innerHTML=(SIMPLE()?[["home","🏠",X("घर","Home"),"#FFE7C7"],["chat","💬",X("बातें","Chat"),"#DCEBFF"],["call","📞",X("कॉल","Call"),"#FFE0E6"],["more","🗂️",XH("सब कुछ","All","Sab kuch"),"#FFF3C4"]]:[["home","🏠",X("घर","Home"),"#FFE7C7"],isWork()?["wcli","🤝",XH("क्लाइंट्स","Clients","Clients"),"#D9F5E3"]:["list","📝",X("लिस्ट","List"),"#D9F5E3"],["chat","💬",X("बातें","Chat"),"#DCEBFF"],["call","📞",X("कॉल","Call"),"#FFE0E6"],["more","✨",X("और","More"),"#FFF3C4"]]).map(([v,e,l,c])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i nvi" style="--nc:${c}">${e}</span>${l}</button>`).join("")}
+ nav.className="in"+(SIMPLE()?" s4":"");nav.innerHTML=(SIMPLE()?[["home",LI("home"),X("घर","Home"),""],["chat",LI("chat"),X("बातें","Chat"),""],["call",LI("phone"),X("कॉल","Call"),""],["more",LI("grid"),XH("सब कुछ","All","Sab kuch"),""]]:[["home","🏠",X("घर","Home"),"#FFE7C7"],isWork()?["wcli","🤝",XH("क्लाइंट्स","Clients","Clients"),"#D9F5E3"]:["list","📝",X("लिस्ट","List"),"#D9F5E3"],["chat","💬",X("बातें","Chat"),"#DCEBFF"],["call","📞",X("कॉल","Call"),"#FFE0E6"],["more","✨",X("और","More"),"#FFF3C4"]]).map(([v,e,l,c])=>`<button class="${VIEW===v?"on":""}" data-go="${v}"><span class="i nvi" style="--nc:${c}">${e}</span>${l}</button>`).join("")}
  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus()}}
- const fb=document.getElementById("fab");if(fb)fb.innerHTML=VIEW==="home"&&EASY()?"":`<button class="${listening&&onFinal==="gv"?"live":""}" data-mic="gv" aria-label="${X("बोलकर चलाएँ","Speak a command")}">🎤</button><span class="fl">${listening&&onFinal==="gv"?X("सुन रहा हूँ","Listening"):X("पूछें","Ask")}</span>`;
+ const fb=document.getElementById("fab");if(fb)fb.innerHTML=VIEW==="home"&&EASY()?"":`<button class="${listening&&onFinal==="gv"?"live":""}" data-mic="gv" aria-label="${X("बोलकर चलाएँ","Speak a command")}">${PRO()?LI("mic"):"🎤"}</button><span class="fl">${listening&&onFinal==="gv"?X("सुन रहा हूँ","Listening"):X("पूछें","Ask")}</span>`;
  if(listening&&onFinal==="gv"){const q=document.getElementById("qa");if(q){clearTimeout(QAT);q.innerHTML=`<div class="a">🎤 ${X("सुन रहा हूँ… पूछिए","Listening… ask now")}${heardTxt?`<br><b>${esc(heardTxt)}</b>`:`<br><span style="font-size:13px;opacity:.85">${XH("जैसे: “क्लाइंट खोलो” या “लिस्ट में दूध”","e.g. \u201copen clients\u201d or \u201cadd milk to list\u201d","Jaise: \u201cclient kholo\u201d ya \u201clist mein doodh\u201d")}</span>`}</div>`}}
  if(ME&&!window.__ah){window.__ah=1;setTimeout(autoHere,1500)}
  if(ME&&!ls.get("tut",0)&&!document.getElementById("tut").innerHTML)setTimeout(()=>tutorial(0),600);
