@@ -1345,7 +1345,7 @@ function vHome(){if(isWork())return vWorkHome();if(EASY())return vEasy();if(isAd
  const todo=mm.length+md.length+bl.length+sk.length+fx;
  return`${welcomeCard()}${adCard("home")}${nameStrip()}<div class="hello" style="gap:10px;margin:6px 0 12px;align-items:center"><b style="font-size:30px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pn(ME))}</b><span class="hchip">${new Date().toLocaleDateString(DLOC(),{weekday:"short",day:"numeric",month:"short"})}</span>${wxChip()}</div>
  
- ${homeChips()}${srBars()}${myTeam()?`<div class="btns" style="margin:0 0 10px">${S.att.find(a=>a.id===TODAY+"_"+ME)?"":`<button class="btn" data-myatt="1" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("आज की हाज़िरी","Mark attendance")}</button>`}<button class="btn g" data-go="myacc" style="flex:1;font-size:17px;padding:14px 10px">👤 ${X("मेरा हिसाब","My account")}</button></div>`:""}
+ ${srBars()}${myTeam()?`<div class="btns" style="margin:0 0 10px">${S.att.find(a=>a.id===TODAY+"_"+ME)?"":`<button class="btn" data-myatt="1" style="flex:1;font-size:17px;padding:14px 10px">✅ ${X("आज की हाज़िरी","Mark attendance")}</button>`}<button class="btn g" data-go="myacc" style="flex:1;font-size:17px;padding:14px 10px">👤 ${X("मेरा हिसाब","My account")}</button></div>`:""}
  
  ${frontArea((k,ed)=>{const t=TILES()[k];if(!t)return"";return ed?tEdit(k,t[0],t[1],ed===2):tile(k,t[0],t[1],t[2]?t[2]({md,mm,sk,fx,it}):0)})}
  ${true?`<div class="gold"></div><div class="lock">🔒 ${X("सिर्फ़ चुने हुए लोगों के लिए","Only for chosen people")}</div><div class="tiles">${FAMT.filter(x=>!isHid(x[0])&&(x[0]==="bills"?canMoney():x[0]==="vnote"?true:isFam())).map(([k,i,a,b])=>tile(k,i,X(a,b),k==="bills"?bl.length:0,1)).join("")}</div>`:""}
@@ -2652,7 +2652,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.27-s";
+const APPV="2026.12.27-t";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
