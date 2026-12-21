@@ -306,7 +306,7 @@ html.glx .note-b.fbk,html.glx .note-b.fbk *,html.glx .note-b,html.glx .note-b *{
 .hzban .hm{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--pri,#f0b062);font-weight:700}
 .hzban .dtm{font-size:15px;color:#f1e7da;margin-top:6px;font-weight:600}
 .hzban .wx{font:inherit;font-size:15px;font-weight:600;color:#f1e7da;margin-top:2px;min-height:0;padding:2px 0;background:none;border:0}
-@media (prefers-reduced-motion:reduce){.hzban .nm::after,.hzban .nm::before{animation:none}}
+@keyframes hxtwo{0%,100%{opacity:.3}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.hzban .nm::after,.hzban .nm::before,.hcard .nm::after{animation:hxtwo 2.4s ease-in-out infinite!important}}
 </style>
 </head>
 <body>
@@ -2821,7 +2821,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.28-r";
+const APPV="2026.12.28-s";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
