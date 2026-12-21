@@ -1,5 +1,5 @@
 // HomeZy service worker: app shell offline, network-first for the page, cache fonts.
-const V="hx-v354";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png","/chime.wav"];const GAMES=["/games/common.css","/games/fx.js","/games/chess.html","/games/ludo.html","/games/snl.html","/games/mahjong.html","/games/memory.html"];
+const V="hx-v355";const SHELL=["/","/index.html","/manifest.json","/icon-192.png","/icon-512.png","/chime.wav"];const GAMES=["/games/common.css","/games/fx.js","/games/chess.html","/games/ludo.html","/games/snl.html","/games/mahjong.html","/games/memory.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>Promise.all(GAMES.map(g=>c.add(g).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="hx-share").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;const u=new URL(r.url);
