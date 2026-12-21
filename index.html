@@ -222,7 +222,7 @@ html.lux header .brand small#sub{color:var(--ht)!important;opacity:1!important}
 </head>
 <body>
 <div class="app">
-<header><button class="pill" id="menu" aria-label="menu" style="font-size:20px;padding:0 12px">☰</button><div class="brand">HomeZy<small id="sub">Ease in every corner</small></div><button class="pill sosb" id="sos">SOS</button><button class="pill" id="lang">EN</button><button class="pill" id="me" aria-label="user">👤</button></header>
+<header><button class="pill" id="menu" aria-label="menu" style="font-size:20px;padding:0 12px">☰</button><div class="brand">HomeZy<small id="sub">Ease in every corner</small></div><script>if(/test/.test(location.hostname))document.write('<span style="background:#f2c14e;color:#3a2a00;font-weight:800;font-size:12px;border-radius:8px;padding:3px 8px;margin-right:6px;align-self:center">TEST</span>')</script><button class="pill sosb" id="sos">SOS</button><button class="pill" id="lang">EN</button><button class="pill" id="me" aria-label="user">👤</button></header>
 <main id="main"><p>लोड हो रहा है… / Loading…</p></main>
 </div>
 <nav><div class="in" id="nav"></div></nav>
@@ -2625,7 +2625,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.27-m";
+const APPV="2026.12.27-n";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
