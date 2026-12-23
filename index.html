@@ -312,7 +312,9 @@ html.glx .note-b.fbk,html.glx .note-b.fbk *,html.glx .note-b,html.glx .note-b *{
 #hxdsp .ds i{grid-column:1/-1;height:26px;margin:0 -6px;border-bottom:2px solid #f0b062;display:block}
 #hxdsp .ds u{border-radius:8px;border:1.5px solid #e9a54f;background:rgba(240,176,98,.22);display:block}
 #hxdsp .df{display:flex;gap:12px;justify-content:center}#hxdsp .df button{width:92px;height:64px;border-radius:16px;border:2px solid rgba(240,190,120,.4);background:none;color:#fff;font-weight:800;cursor:pointer}#hxdsp .df button.on{background:linear-gradient(180deg,#ffd9a0,#e9a54f);color:#1a1208;border-color:#ffd9a0}
-.vacf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}.vacf input,.vacf select{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px}/* home photo card */
+.vacf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}.vacf input,.vacf select{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px}html.glx[data-v] body #main .badge.badge.badge,html.glx[data-v] body #main #htiles .badge.badge.badge,html.glx[data-v] body #main .badge.badge.badge *,html.glx:not(.glxl)[data-v] body #main [style*="background:var(--pri)"],html.glx:not(.glxl)[data-v] body #main [style*="background:var(--pri)"] *,html.glx:not(.glxl)[data-v] body #main [style*="background:var(--gold)"],html.glx:not(.glxl)[data-v] body #main [style*="background:var(--gold)"] *,html.glx body .badge.badge.badge,html.glx body .badge.badge.badge *{color:#1a1208!important;text-shadow:none!important}
+html.glx:not(.glxl) [style*="background:var(--pri)"],html.glx:not(.glxl) [style*="background:var(--pri)"] *,html.glx:not(.glxl) [style*="background:var(--gold)"],html.glx:not(.glxl) [style*="background:var(--gold)"] *,html.glx:not(.glxl) [style*="background: var(--pri)"],html.glx:not(.glxl) [style*="background: var(--pri)"] *{color:#1a1208!important;text-shadow:none!important}
+/* home photo card */
 .hzban{position:relative;border-radius:20px;overflow:hidden;min-height:150px;margin:2px 0 12px;border:1.5px solid var(--bnb,rgba(240,190,120,.5));box-shadow:0 10px 22px rgba(0,0,0,.3);background:linear-gradient(135deg,var(--bn1,#241a12),var(--bn2,#130f0c));color:#f5ede3}
 .hzban .bp::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--bn1,#241a12),var(--bn2,#130f0c));opacity:.28;mix-blend-mode:color}
 .hzban .bp{position:absolute;left:0;top:0;bottom:0;width:62%;background:url(/glx/room.jpg) left center/cover;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
@@ -2886,7 +2888,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.29-f";
+const APPV="2026.12.29-g";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
