@@ -1,0 +1,5 @@
+-- 038 (23 Dec 2026), applied to Techno X as homezy_038_head_allow_always. Rimcy: nobody enters a Home without the Head's Allow.
+-- hx_join_ask: a number the head added no longer comes straight in; it makes a join request like everyone else.
+--   An account tied to another member than the one the head chose can ask again (so a duplicate can be fixed by Allow).
+-- hx_join_list: each request also carries `member` = the member the head chose for that number (hx_pre), so the Allow page has it selected.
+-- Full bodies are in the database (pg_get_functiondef); cap check in hx_join_ask is 30.
