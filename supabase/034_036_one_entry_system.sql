@@ -1,0 +1,5 @@
+-- 034, 035, 036 (23 Dec 2026), applied to Techno X as homezy_034_allow_existing, homezy_035_add_people_by_number, homezy_036_pre_needs_link.
+-- TODO: paste the full function bodies here from the database (pg_get_functiondef) for:
+--   hx_join_allow (ties to an existing member, closes the join-made duplicate), hx_acc_tie, table hx_pre,
+--   hx_home_addnum (head types a number for a member), hx_join_ask (a typed number that opens the Home link comes straight in),
+--   hx_acc_homes. hx_join_bynum (033) is no longer used by the app.

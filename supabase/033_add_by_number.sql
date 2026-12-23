@@ -28,3 +28,6 @@ begin
   return jsonb_build_object('id',rid,'name',nm,'days',d);
 end $$;
 grant execute on function hx_join_bynum(text,text,text,int) to anon, authenticated;
+
+-- 034 part: when a head ties an account to an older member of the Home, the extra member that an earlier Allow made for
+-- the same account is closed (marked gone; nothing is deleted), so one person is not shown twice.
