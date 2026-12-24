@@ -1,5 +1,6 @@
 // hx-file: upload / open report & prescription files (PDF or photo) in the private
 // "hx-files" bucket. The app sends its session token; access follows report visibility.
+// ?k=trip uploads a trip file (max 5 MB); who may open it is decided by hx_file_ok (047).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const CORS = {
@@ -31,10 +32,13 @@ Deno.serve(async (req) => {
     const { data, error } = await sb.rpc("hx_file_auth", { p_token: token });
     if (error || !data?.ok) return json({ error: "session" }, 403);
     const body = new Uint8Array(await req.arrayBuffer());
-    if (body.length > 20 * 1024 * 1024) return json({ error: "size" }, 413);
+    // trip files (tickets, bookings, outfit pictures): own area, the uploader's member id is part of the path (set here, never by the phone)
+    const trip = url.searchParams.get("k") === "trip";
+    if (trip && !/^[\w-]{1,40}$/.test(String(data.mid || ""))) return json({ error: "member" }, 400);
+    if (body.length > (trip ? 5 : 20) * 1024 * 1024) return json({ error: "size" }, 413);
     const raw = decodeURIComponent(req.headers.get("x-hx-name") || "file");
     const safe = raw.replace(/[^\w.\-]+/g, "_").slice(-60) || "file";
-    const path = `${data.hid}/${crypto.randomUUID()}-${safe}`;
+    const path = trip ? `${data.hid}/trip/${data.mid}/${crypto.randomUUID()}-${safe}` : `${data.hid}/${crypto.randomUUID()}-${safe}`;
     const { error: e3 } = await sb.storage.from("hx-files").upload(path, body, { contentType: type, upsert: false });
     if (e3) return json({ error: e3.message }, 500);
     return json({ path, size: body.length });
