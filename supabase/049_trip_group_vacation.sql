@@ -1,0 +1,4 @@
+-- 049 (24 Dec 2026): in a trip group (prefs doc "triponly") the Vacation folder is never hidden from a member,
+-- whatever view the head gave (Half / Few hide "vac" in ordinary Homes). hx_hid drops 'vac' from the hidden list there.
+-- Applied as migration homezy_049_trip_group_always_shows_vacation. Body = the old hx_hid wrapped in:
+--   select case when exists(prefs triponly) then array_remove(q.x,'vac') else q.x end from (<old select> as x) q
