@@ -1,7 +1,7 @@
--- DRAFT, NOT APPLIED (24 Dec 2026). hx_push owner guard (security test HIGH 2).
+-- APPLIED 24 Dec 2026 ~4:25 PM IST as homezy_039_push_owner_guard (Techno X), after Rimcy's yes. hx_push owner guard (security test HIGH 2).
 -- A member can no longer edit a doc they cannot see, change who sees someone else's doc, rewrite someone else's chat text, or post a new chat under another name.
--- Tested 24 Dec in a rolled-back block on test home J77DW9D (8 checks passed) BEFORE the wfold/wfn exemption line was added: run the test again before applying.
--- To apply: remove the --TESTS-- line and run as a migration.
+-- Rolled-back tests on test home J77DW9D passed before (9 checks) and after applying (attack ops skipped, normal ops ok).
+-- Roll back: remove the block from 'if not isdel and cur is not null and owner is not null and owner<>s.mid then' to the 'c=''chat'' then o := o || ... s.mid' line from hx_push.
 do $t$
 declare d text; anchor text := $a$      if not isdel and cur is not null and owner is not null and coalesce(o->>'by','')<>owner then o := o || jsonb_build_object('by',owner); end if;$a$;
  guard text := $g$      if not isdel and cur is not null and owner is not null and owner<>s.mid then
@@ -17,5 +17,4 @@ begin
  if position(anchor in d)=0 then raise exception 'ANCHOR_MISSING'; end if;
  if position('hx_doc_vis(s.hid,s.mid,s.fam,c,cur)' in d)>0 then raise exception 'ALREADY_APPLIED'; end if;
  execute replace(d, anchor, guard||anchor);
- --TESTS--
 end $t$;
