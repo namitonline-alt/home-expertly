@@ -3199,7 +3199,7 @@ let WPSTF="";function sheet(kind,arg){if(kind==="wpay"){const a=String(arg||"");
   if(kind==="pgive")put("petty",{id:uid(),pid:arg,kind:"give",amt:Number(v("s1"))||0,note:v("s2"),by:ME,ts:Date.now()});
   if(kind==="pspent")put("petty",{id:uid(),pid:arg,kind:"spent",amt:Number(v("s1"))||0,note:v("s2"),img,by:ME,ts:Date.now()});
   if(kind==="paynote"){const t=S.team.find(x=>x.id===arg);if(t)put("team",{...t,payday:Number(v("s1"))||7,delay:v("s2")})}
-  if(kind==="veh"){const vv=S.vehicles.find(x=>x.id===arg),em=v("s13").split("/");put("vehicles",{...(vv||{id:uid(),by:ME,ts:Date.now()}),kind:v("s1"),name:v("s2"),num:v("s3").toUpperCase(),driver:v("s4"),puc:v("s5"),ins:v("s6"),tax:v("s7"),rc:v("s8"),svc:v("s9"),svcKm:v("s10"),emiAmt:Number(v("s11"))||0,emiDay:Number(v("s12"))||5,emiTotal:Number(em[0])||0,emiPaid:Number(em[1])||0,ftbank:v("s14"),buy:v("s15"),dealer:v("s16"),chassis:"",engine:"",img:img||(vv&&vv.img)||""})}
+  if(kind==="veh"){const vv=S.vehicles.find(x=>x.id===arg),em=v("s13").split("/");put("vehicles",{...(vv||{id:uid(),by:ME,ts:Date.now()}),kind:v("s1"),name:v("s2"),num:v("s3").toUpperCase(),driver:v("s4"),puc:v("s5"),ins:v("s6"),tax:v("s7"),rc:v("s8"),svc:v("s9"),svcKm:v("s10"),emiAmt:Number(v("s11"))||0,emiDay:Number(v("s12"))||5,emiTotal:Number(em[0])||0,emiPaid:Number(em[1])||0,ftbank:v("s14"),buy:v("s15"),dealer:v("s16"),chassis:"",engine:"",img:img||(vv&&vv.img)||""});toast("✔ "+X("गाड़ियों में सेव हो गया","Saved in Vehicles"))}
   if(kind==="ftrc"){const x=S.vehicles.find(y=>y.id===arg),a=Number(v("s1"))||0;if(x&&a){put("vehicles",{...x,ftb:(Number(x.ftb)||0)+a,ftts:Date.now()});addSpend(a,"car","FASTag "+x.name)}}
   if(kind==="billed"&&(arg==="new"||arg==="newp")){const a=Number(v("s2"))||0;if(a){put("reports",{id:uid(),kind:"bill",manual:true,...(arg==="newp"?{priv:true}:{}),title:X("ख़र्चा","Spend"),img:"",date:v("s1")||TODAY,amt:a,note:v("s3"),bty:v("s4"),who:ME,by:ME,ts:Date.now()});toast("✍️ "+X("ख़र्चा लिख दिया","Spend saved"))}}
   if(kind==="billed"){const r=S.reports.find(y=>y.id===arg);if(r&&canEd(r)){put("reports",{...r,date:v("s1")||r.date,amt:!document.getElementById("s2")?(r.amt??""):v("s2")===""?"":Number(v("s2")),note:v("s3"),bty:v("s4"),eBy:ME,eTs:Date.now()});toast("✏️ "+X("बिल बदल गया","Bill updated"))}}
@@ -3433,7 +3433,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.32-i";
+const APPV="2026.12.32-j";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
