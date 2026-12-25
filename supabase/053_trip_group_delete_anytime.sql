@@ -1,0 +1,3 @@
+-- 053: a head can delete a trip group at any time (Rimcy 25 Dec 2026, 5:50 PM: Delete button beside every trip group).
+-- Applied to Techno X as homezy_053_trip_group_delete_anytime. Only change against 051: the 'early' date check in hx_acc_tripgone is removed.
+-- Still: trip groups only, heads only, bring back within 30 days. To undo: restore hx_acc_tripgone from 051_trip_group_remove.sql.
