@@ -1642,7 +1642,7 @@ function vAstro(){const AR=myRashi(),r=AR.r,k="astro0_"+ME,head=`<h2>${WHEEL()} 
  ${row("⚠️",XH("आज इनसे बचें","Avoid today","Aaj inse bachein"),`<span style="color:#c0392b">${esc(XH(...AGA[h][1]))}</span>`)}
  ${row("🎨",XH("आज का शुभ रंग","Lucky colour today","Aaj ka shubh rang"),esc(XH(W[0],W[1],W[2])))}
  ${row("🔢",XH("आज का शुभ अंक","Lucky number today","Aaj ka shubh ank"),W[3])}
- ${row("⏰",XH("नया काम शुरू करने का अच्छा समय","Good time to start new work","Naya kaam shuru karne ka accha samay"),wd===3?esc(XH("आज अभिजीत मुहूर्त नहीं माना जाता। राहु काल छोड़कर कोई भी समय।","Abhijit muhurat is not taken on Wednesdays. Any time except Rahu kaal.","Aaj Abhijit muhurat nahi maana jaata. Rahu kaal chhod kar koi bhi samay.")):"11:40 AM – 12:30 PM <span class=\"lead\" style=\"font-size:13px\">("+XH("अभिजीत मुहूर्त","Abhijit muhurat","Abhijit muhurat")+")</span>")}
+ ${row("⏰",XH("नया काम शुरू करने का अच्छा समय","Good time to start new work","Naya kaam shuru karne ka accha samay"),wd===3?esc(XH("आज अभिजीत मुहूर्त नहीं माना जाता। राहु काल छोड़कर कोई भी समय।","Abhijit muhurat is not taken on Wednesdays. Any time except Rahu kaal.","Aaj Abhijit muhurat nahi maana jaata. Rahu kaal chhod kar koi bhi samay.")):(wd===5?"12:00 PM":"11:40 AM")+" – 12:30 PM <span class=\"lead\" style=\"font-size:13px\">("+XH("अभिजीत मुहूर्त","Abhijit muhurat","Abhijit muhurat")+")</span>")}
  ${row("⛔",XH("राहु काल (नया काम न शुरू करें)","Rahu kaal (avoid starting new work)","Rahu kaal (naya kaam shuru na karein)"),rk[0]+" – "+rk[1])}
  <p class="lead" style="font-size:12px;margin:6px 0 0">${AR.moon?XH("आपकी चंद्र राशि और आज के चंद्रमा के हिसाब से।","Based on your Moon sign and today's Moon.","Aapki Chandra rashi aur aaj ke Chandrama ke hisaab se."):XH("सिर्फ़ जन्म तिथि से (सूर्य राशि)।","From date of birth only (Sun sign).","Sirf janam tithi se (Surya rashi).")} ${XH("समय लगभग हैं (सूर्योदय 6 बजे मानकर)। मान्यता पर आधारित, सलाह नहीं।","Times are approximate (sunrise taken as 6 AM). A traditional belief, not advice.","Samay lagbhag hain (sooryoday 6 baje maan kar). Maanyata par aadhaarit, salaah nahi.")}</p></div>${astroNature(AR)}`}
 function tripGrp(){try{return HXCAP()===50}catch(e){return false}}
@@ -3372,7 +3372,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.31-w";
+const APPV="2026.12.31-x";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
