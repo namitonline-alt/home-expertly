@@ -11,7 +11,7 @@
 <meta name="claude:search" content="A calm white and aqua bilingual Hindi and English home app prototype for one household. Members sign in with their name and a PIN, keep grocery, medicine and household lists by voice with Blinkit and Zepto buttons, get medicine-time reminders, book Uber rides to saved places, press SOS to call saved emergency numbers, and log guests and attendance at the gate. A family-only locked folder holds bills, school fees, spending, a savings guide and each team member's pay, advances and pending amounts.">
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1b7f7a"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e181c);--sf:light-dark(#f3f8f9,#15232a);--card:light-dark(#ffffff,#18282f);--line:light-dark(#e1ebee,#25383f);
@@ -3456,7 +3456,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.32-q";
+const APPV="2026.12.32-s";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
@@ -3473,7 +3473,7 @@ setInterval(()=>{try{const idle=Date.now()-HXLT;if((TDRAG||SDRAG)&&idle>3000)hxU
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&hxUnstick())render()});
 /* any error: reset the half-done step and draw the page fresh; if even that fails, clear the old app copy and reload (data stays) */
 let HXERRN=0;addEventListener("error",e=>{if(/hxswap/.test(String(e.message)))return;HXERRN++;setTimeout(()=>{try{hxUnstick();STRIPED=false;render()}catch(x){hxHeal("render: "+String(x&&x.message))}},60);if(HXERRN>=8)hxHeal("many errors")});
-if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;const swGo=()=>{if(!had&&(document.getElementById("hxjoin")||!SESS)&&(window._swTry=(window._swTry||0)+1)<20){setTimeout(swGo,15000);return}navigator.serviceWorker.register("/sw.js").then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});};if(had)swGo();else setTimeout(swGo,12000);
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._rl&&ME){window._rl=1;flush();setTimeout(()=>location.reload(),300)}})}
 /* 26-s: while a sheet or the ☰ menu is open, the page behind stays still */
 (function(){const H=document.documentElement;const st=document.createElement("style");st.textContent="html.hxlock,html.hxlock body{overflow:hidden!important;overscroll-behavior:none}.sheet .f,#drw .pn{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}";document.head.appendChild(st);
