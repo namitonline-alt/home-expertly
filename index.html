@@ -3525,7 +3525,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.34-d";
+const APPV="2026.12.34-e";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
