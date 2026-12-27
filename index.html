@@ -484,6 +484,9 @@ html.glw :is(main,#ov,#drw) :is([style*="font-size:10px"],[style*="font-size:11p
 html.glw :is(main,#ov) .it .t>span,html.glw .nzst .it .t>span,html.glw main .foot{font-size:15px}
 html.glw nav button{font-size:13.5px}html.glw .fab .fl{font-size:14px}
 html.glw .fab button:not(.g){width:74px;height:74px;background:url(/glw/mic.webp) center 46%/auto 57px no-repeat,var(--wv),var(--k)!important;box-shadow:0 3px 10px rgba(50,15,25,.35),inset 0 0 0 3px var(--k),inset 0 0 0 4px rgba(255,255,255,.35)!important}html.glw .fab button:not(.g)>.ge{opacity:0}
+.gwh[data-t=morning]{background-image:url(/glw/hero-morning.jpg)}.gwh[data-t=evening]{background-image:url(/glw/hero-evening.jpg)}.gwh[data-t=night]{background-color:#2B2F38;background-image:url(/glw/hero-night.jpg)}
+html.glw .gwh[data-t=night] h1{max-width:52%}
+html.glw .gwh[data-t=night] :is(h1,p,button,.ge){color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
 </head>
 <body>
@@ -1243,7 +1246,10 @@ function grpOff(k){try{if(ownOff(k))return true;if(!inGrp())return false;if(k===
 /* 35: "Magazine" look. Front page pieces, 3D folder pictures and own line icons. Nothing here saves or changes data. */
 const GLW=()=>document.documentElement.classList.contains("glw"),GWP={meds:"meds",list:"shopping",today:"work",tasks:"menu",cal:"cal",astro:"astro",yoj:"rights",bills:"money",settings:"settings",place:"where",vnote:"voice",ward:"wardrobe",vac:"vacation",veh:"car",games:"games"};
 const gwPic=k=>k==="list"&&onOwn()?"wish":GWP[k],gwIc=k=>`<img class="gw3" src="/glw/${gwPic(k)}.webp" alt="">`;
-function gwTop(){const h=new Date().getHours(),g=h<12?X("सुप्रभात","Good morning"):h<17?X("नमस्ते","Good afternoon"):X("शुभ संध्या","Good evening"),hn=onOwn()?"":hzHomeName(),ed=isAdm()||tripGrp(),nm=pn(ME);return`<div class="gwh"><p>${new Date().toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}${hn?`<button class="hm" ${ed?'data-hzname="1"':""}>${esc(hn)}${ed?" ✎":""}</button>`:""}</p><h1${Math.max(...(g+", "+nm).split(" ").map(x=>x.length))>10?' class="l"':""}>${g}, ${esc(nm)}<button data-sheet="pedit" data-to="${ME}" aria-label="${X("नाम बदलें","Edit name")}">✎</button></h1></div>`}
+/* 38: four wishes, each with its own picture: morning from 4, afternoon from 12, evening from 5 PM, night from 9 PM */
+const gwDay=()=>{const h=new Date().getHours();return h<4||h>20?"night":h<12?"morning":h<17?"noon":"evening"};
+setInterval(()=>{const e=document.querySelector(".gwh");if(e&&GLW()&&e.dataset.t!==gwDay())e.outerHTML=gwTop()},30000);
+function gwTop(){const dt=gwDay(),g={morning:X("सुप्रभात","Good morning"),noon:X("नमस्ते","Good afternoon"),evening:X("शुभ संध्या","Good evening"),night:X("शुभ रात्रि","Good night")}[dt],hn=onOwn()?"":hzHomeName(),ed=isAdm()||tripGrp(),nm=pn(ME);return`<div class="gwh" data-t="${dt}"><p>${new Date().toLocaleDateString(DLOC(),{weekday:"long",day:"numeric",month:"long"})}${hn?`<button class="hm" ${ed?'data-hzname="1"':""}>${esc(hn)}${ed?" ✎":""}</button>`:""}</p><h1${Math.max(...(g+", "+nm).split(" ").map(x=>x.length))>10?' class="l"':""}>${g}, ${esc(nm)}<button data-sheet="pedit" data-to="${ME}" aria-label="${X("नाम बदलें","Edit name")}">✎</button></h1></div>`}
 /* the one thing that needs attention now; shown only when there is something */
 function gwNext(){const d=medsNow().filter(m=>m.who===ME),dn=myDoses().length,j=pendJobs().length,r=myRems().filter(x=>remOn(x,TODAY)).length,b=canMoney()&&isFam()?S.bills.filter(billDue).length:0,
  N=d.length||dn?["meds",X("दवाई का समय","Time for medicine"),d.length?d.map(m=>tx(m.name)).slice(0,2).join(", "):dn+" "+X("दवाई देख लीजिए","to check")]:r?["cal",X("आज का रिमाइंडर","Reminder for today"),r+" "+X("आज","today")]:j?["today",onOwn()?X("मेरे बाकी काम","My pending work"):X("काम","Jobs"),j+" "+X("बाकी","to do")]:b?["bills",X("घर का हिसाब","Home accounts"),b+" "+X("बिल देने हैं",b===1?"bill to pay":"bills to pay")]:null;
