@@ -431,8 +431,8 @@ html.glw .it:has(>[data-tdone]){flex-wrap:wrap;justify-content:flex-end;row-gap:
 html.glw body[style*="zoom"] .gwh h1{font-size:33px}
 html.glw .gwh h1:lang(hi){max-width:60%}
 
-/* colours: Transformative Teal (WGSN 2026) with a little Aqua Splash (Pantone 2027) on white. --k fills and lines, --tx words, --t1..4 folder backgrounds */
-html[data-th=mag]{--k:#0B5F62;--tx:#0F2E30;--tint:#E4F1F1;--ln:#D0DEDD;--ac:#A9DEE0;--t1:#CBE7E8;--t2:#F4E3C4;--t3:#D8E6D2;--t4:#DBE3EC}
+/* colours: wine (like the 2026 iPhone burgundy) on white. --k fills and lines, --tx words, --ac small accent, --t1..4 folder backgrounds */
+html[data-th=mag]{--k:#651D32;--tx:#33131C;--tint:#F8EEED;--ln:#E8D8D8;--ac:#F4D2C4;--t1:#F1D7D6;--t2:#F4E5CC;--t3:#DEE5D3;--t4:#DAE5EC}
 .gwb>.gwk .ph{background:var(--t1)}.gwb>.gwk:nth-child(4n+2) .ph{background:var(--t2)}.gwb>.gwk:nth-child(4n+3) .ph{background:var(--t4)}.gwb>.gwk:nth-child(4n) .ph{background:var(--t3)}
 #htiles2.gwb>.gwk:nth-child(6n+5) .ph{background:var(--t1)}#htiles2.gwb>.gwk:nth-child(6n+6) .ph{background:var(--t2)}#htiles2.gwb>.gwk:nth-child(6n+1) .ph{background:var(--t3)}#htiles2.gwb>.gwk:nth-child(6n+4) .ph{background:var(--t4)}#htiles2.gwb>.gwk:nth-child(6n+2) .ph{background:var(--t1)}#htiles2.gwb>.gwk:nth-child(6n+3) .ph{background:var(--t2)}
 html.glw .gwn small{color:var(--ac)}html.glw .gwn i{background:var(--ac);color:var(--tx)}
@@ -3639,7 +3639,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 if(SESS){pull();flush()}else loadMembers();
-const APPV="2026.12.35-b";
+const APPV="2026.12.35-w";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
