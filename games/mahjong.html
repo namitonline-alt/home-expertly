@@ -2,7 +2,12 @@
 <style>
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
 #lv{display:flex;align-items:center;gap:6px;height:46px;width:auto;padding:0 12px;border:1px solid var(--tx);font-size:16px;font-weight:600;margin-right:2px;white-space:nowrap}
-#df{margin:4px 12px 8px}#df button{font-size:17px;min-height:48px}.inf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 16px 10px;font-size:16px}.inf b{font-size:17px;white-space:nowrap}
+#md,#df{margin:4px 12px 0}#md button,#df button{font-size:16px;min-height:44px}#df{margin:6px 12px 8px}
+#sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px}#sc:empty{display:none}#sc div{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);padding:6px 12px;min-height:54px;color:var(--mut)}#sc span{flex:1;font-size:16px;font-weight:600;line-height:1.2}#sc small{display:block;font-size:14px;font-weight:400}#sc b{font-size:28px;font-weight:700}#sc .on{background:var(--t3);border:2px solid var(--g);color:#111;padding:5px 11px}
+.t.gd::after{content:"2";position:absolute;left:55%;top:5%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9ab,#d79a25 70%,#a86c0e);box-shadow:0 1px 2px #0007;color:#2a1700;font-weight:700;font-size:var(--f);display:grid;place-items:center;pointer-events:none}
+.t.gd i{transform:translate(-5%,5%)}
+@media(max-height:680px){header h1{font-size:25px}#md button,#df button{min-height:38px;font-size:15px}#df{margin-bottom:6px}#sc div{min-height:44px}.bar button{min-height:54px;padding:6px 2px}.inf{padding-bottom:6px}}
+.inf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 16px 10px;font-size:16px}.inf b{font-size:17px;white-space:nowrap}
 #tb{flex:1;isolation:isolate;position:relative;min-height:300px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#8a2f4a66,#2a0812cc),var(--wv),var(--k);box-shadow:inset 0 10px 18px -10px #0009,inset 0 -10px 18px -10px #0009}
 #wr{position:absolute;left:50%;top:50%}
 .t{position:absolute;background:url(g3/tile.webp) 0 0/100% 100%;cursor:pointer;padding:0;transition:transform .16s,opacity .3s;border-radius:0}
@@ -15,12 +20,12 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;paddi
 .t.hint{animation:hn .8s ease-in-out 4}.t.hint u{opacity:1;background:#f2b84b33;box-shadow:0 0 0 4px #f2b84b}@keyframes hn{50%{transform:translateY(-7%) scale(1.08)}}
 .t.no{animation:no .3s}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .t.gone{opacity:0;pointer-events:none}
-.bar{display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:#fff}.bar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;font-size:15px;font-weight:600;min-height:62px}.bar button:disabled{opacity:.35}
+.bar{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:#fff}.bar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;font-size:15px;font-weight:600;min-height:62px}.bar button:disabled{opacity:.35}
 .ov h3{margin:14px 0 0;font-size:17px;font-weight:600}.ov>div{max-height:92vh;overflow:auto}.lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 0}.lvs button{min-height:62px;border:1px solid var(--tx);font-size:22px;font-weight:600;position:relative}.lvs small{display:block;font-size:14px;font-weight:400}.lvs .dn{background:var(--t3)}.lvs .on{background:var(--k);color:#fff}
 @media(prefers-reduced-motion:reduce){.t,.t.hint,.t.no{animation:none;transition:none}}
 </style></head><body>
 <header><a href="/#games" id="bk"></a><h1>Mahjong Jodi</h1><button id="lv"></button><button id="snd"></button></header>
-<div class="seg" id="df"></div>
+<div class="seg" id="md"></div><div class="seg" id="df"></div><div id="sc"></div>
 <div class="inf"><span id="how"></span><b id="lf"></b></div>
 <div id="tb"><div id="wr"></div></div>
 <div class="bar"><button id="bHint"></button><button id="bUndo"></button><button id="bMix"></button><button id="bNew"></button></div>
@@ -44,7 +49,11 @@ const LV=[
 let P=G3.get("hz_mj3",{l:0,d:[]}),B=[],sel=-1,H=[],lock=false,TW=50,TH=64;
 if(!(P.l>=0&&P.l<LV.length))P.l=0;if(!Array.isArray(P.d))P.d=[];
 const DN=[T("Easy","Easy","आसान"),T("Medium","Medium","मीडियम"),T("Hard","Hard","हार्ड")],grp=l=>l/4|0;
-const save=()=>{P.b=B.map(t=>t.g?-1:t.s);P.h=H.map(h=>[h[0],h[1],h[2]]);G3.set("hz_mj3",P)};
+const WHO=()=>P.m===1?[T("You","Aap","आप"),T("Computer","Computer","कंप्यूटर")]:[T("Player 1","Player 1","प्लेयर 1"),T("Player 2","Player 2","प्लेयर 2")];
+const MN=[T("Alone","Akele","अकेले"),T("Computer","Computer","कंप्यूटर"),T("2 players","2 log","2 लोग")];
+if(![0,1,2].includes(P.m))P.m=0;if(!Array.isArray(P.g))P.g=[];P.t=P.t===1?1:0;
+const pts=w=>H.reduce((a,h)=>a+(h[3]===w?(P.g.includes(h[2])?2:1):0),0);let ct=0;
+const save=()=>{P.b=B.map(t=>t.g?-1:t.s);P.h=H.map(h=>[h[0],h[1],h[2],h[3]||0]);G3.set("hz_mj3",P)};
 const shape=l=>LV[l].flatMap((L,z)=>L.flatMap(([c,r,x0,y0])=>Array.from({length:c*r},(_,i)=>({x:x0+i%c,y:y0+(i/c|0),z,s:0,g:false}))));
 const ov=(a,b)=>Math.abs(a.x-b.x)<.99&&Math.abs(a.y-b.y)<.99;
 // free = nothing above it, and its left or right side is open
@@ -53,40 +62,50 @@ const live=()=>B.filter(t=>!t.g),mixA=a=>{for(let i=a.length-1;i>0;i--){const j=
 // pictures are given in the order pairs can be taken away, so a way to finish always exists
 function deal(ts,pics){for(let k=0;k<400;k++){let L=ts.slice();const O=[];while(L.length){const f=mixA(L.filter(t=>free(t,L)));if(f.length<2)break;O.push([f[0],f[1]]);L=L.filter(t=>t!==f[0]&&t!==f[1])}if(L.length)continue;const S=mixA(pics.slice());O.forEach((p,i)=>p[0].s=p[1].s=S[i]);return true}return false}
 function picks(n){let o=[];while(o.length<n)o=o.concat(mixA([...Array(NS).keys()]));return o.slice(0,n)}
+function gold(pk){const n={};pk.forEach(s=>n[s]=(n[s]||0)+1);const ks=mixA(Object.keys(n).map(Number)),g=[];let c=0;for(const k of ks){if(c>=pk.length/4)break;g.push(k);c+=n[k]}if((pk.length+c)%2===0){const x=ks.find(k=>!g.includes(k)&&n[k]%2);if(x!==undefined)g.push(x);else{const i=g.findIndex(k=>n[k]%2);if(i>=0)g.splice(i,1)}}return g}
+function allPairs(L){const f=L.filter(t=>free(t,L)),o=[];for(let i=0;i<f.length;i++)for(let j=0;j<i;j++)if(f[i].s===f[j].s)o.push([f[j],f[i]]);return o}
+const isG=t=>P.g.includes(t.s);
+// computer: easy takes any pair, medium often sees gold, hard also avoids opening gold for you
+function think(){const L=live(),A=mixA(allPairs(L));if(!A.length)return null;const g=grp(P.l),G=A.find(p=>isG(p[0]));if(g===0)return A[0];if(g===1)return G&&Math.random()<.6?G:A[0];if(G)return G;return A.slice(0,12).find(p=>!allPairs(L.filter(t=>t!==p[0]&&t!==p[1])).some(q=>isG(q[0])))||A[0]}
+function comp(){clearTimeout(ct);if(P.m!==1||P.t!==1||lock||!live().length)return;ct=setTimeout(()=>{if(document.querySelector(".ov")||document.hidden)return comp();const m=think();if(!m)return;m.forEach(t=>t.e.classList.add("sel"));FX.S.tap();ct=setTimeout(()=>{if(P.t===1)take(B.indexOf(m[0]),B.indexOf(m[1]))},900)},1000)}
 function pairs(){const L=live(),m={};for(const t of L.filter(t=>free(t,L))){if(m[t.s])return[m[t.s],t];m[t.s]=t}return null}
-function fresh(l){document.querySelectorAll(".ov").forEach(o=>o.remove());P.l=l;B=shape(l);H=[];sel=-1;lock=false;deal(B,picks(B.length/2));save();build()}
+function fresh(l){document.querySelectorAll(".ov").forEach(o=>o.remove());P.l=l;B=shape(l);H=[];sel=-1;lock=false;clearTimeout(ct);P.t=0;const pk=picks(B.length/2);deal(B,pk);P.g=P.m?gold(pk):[];save();build()}
 function resume(){const b=shape(P.l);if(!Array.isArray(P.b)||P.b.length!==b.length||!P.b.some(s=>s>=0))return fresh(P.l);B=b;B.forEach((t,i)=>{t.s=Math.max(0,P.b[i]);t.g=P.b[i]<0});H=Array.isArray(P.h)?P.h:[];build()}
-function build(){const xs=B.map(t=>t.x),ys=B.map(t=>t.y),w=Math.max(...xs)+1,h=Math.max(...ys)+1,bx=$("tb").getBoundingClientRect(),z=Math.max(...B.map(t=>t.z));
+function build(){document.body.classList.toggle("vs",P.m>0);$("sc").innerHTML=P.m?"<div></div><div></div>":"";const xs=B.map(t=>t.x),ys=B.map(t=>t.y),w=Math.max(...xs)+1,h=Math.max(...ys)+1,z=Math.max(...B.map(t=>t.z));$("tb").style.minHeight=Math.ceil((h+.12+z*.03)*1.298*Math.min(40,(innerWidth-20)/(w+.1))+22)+"px";const bx=$("tb").getBoundingClientRect(); // tiles never get smaller than 40 px; a short screen scrolls instead
  TW=Math.min((bx.width-20)/(w+.1),(bx.height-22)/((h+.12+z*.03)*1.298),84);TH=TW*1.298;const k=TW/182;
  $("wr").style.cssText=`width:${w*TW}px;height:${h*TH}px;margin:${-h*TH/2+z*2}px 0 0 ${-w*TW/2}px`;
- $("wr").innerHTML=B.map((t,i)=>`<button class="t${t.g?" gone":""}" data-i="${i}" style="--x:${t.s%7/6*100}%;--y:${(t.s/7|0)/5*100}%;left:${t.x*TW-17*k-t.z*11*k}px;top:${t.y*TH-15*k-t.z*13*k}px;width:${240*k}px;height:${300*k}px;z-index:${t.z*1000+Math.round(t.y*20)+Math.round(t.x*2)+1}"><i></i><u></u></button>`).join("");B.forEach((t,i)=>t.e=$("wr").children[i]);paint()}
+ $("wr").innerHTML=B.map((t,i)=>`<button class="t${t.g?" gone":""}" data-i="${i}" style="--x:${t.s%7/6*100}%;--y:${(t.s/7|0)/5*100}%;left:${t.x*TW-17*k-t.z*11*k}px;top:${t.y*TH-15*k-t.z*13*k}px;--f:${Math.max(9,44*k)}px;width:${240*k}px;height:${300*k}px;z-index:${t.z*1000+Math.round(t.y*20)+Math.round(t.x*2)+1}"><i></i><u></u></button>`).join("");B.forEach((t,i)=>t.e=$("wr").children[i]);paint()}
 function paint(){const L=live();B.forEach((t,i)=>{const f=!t.g&&free(t,L);t.f=f;t.e.className="t"+(t.g?" gone":f?"":" blk")+(i===sel?" sel":"");t.e.tabIndex=t.g?-1:0;t.e.setAttribute("aria-label",NM[t.s]+(f?"":", "+T("not free yet","abhi band","अभी बंद")))});
- $("lf").textContent=T(`${L.length/2} pairs left`,`${L.length/2} jodi baaki`,`${L.length/2} जोड़ी बाकी`);$("bUndo").disabled=!H.length;
+ $("lf").textContent=T(`${L.length/2} pairs left`,`${L.length/2} jodi baaki`,`${L.length/2} जोड़ी बाकी`);$("bUndo").disabled=!H.length||(P.m===1&&P.t===1);
+ B.forEach(t=>t.e.classList.toggle("gd",!t.g&&isG(t)));document.querySelectorAll("#md button").forEach((b,i)=>{b.className=i===P.m?"on":"";b.setAttribute("aria-pressed",i===P.m)});
+ const ai=P.m===1&&P.t===1;$("sc").innerHTML=P.m?WHO().map((n,w)=>`<div class="${w===P.t&&L.length?"on":""}"><span>${n}${w===P.t&&L.length?`<small>${P.m===1?(w?T("is looking...","dekh raha hai...","देख रहा है..."):T("Your turn","Aapki baari","आपकी बारी")):T("Your turn","Aapki baari","आपकी बारी")}</small>`:""}</span><b>${pts(w)}</b></div>`).join(""):"";
+ $("how").textContent=P.m?T("Gold tiles give 2 points","Sunehri tile ke 2 point","सुनहरी टाइल के 2 पॉइंट"):T("Tap two bright tiles that match","Do ek jaisi chamakti tiles dabao","दो एक जैसी चमकती टाइलें दबाएँ");$("bHint").disabled=$("bMix").disabled=ai;
  document.querySelectorAll("#df button").forEach((b,i)=>{b.className=i===grp(P.l)?"on":"";b.setAttribute("aria-pressed",i===grp(P.l))});
  $("lv").textContent=T("Level","Level","लेवल")+" "+(P.l+1);
- if(L.length&&!pairs()&&!document.querySelector(".ov"))setTimeout(()=>{if(live().length&&!pairs()&&!document.querySelector(".ov"))sheet(T("No open pair now","Abhi koi khuli jodi nahi","अभी कोई खुली जोड़ी नहीं"),T("Nothing is lost. Shuffle the tiles and carry on.","Kuch nahi bigda. Tiles milao aur khelte raho.","कुछ नहीं बिगड़ा। टाइलें मिलाएँ और खेलते रहें।"),[[T("Undo","Wapas","वापस"),undo],[T("Shuffle","Milao","मिलाएँ"),mix,1]])},350)}
+ if(L.length&&!pairs()&&!document.querySelector(".ov"))setTimeout(()=>{if(live().length&&!pairs()&&!document.querySelector(".ov"))sheet(T("No open pair now","Abhi koi khuli jodi nahi","अभी कोई खुली जोड़ी नहीं"),T("Nothing is lost. Shuffle the tiles and carry on.","Kuch nahi bigda. Tiles milao aur khelte raho.","कुछ नहीं बिगड़ा। टाइलें मिलाएँ और खेलते रहें।"),[[T("Undo","Wapas","वापस"),undo],[T("Shuffle","Milao","मिलाएँ"),mix,1]]).onclick=null},350);comp()}
 const NM="Lotus,Marigold,Blue flower,Hibiscus,Sunflower,Tulip,Clover,Leaf,Mango,Apple,Cherries,Grapes,Pear,Orange,Strawberry,Watermelon,Diya,Bell,Kite,Moon,Sun,Star,Heart,Butterfly,Umbrella,Key,Cup,Diamond,Peacock feather,Paisley,House,Book,Lantern,Bangles,Music,Boat,Rosette,Bamboo,Coins,Crown,Plant,Drop".split(",");
-function tap(i){const t=B[i];if(lock||t.g)return;if(!t.f){t.e.classList.remove("no");void t.e.offsetWidth;t.e.classList.add("no");FX.vib(15);const L=live(),up=L.some(b=>b.z===t.z+1&&ov(t,b));toast(up?T("A tile is sitting on top of this one. Take a bright tile.","Iske upar ek tile rakhi hai. Chamakti tile chuno.","इसके ऊपर एक टाइल रखी है। चमकती टाइल चुनें।"):T("This one is stuck between two tiles. Take a bright tile.","Yeh do tiles ke beech hai. Chamakti tile chuno.","यह दो टाइलों के बीच है। चमकती टाइल चुनें।"));return}
+function tap(i){const t=B[i];if(lock||t.g)return;if(P.m===1&&P.t===1){toast(T("One moment, it is the computer's turn","Ek minute, computer ki baari hai","एक मिनट, कंप्यूटर की बारी है"));return}if(!t.f){t.e.classList.remove("no");void t.e.offsetWidth;t.e.classList.add("no");FX.vib(15);const L=live(),up=L.some(b=>b.z===t.z+1&&ov(t,b));toast(up?T("A tile is sitting on top of this one. Take a bright tile.","Iske upar ek tile rakhi hai. Chamakti tile chuno.","इसके ऊपर एक टाइल रखी है। चमकती टाइल चुनें।"):T("This one is stuck between two tiles. Take a bright tile.","Yeh do tiles ke beech hai. Chamakti tile chuno.","यह दो टाइलों के बीच है। चमकती टाइल चुनें।"));return}
  FX.S.tap();if(sel<0||sel===i){sel=sel===i?-1:i;return paint()}
  const a=B[sel];if(a.s!==t.s){sel=i;return paint()}
- const ia=sel;sel=-1;fly(a,t);a.g=t.g=true;H.push([ia,i,a.s]);FX.S.good();FX.vib(20);save();paint();if(!live().length)win()}
+ take(sel,i)}
+function take(ia,i){const a=B[ia],t=B[i];if(a.g||t.g)return;sel=-1;fly(a,t);a.g=t.g=true;H.push([ia,i,a.s,P.t]);if(P.m)P.t=1-P.t;FX.S.good();FX.vib(20);save();paint();if(!live().length)win()}
 // the two tiles slide together, then fade
 function fly(a,b){if(G3.still)return;[[a,b],[b,a]].forEach(([p,q],n)=>{const c=p.e.cloneNode(true),l=parseFloat(p.e.style.left),t=parseFloat(p.e.style.top),mx=(l+parseFloat(q.e.style.left))/2+(n?1:-1)*TW*.5*(l<parseFloat(q.e.style.left)||(l===parseFloat(q.e.style.left)&&!n)?(n?-1:1):(n?1:-1)),my=(t+parseFloat(q.e.style.top))/2;c.className="t";c.style.zIndex=9000+n;c.style.pointerEvents="none";c.removeAttribute("data-i");$("wr").appendChild(c);
   const an=c.animate([{transform:"none",opacity:1},{transform:`translate(${mx-l}px,${my-t}px) scale(1.12)`,opacity:1,offset:.6},{transform:`translate(${mx-l}px,${my-t-TH*.3}px) scale(.7)`,opacity:0}],{duration:520,easing:"cubic-bezier(.3,.7,.3,1)"});an.onfinish=()=>c.remove();setTimeout(()=>c.remove(),800)})}
-function undo(){const h=H.pop();if(!h)return;[h[0],h[1]].forEach(i=>{B[i].g=false;B[i].s=h[2];pic(B[i])});sel=-1;FX.S.tap();save();paint()}
+function undo(){let h=H.pop();if(!h)return;for(;;){[h[0],h[1]].forEach(i=>{B[i].g=false;B[i].s=h[2];pic(B[i])});P.t=P.m?h[3]||0:0;if(P.m===1&&P.t===1&&H.length)h=H.pop();else break}sel=-1;FX.S.tap();save();paint()}
 const pic=t=>{t.e.style.setProperty("--x",t.s%7/6*100+"%");t.e.style.setProperty("--y",(t.s/7|0)/5*100+"%")};
 function mix(){const L=live();if(!L.length)return;const c={};L.forEach(t=>c[t.s]=(c[t.s]||0)+1);const ps=Object.entries(c).flatMap(([s,n])=>Array(n/2).fill(+s));sel=-1;
  if(!deal(L,ps)){ // the last tiles are stacked so that no order works: start this level again
   sheet(T("These last tiles cannot be opened","Yeh aakhri tiles khul nahi saktin","ये आखिरी टाइलें खुल नहीं सकतीं"),T("Go back a few steps, or start this level again.","Thoda wapas jao, ya yeh level phir se shuru karo.","थोड़ा वापस जाएँ, या यह लेवल फिर से शुरू करें।"),[[T("Undo","Wapas","वापस"),undo],[T("Start again","Phir se","फिर से"),()=>fresh(P.l),1]]);return}
  L.forEach(pic);FX.S.pow();save();paint()}
-function win(){lock=true;if(!P.d.includes(P.l))P.d.push(P.l);save();setTimeout(()=>{FX.S.win();FX.confetti(90);const n=(P.l+1)%LV.length;sheet(T(`Level ${P.l+1} done, well played!`,`Level ${P.l+1} poora, bahut badhiya!`,`लेवल ${P.l+1} पूरा, बहुत बढ़िया!`),T("All pairs found.","Saari jodi mil gayi.","सारी जोड़ियाँ मिल गईं।"),[[T("Play again","Phir se","फिर से"),()=>fresh(P.l)],[T(`Level ${n+1}`,`Level ${n+1}`,`लेवल ${n+1}`),()=>fresh(n),1]]).onclick=null},500)}
+function win(){lock=true;if(!P.d.includes(P.l))P.d.push(P.l);save();setTimeout(()=>{FX.S.win();FX.confetti(90);const n=(P.l+1)%LV.length,a=pts(0),b=pts(1),N=WHO(),w=a>b?0:1;sheet(P.m?(a===b?T("Equal, both played well!","Barabar, dono bahut badhiya!","बराबर, दोनों बहुत बढ़िया!"):P.m===1?(w?T("So close! Computer won this time","Bas thoda sa! Is baar computer jeeta","बस थोड़ा सा! इस बार कंप्यूटर जीता"):T("You won, well played!","Aap jeet gaye, bahut badhiya!","आप जीत गए, बहुत बढ़िया!")):T(`${N[w]} won, well played both!`,`${N[w]} jeeta, dono bahut badhiya!`,`${N[w]} जीता, दोनों बहुत बढ़िया!`)):T(`Level ${P.l+1} done, well played!`,`Level ${P.l+1} poora, bahut badhiya!`,`लेवल ${P.l+1} पूरा, बहुत बढ़िया!`),P.m?`${N[0]} ${a}, ${N[1]} ${b}`:T("All pairs found.","Saari jodi mil gayi.","सारी जोड़ियाँ मिल गईं।"),[[T("Play again","Phir se","फिर से"),()=>fresh(P.l)],[T(`Level ${n+1}`,`Level ${n+1}`,`लेवल ${n+1}`),()=>fresh(n),1]]).onclick=null},500)}
 function levels(){const o=sheet(T("Choose a level","Level chuno","लेवल चुनें"),"",[]),d=document.createElement("div");d.innerHTML=DN.map((n,g)=>`<h3>${n}</h3><div class="lvs">${[0,1,2,3].map(k=>{const i=g*4+k;return`<button data-l="${i}" class="${i===P.l?"on":P.d.includes(i)?"dn":""}">${i+1}<small>${P.d.includes(i)?"✓ ":""}${shape(i).length} ${T("tiles","tiles","टाइल")}</small></button>`}).join("")}</div>`).join("");d.onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;if(+b.dataset.l===P.l&&H.length){o.remove();return}fresh(+b.dataset.l)};o.firstElementChild.appendChild(d)}
 // Easy, Medium, Hard: opens the first level of that group not finished yet
 function hard(g){if(g===grp(P.l))return;const q=[0,1,2,3].map(k=>g*4+k),n=q.find(i=>!P.d.includes(i)),f=()=>fresh(n===undefined?q[0]:n);if(H.length&&live().length)sheet(T(`Start ${DN[g]}?`,`${DN[g]} shuru karein?`,`${DN[g]} शुरू करें?`),T("This game will close.","Yeh game band ho jayega.","यह गेम बंद हो जाएगा।"),[[T("No","Nahi","नहीं")],[T("Start","Start","स्टार्ट"),f,1]]);else f()}
+$("md").innerHTML=MN.map((n,i)=>`<button data-m="${i}">${n}</button>`).join("");$("md").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||+b.dataset.m===P.m)return;const m=+b.dataset.m,f=()=>{P.m=m;fresh(P.l)};if(H.length&&live().length)sheet(T(`Start ${MN[m]}?`,`${MN[m]} shuru karein?`,`${MN[m]} शुरू करें?`),T("This game will close.","Yeh game band ho jayega.","यह गेम बंद हो जाएगा।"),[[T("No","Nahi","नहीं")],[T("Start","Start","स्टार्ट"),f,1]]);else f()};
 $("df").innerHTML=DN.map((n,g)=>`<button data-g="${g}">${n}</button>`).join("");$("df").onclick=e=>{const b=e.target.closest("[data-g]");if(b)hard(+b.dataset.g)};
 $("wr").onclick=e=>{const b=e.target.closest("[data-i]");if(b)tap(+b.dataset.i)};
 $("bk").innerHTML=I("back");$("bk").setAttribute("aria-label",T("Back to games","Games par wapas","गेम्स पर वापस"));G3.sndBtn($("snd"));$("lv").onclick=levels;
-$("how").textContent=T("Tap two bright tiles that match","Do ek jaisi chamakti tiles dabao","दो एक जैसी चमकती टाइलें दबाएँ");
 [["bHint","hint",T("Hint","Madad","मदद")],["bUndo","undo",T("Undo","Wapas","वापस")],["bMix","mix",T("Shuffle","Milao","मिलाएँ")],["bNew","again",T("New game","Naya game","नया गेम")]].forEach(([i,k,t])=>$(i).innerHTML=I(k)+"<span>"+t+"</span>");
 $("bHint").onclick=()=>{const m=pairs();if(!m)return;sel=-1;paint();m.forEach(t=>t.e.classList.add("hint"))};
 $("bUndo").onclick=undo;$("bMix").onclick=mix;$("bNew").onclick=()=>H.length&&live().length?sheet(T("Start this level again?","Yeh level phir se shuru karein?","यह लेवल फिर से शुरू करें?"),"",[[T("No","Nahi","नहीं")],[T("New game","Naya game","नया गेम"),()=>fresh(P.l),1]]):fresh(P.l);
