@@ -1,8 +1,10 @@
 // hx-remind: runs every minute (pg_cron + pg_net). Sends the push for calendar reminders (notes kind "rem")
 // and Home 2 office reminders (cfg kind "orem") whose date + time has come, once per day.
+// Also, once a day each: medicines not taken yet (four fixed times) and vehicle dates two days ahead (9 in the morning).
 // Home 1 reminders go only to the person they are for (or everyone in that home when "all").
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { MEDT, medDue, vehDue, type Msg } from "./due.ts";
 
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
 const waLink = (ph: string, msg: string) => { let d = String(ph || "").replace(/\D/g, ""); if (d.length === 10) d = "91" + d; return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg || ""); };
@@ -37,6 +39,20 @@ Deno.serve(async (req) => {
         catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await sb.rpc("hx_sub_drop", { p_endpoint: s.sub && s.sub.endpoint }); }
       }));
       await sb.from("hx_docs").update({ data: { ...x, sent: today, sentAt: now, sentN: n }, updated_at: new Date().toISOString() }).eq("household_id", d.household_id).eq("col", d.col).eq("id", d.id);
+    }
+    // one run only: the row in hx_secrets is written first, so a second run on the same day finds it and stops
+    const claim = async (k: string) => { const { error } = await sb.from("hx_secrets").insert({ k: "run_" + k, v: today }); if (!error) return true; const { data } = await sb.from("hx_secrets").update({ v: today }).eq("k", "run_" + k).neq("v", today).select("k"); return !!(data && data.length); };
+    const all = async (col: string, like = "") => { const out: any[] = []; for (let i = 0; ; i += 1000) { let q = sb.from("hx_docs").select("household_id,id,data").eq("deleted", false).eq("col", col).order("household_id").order("id").range(i, i + 999); if (like) q = q.like("id", like); const { data, error } = await q; if (error) throw error; out.push(...(data || [])); if (!data || data.length < 1000) return out; } };
+    const win = (t: string) => t <= now && (back > now || t >= back), msgs: Msg[] = [];
+    for (const z of Object.keys(MEDT)) if (win(MEDT[z]) && await claim("med_" + z)) msgs.push(...medDue(await all("meds"), await all("prefs", "mnoti_%"), z, today));
+    if (win("09:00") && await claim("veh")) msgs.push(...vehDue(await all("vehicles"), today));
+    for (const m of msgs) {
+      const { data: subs } = await sb.from("hx_push_subs").select("sub").eq("household_id", m.hid).eq("member_id", m.to);
+      const payload = JSON.stringify({ title: "HomeZy", body: m.body, url: m.url, tag: m.tag });
+      await Promise.all((subs || []).map(async (s: any) => {
+        try { await webpush.sendNotification(s.sub, payload, { TTL: 3600, urgency: "high" }); sent++; }
+        catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await sb.rpc("hx_sub_drop", { p_endpoint: s.sub && s.sub.endpoint }); }
+      }));
     }
     return json({ ok: true, sent });
   } catch (e) { return json({ error: String(e) }, 500); }
