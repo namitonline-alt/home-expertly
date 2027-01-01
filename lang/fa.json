@@ -1084,5 +1084,12 @@
 "🌫️ Pollution (PUC) valid till": "🌫️ گواهی آلایندگی (PUC) معتبر تا",
 "📅 EMI date every month (leave empty if none)": "📅 تاریخ قسط هر ماه (اگر ندارید خالی بگذارید)",
 "📷 Photo of the vehicle only (no RC or papers)": "📷 فقط عکس وسیله نقلیه (نه کارت یا مدارک)",
-"🔧 Next service": "🔧 سرویس بعدی"
+"🔧 Next service": "🔧 سرویس بعدی",
+"Care that stays, always.": "مهربانی‌ای که همیشه می‌ماند.",
+"Open in {b}": "باز کردن در {b}",
+"This small window cannot keep the icon. Open HomeZy in {b}. If nothing happens, open {b} yourself and write myhomezy.vercel.app": "این پنجره کوچک نمی‌تواند آیکون را نگه دارد. HomeZy را در {b} باز کنید. اگر اتفاقی نیفتاد، خودتان {b} را باز کنید و بنویسید myhomezy.vercel.app",
+"Keep HomeZy on your computer as an icon?": "HomeZy را به صورت آیکون در کامپیوتر نگه می‌دارید؟",
+"Press File at the very top, then Add to Dock, then Add.": "بالای صفحه «File» را بزنید، بعد «Add to Dock»، بعد «Add».",
+"Press the three dots at the top, then Cast, save and share, then Install page as app.": "سه نقطه بالا را بزنید، بعد «Cast, save and share»، بعد «Install page as app».",
+"HomeZy is now among the apps of your computer.": "HomeZy اکنون میان برنامه‌های کامپیوتر شماست."
 }

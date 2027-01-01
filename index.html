@@ -695,14 +695,14 @@ html.glw body:not(#_#_#_#_#_) .gwh .gnm{position:relative;display:inline-block;m
 html.glw body:not(#_#_#_#_#_) .gwh[data-t=night] h1{color:#fff!important;-webkit-text-fill-color:#fff!important}html.glw body:not(#_#_#_#_#_) .gwh[data-t=night] .gnm{color:#B4EBCD!important;-webkit-text-fill-color:#B4EBCD!important}
 /* two white twinkling stars that stand on the last letter of any name */
 /* 40-m: the small card on top of Home: lilies on soft wine (chosen 1 Jan 2027). The big photo stays in gwBig(). */
-.gwcd{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;min-height:150px;margin:0 0 12px;padding:9px 12px 9px 40%;border-radius:20px;overflow:hidden;background:#93505F;box-shadow:0 8px 20px rgba(125,58,76,.24);isolation:isolate}
+.gwcd{direction:ltr;container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;min-height:150px;margin:0 0 12px;padding:9px 12px 9px 40%;border-radius:20px;overflow:hidden;background:#93505F;box-shadow:0 8px 20px rgba(125,58,76,.24);isolation:isolate}
 .gwcd::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/glx/room.jpg) left 45%/auto 132% no-repeat;filter:brightness(1.6) contrast(.86);-webkit-mask-image:linear-gradient(90deg,#000 52%,transparent 84%);mask-image:linear-gradient(90deg,#000 52%,transparent 84%)}
 .gwcd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(168,102,117,0) 34%,rgba(168,102,117,.42) 52%,rgba(155,87,103,.84) 69%,#9D5969 88%)}
 html.glw body:not(#_#_#_#_#_) .gwcd :is(h1,p,span){color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.glw body:not(#_#_#_#_#_) .gwcd h1{display:flex;align-items:center;justify-content:flex-end;gap:6px;max-width:100%;margin:0;font-size:min(39px,19.4cqw);line-height:1.05;font-weight:600!important;-webkit-text-stroke:0}
 html.glw body:not(#_#_#_#_#_) .gwcd h1.m{font-size:min(33px,16.4cqw)}html.glw body:not(#_#_#_#_#_) .gwcd h1.l{font-size:min(21px,10.5cqw)}html.glw body:not(#_#_#_#_#_) .gwcd .gwt{font-size:inherit!important;font-weight:inherit!important;-webkit-text-stroke:0!important}
 .gwcd .gnc{min-width:0;overflow-wrap:break-word;padding-right:14px;text-shadow:0 1px 5px rgba(70,25,38,.3)}
-.gwcd p{margin:3px 0 0;font-size:min(15px,8.4cqw);font-weight:700}
+.gwcd p{unicode-bidi:plaintext;margin:3px 0 0;font-size:min(15px,8.4cqw);font-weight:700}
 .gwcd .gwg{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:2px 0 0;font-size:min(13.5px,7.4cqw);letter-spacing:.12em;text-transform:uppercase;line-height:1.25}html.glw body:not(#_#_#_#_#_) .gwcd .gwg span{color:#FFE9DC!important;-webkit-text-fill-color:#FFE9DC!important;min-width:0;overflow-wrap:break-word}
 html.glw body:not(#_#_#_#_#_) .gwcd button{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:50%!important;background:rgba(255,255,255,.94)!important;box-shadow:0 2px 6px rgba(60,20,32,.3)!important;cursor:pointer;font-size:16px;letter-spacing:0}html.glw body:not(#_#_#_#_#_) .gwcd button::after{content:"";position:absolute;inset:-8px}html.glw body:not(#_#_#_#_#_) .gwcd button img{width:16px!important;height:16px!important}
 .gwcd .gns i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.5 -1.5 27 27'%3E%3Cpath d='M12 0c.9 7.800 4.200 11.100 12 12-7.800.9-11.100 4.200-12 12-.9-7.800-4.200-11.100-12-12C7.800 11.100 11.100 7.800 12 0z' fill='%23fff'/%3E%3C/svg%3E");width:20px;height:20px;left:-.06em;bottom:.66em}.gwcd .gns i+i{width:13px;height:13px;left:-.1em;bottom:.12em;animation-name:gnst2}
@@ -736,10 +736,10 @@ window.addEventListener("error",e=>{try{if(/hxswap/.test(String(e.message)))retu
 /* the language chosen in another app's window comes along to the real browser */
 try{const u=new URL(location.href),h=u.searchParams.get("hl");if(h&&/^[a-z]{2}$/.test(h)){if(!localStorage.getItem("hx3_lang"))localStorage.setItem("hx3_lang",h);u.searchParams.delete("hl");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}
 let L=(()=>{const _l=(()=>{const d=(()=>{const n=(navigator.languages&&navigator.languages[0])||navigator.language||"hi";return"en"})();try{return localStorage.getItem("hx3_lang")||d}catch(e){return d}})();return _l==="gz"?"hn":_l})();
-const LAVAIL=["hi","en","hn","es","fr","pt","id","sw","zh","ar","ne","mr","pa","gu","bn","ta","te","kn","ml","ur","or","de","it","ru","tr","vi","ja","ko","he"];
-const LANGS=[["hi","Hindi","hi-IN"],["en","English","en-IN"],["hn","Hinglish","hi-IN"],["gz","Gen Z 😎","hi-IN"],["pa","Punjabi","pa-IN"],["gu","Gujarati","gu-IN"],["mr","Marathi","mr-IN"],["bn","Bengali","bn-IN"],["ta","Tamil","ta-IN"],["te","Telugu","te-IN"],["kn","Kannada","kn-IN"],["ml","Malayalam","ml-IN"],["ur","Urdu","ur-IN"],["or","Odia","or-IN"],["ne","Nepali","ne-NP"],["ar","Arabic","ar-AE"],["es","Spanish","es-ES"],["fr","French","fr-FR"],["pt","Portuguese","pt-BR"],["id","Indonesian","id-ID"],["sw","Swahili","sw-KE"],["zh","Chinese","zh-CN"],["de","German","de-DE"],["it","Italian","it-IT"],["ru","Russian","ru-RU"],["tr","Turkish","tr-TR"],["vi","Vietnamese","vi-VN"],["ja","Japanese","ja-JP"],["ko","Korean","ko-KR"],["he","Hebrew","he-IL"]];
+const LAVAIL=["hi","en","hn","es","fr","pt","id","sw","zh","ar","ne","mr","pa","gu","bn","ta","te","kn","ml","ur","or","de","it","ru","tr","vi","ja","ko","he","fa","th"];
+const LANGS=[["hi","Hindi","hi-IN"],["en","English","en-IN"],["hn","Hinglish","hi-IN"],["gz","Gen Z 😎","hi-IN"],["pa","Punjabi","pa-IN"],["gu","Gujarati","gu-IN"],["mr","Marathi","mr-IN"],["bn","Bengali","bn-IN"],["ta","Tamil","ta-IN"],["te","Telugu","te-IN"],["kn","Kannada","kn-IN"],["ml","Malayalam","ml-IN"],["ur","Urdu","ur-IN"],["or","Odia","or-IN"],["ne","Nepali","ne-NP"],["ar","Arabic","ar-AE"],["es","Spanish","es-ES"],["fr","French","fr-FR"],["pt","Portuguese","pt-BR"],["id","Indonesian","id-ID"],["sw","Swahili","sw-KE"],["zh","Chinese","zh-CN"],["de","German","de-DE"],["it","Italian","it-IT"],["ru","Russian","ru-RU"],["tr","Turkish","tr-TR"],["vi","Vietnamese","vi-VN"],["ja","Japanese","ja-JP"],["ko","Korean","ko-KR"],["he","Hebrew","he-IL"],["fa","Persian","fa-IR"],["th","Thai","th-TH"]];
 /* the list people choose from: Hindi, English, Hinglish, then languages of other countries. The others stay for whoever already uses one. */
-const LSHOW=["hi","en","hn","zh","es","fr","ar","ur","pt","id","de","it","ru","tr","vi","ja","ko","he"];
+const LSHOW=["hi","en","hn","zh","es","fr","ar","ur","pt","id","de","it","ru","tr","vi","ja","ko","he","fa","th"];
 if(!LANGS.some(x=>x[0]===L)||!LAVAIL.includes(L))L="en";
 const HIB=()=>L==="hi"||L==="mr"||L==="ne";
 const LOC=()=>(LANGS.find(x=>x[0]===L)||LANGS[0])[2];const DLOC=()=>L==="hn"||L==="gz"?"en-IN":LOC();
@@ -4911,7 +4911,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 outBack();if(SESS){pull();flush();setTimeout(pendGo,4000)}else loadMembers();
-var APPV="2027.01.40-n";
+var APPV="2027.01.40-o";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
