@@ -31,7 +31,6 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.25}
 .mock{margin-top:auto;background:var(--bg);border:1.5px dashed #9FC9C5;border-radius:18px;padding:12px}
 .mock .lbl{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em;margin-bottom:8px}
 .mb{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:#fff;border-radius:14px;padding:11px 10px;font-weight:800;font-size:15.5px;margin:6px 0;text-align:center}
-[data-l],[data-t],[data-d],a.mb{cursor:pointer}
 .mb.g{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
 .mb.r{background:#fff;color:var(--sos);border:2px solid var(--sos)}
 .mb.sos{background:var(--sos)}
@@ -83,9 +82,7 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.25}
  <p class="note" id="note"></p>
 </div>
 <script>
-/* the language is the one chosen in the app; no question here (the old question was a tap on a plain div, which an iPhone can ignore) */
-let L=(()=>{try{return localStorage.getItem("hxtut_lang")||(/^hi$/.test(localStorage.getItem("hx3_lang")||"")?"hi":"en")}catch(e){return"en"}})();
-if(!window.speechSynthesis)try{Object.defineProperty(window,"speechSynthesis",{value:{cancel(){},speak(){},getVoices(){return[]}},configurable:true})}catch(e){}
+let L=(()=>{try{return localStorage.getItem("hxtut_lang")||"en"}catch(e){return"en"}})(),ASK=(()=>{try{return!localStorage.getItem("hxtut_lang")}catch(e){return false}})();
 const X=(e,h)=>L==="hi"?h:e;
 const A=["#1B7F7A","#C98A55","#6A5ACD","#D96A6A"];
 const av=(l,i)=>`<span class="av" style="background:${A[i%4]}">${l}</span>`;
