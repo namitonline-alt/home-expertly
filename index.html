@@ -894,7 +894,7 @@ let FIXSYNC=0;async function pull(){if(hxStale()){hxFollow();return}if(!SESS||!n
  try{if(ls.get("fullsync","")!=="v4"||RESYNC){SINCE="1970-01-01T00:00:00Z"}else if(!FIXSYNC&&ME&&!S.people.some(p=>p.id===ME)){FIXSYNC=1;SINCE="1970-01-01T00:00:00Z"}const full=String(SINCE||"").startsWith("1970");const res=await rpc("hx_pull",{p_token:SESS.token,p_since:SINCE},full?90000:30000);let ch=0;
  if(full){const keep=new Set(OUT.map(o=>o.c+":"+o.id));for(const c of COLS)if(S[c])S[c]=S[c].filter(x=>keep.has(c+":"+x.id));ls.set("fullsync","v4");ch=1}
  for(const d of res.docs||[]){if(!S[d.col])continue;if(OUT.some(o=>o.c===d.col&&o.id===d.id))continue;S[d.col]=S[d.col].filter(x=>x.id!==d.id);if(!d.deleted&&!(d.col==="chat"&&d.data&&d.data.loc&&!d.data.sos&&(d.data.ts||0)<Date.now()-864e5))S[d.col].push({...d.data,id:d.id});ch++}
- SINCE=res.now;ls.set("since",SINCE);{const me=S.people.find(p=>p.id===ME),sig=me?JSON.stringify([...HID(),...(canMoney()?[]:["-money"])].sort()):null;if(sig!==null){const old=ls.get("hidsig",null);if(old!==sig){ls.set("hidsig",sig);if(old!==null&&!full){SINCE="1970-01-01T00:00:00Z";ls.set("since",SINCE);setTimeout(pull,400)}}}}if(RESYNC)try{localStorage.removeItem("hx3_homes_resync")}catch(e){}persist();setTimeout(filePrefetch,3000);if(ch)render()}catch(e){if(/session/i.test(e.message))sessGone()}}
+ SINCE=res.now;ls.set("since",SINCE);{const me=S.people.find(p=>p.id===ME),sig=me?JSON.stringify([...HID(),...(canMoney()?[]:["-money"])].sort()):null;if(sig!==null){const old=ls.get("hidsig",null);if(old!==sig){ls.set("hidsig",sig);if(old!==null&&!full){SINCE="1970-01-01T00:00:00Z";ls.set("since",SINCE);setTimeout(pull,400)}}}}if(RESYNC)try{localStorage.removeItem("hx3_homes_resync")}catch(e){}try{spinMove()}catch(e){}persist();setTimeout(filePrefetch,3000);if(ch)render()}catch(e){if(/session/i.test(e.message))sessGone()}}
 function sessGone(){const a=ACC(),c=HCODE;if(!a||!a.t||!navigator.onLine){logout();return}Promise.all([rpc("hx_acc_homes",{p_acc:a.t}),rpc("hx_acc_gone",{p_acc:a.t}).catch(()=>null)]).then(([r,g])=>{const L=r&&r.homes;if(!L||L.some(h=>h.code===c)){logout();return}accSave(0,L);try{if(g&&(g.gone||[]).some(x=>x.code===c)){const m=HMETA();delete m[c];localStorage.setItem("hx3_homes",JSON.stringify(m));localStorage.removeItem("hxh_"+c)}}catch(e){}const h=L.find(x=>x.personal)||L[0];if(!h){logout();return}toast(X("यह ग्रुप अब आपके लिए खुला नहीं है","This group is no longer open for you"));accGo(h.code)}).catch(e=>{if(/account session/i.test((e&&e.message)||""))rcOutCheck().then(k=>{if(!k)logout()});else logout()})}
 function logout(){if(SESS)rpc("hx_logout",{p_token:SESS.token}).catch(()=>{});SESS=null;HOME=null;ls.set("home",null);ME=null;PICK=null;PINBUF="";ls.set("sess",null);for(const c of COLS)S[c]=[];SINCE="1970-01-01T00:00:00Z";ls.set("since",SINCE);OUT=[];saveOut();persist();loadMembers();render()}
 let HOME=ls.get("home",null);let DEVU=ls.get("devuser",null),UNBIND=false,UNB_ASK=false;
@@ -1958,7 +1958,11 @@ function gzVoice(t){const n=t.toLowerCase();const w=EW.find(x=>n.includes(x[0].t
 /* ---- Spin the wheel ---- */
 const SPC=[["#E3A3AC","#111"],["#FBF1E1","#111"],["#A9CDB3","#111"],["#F5DA9F","#111"],["#A6C8E0","#111"],["#FFFEFC","#111"],["#F4C3A5","#111"],["#C9BEE0","#111"]];
 function spinDefaults(){return[{id:"w1",i:"🎡",n:X("मेरा पहिया","My wheel"),o:[],dup:1}]}
-function spinData(){let d=ls.get("spin3_"+ME,null);if(!d){d={lists:spinDefaults(),cur:"food"};ls.set("spin3_"+ME,d)}return d}
+/* 39-m: each wheel is a private note (kind "uf", at "spin", priv: the server gives it only to its maker), so it comes back on a new phone. The old copy on the phone (spin3_) is left as it is. */
+const spinDocs=()=>S.notes.filter(n=>n.kind==="uf"&&n.at==="spin"&&n.w&&!n.deleted&&n.by===ME).sort((a,b)=>(a.ts0||0)-(b.ts0||0)||(a.id<b.id?-1:1)),spinSig=l=>JSON.stringify([l.i||"",l.n,l.o||[],l.x||[],l.dup||0]);
+function spinPut(l,t0){const o={id:l.id,kind:"uf",at:"spin",text:"🎡 "+l.n,w:{i:l.i||"🎡",n:l.n,o:l.o||[],x:l.x||[],dup:l.dup||0},by:ME,for:ME,priv:true,ts:Date.now(),ts0:t0||Date.now(),seen:[]},i=S.notes.findIndex(x=>x.id===o.id);if(i<0)S.notes.push(o);else S.notes[i]=o;push({c:"notes",id:o.id,o})}
+function spinMove(){if(!SESS||!ME||ls.get("spinacc_"+ME,0))return;const d=ls.get("spin3_"+ME,null);ls.set("spinacc_"+ME,1);if(!d||!Array.isArray(d.lists))return;const t=Date.now(),have=new Set(spinDocs().map(n=>spinSig(n.w)));let n=0;d.lists.forEach((l,i)=>{if(!l||!Array.isArray(l.o)||!l.o.length&&!(l.x||[]).length||have.has(spinSig(l)))return;const id="sp_"+uid()+i;spinPut({...l,id},t+i);if(l.id===d.cur)ls.set("spincur_"+ME,id);n++});if(n)persist()}
+function spinData(){spinMove();const L=spinDocs().map(n=>({id:n.id,...JSON.parse(JSON.stringify(n.w))}));return{lists:L.length?L:spinDefaults(),cur:ls.get("spincur_"+ME,"")}}
 let SPIN={rot:0,res:null,busy:false};
 const spinSl=o=>{const n=o.length,u=new Set(o.map(x=>String(x).toLowerCase())).size;if(n<2||n>4||u<n)return o;return[...o,o[0],...o.slice(1,n-1).reverse(),...(n>1?[o[n-1]]:[])].slice(0,2*n)};
 function wheelSVG(o){o=spinSl(o);const n=o.length||1,R=160,seg=360/n,P=(a,r)=>[160+r*Math.sin(a*Math.PI/180),160-r*Math.cos(a*Math.PI/180)],C=i=>SPC[i===n-1&&n>1&&i%SPC.length===0?3:i%SPC.length];
@@ -1989,7 +1993,7 @@ function doSpin(){const d=spinData(),l=d.lists.find(x=>x.id===d.cur)||d.lists[0]
  SPIN={rot:target,res:i,busy:true};document.documentElement.dataset.spbusy="1";const w=document.getElementById("wheel");if(w)w.style.transform=`rotate(${target}deg)`;const wh=document.getElementById("spwh");if(wh){wh.classList.remove("go");void wh.offsetWidth;wh.classList.add("go")}const pr=document.getElementById("spres");if(pr)pr.innerHTML=`<div class="lead" style="font-size:18px;margin-top:18px">${X("घूम रहा है…","Spinning…")}</div>`;
  try{navigator.vibrate&&navigator.vibrate([20,60,20,60,20])}catch(e){}
  setTimeout(()=>{SPIN.busy=false;delete document.documentElement.dataset.spbusy;try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}if(VIEW==="spin"){const pr=document.getElementById("spres");if(pr){pr.innerHTML=spinRes(l);try{const q=pr.getBoundingClientRect();if(q.bottom>innerHeight-90)scrollBy({top:q.bottom-innerHeight+110,behavior:"smooth"})}catch(e){}}}speak(X("पहिये ने चुना: ","The wheel picked: ")+SL[i])},4300)}
-function spinSet(f){const d=spinData();f(d,d.lists.find(x=>x.id===d.cur)||d.lists[0]);ls.set("spin3_"+ME,d);render()}
+function spinSet(f){const d=spinData(),L0=new Map(spinDocs().map(n=>[n.id,n]));if(!d.lists.some(x=>x.id===d.cur))d.cur=d.lists[0].id;f(d,d.lists.find(x=>x.id===d.cur));const t=Date.now();d.lists.forEach((l,i)=>{const n=L0.get(l.id);if(n?spinSig(n.w)===spinSig(l):!(l.o.length||(l.x||[]).length||l.id!=="w1"||l.n!==spinDefaults()[0].n))return;if(!n&&l.id==="w1"){l.id="sp_"+uid()+i;if(d.cur==="w1")d.cur=l.id}spinPut(l,n?n.ts0:t+i)});L0.forEach((n,id)=>{if(!d.lists.some(l=>l.id===id)){S.notes=S.notes.filter(x=>x.id!==id);push({c:"notes",id,del:true})}});ls.set("spincur_"+ME,d.cur);persist();render()}
 let WHO="",WHOCH="";
 var CGM={k:"",g:null,sel:{},ask:false,busy:false};
 function cgLoad(id){const a=ACC();if(!a||!a.t||!navigator.onLine)return;const k=HCODE+":"+id;rpc("hx_acc_common",{p_acc:a.t,p_code:HCODE,p_member:id}).then(r=>{if(CGM.k!==k)return;CGM.g=(r&&r.groups)||[];render()}).catch(()=>{if(CGM.k===k){CGM.g=[];render()}})}
@@ -4484,15 +4488,15 @@ if(d.helpf){location.href="/tutorial.html#f-"+d.helpf;return}if(d.tutgo){const u
  if(d.cele){const x=dayGet(d.cele);if(x)celebrate(x);return}
  if(d.celesay){const x=dayGet(d.celesay);if(x)speak(daySpeak(x));return}
  if(d.celex){const c=document.getElementById("cele");if(c)c.innerHTML="";try{speechSynthesis.cancel()}catch(e){}return}
- if(d.spgo){const x=spinData();if(x.lists.some(l=>l.id===d.spgo)){x.cur=d.spgo;ls.set("spin3_"+ME,x)}SPIN.res=null;go("spin");return}
+ if(d.spgo){const x=spinData();if(x.lists.some(l=>l.id===d.spgo)){ls.set("spincur_"+ME,d.spgo)}SPIN.res=null;go("spin");return}
  if(d.spl){spinSet(x=>{x.cur=d.spl});SPIN.res=null;return}
  if(d.spdel!==undefined){spinOff(+d.spdel,0);return}
- if(d.spnew){const n=prompt(X("नए पहिये का नाम (जैसे: आज कौन सी मूवी?)","Name of the new wheel (e.g. Which movie today?)"));if(n&&n.trim()){const id=uid();spinSet(x=>{x.lists.push({id,i:"🎡",n:n.trim().slice(0,30),o:[]});x.cur=id});SPIN.res=null}return}
- if(d.sprn){const l=spinData().lists.find(x=>x.id===spinData().cur);const n=prompt(X("नया नाम","New name"),l?l.n:"");if(n&&n.trim())spinSet((x,l)=>{l.n=n.trim().slice(0,30)});return}
+ if(d.spnew){const n=prompt(X("नए पहिये का नाम (जैसे: आज कौन सी मूवी?)","Name of the new wheel (e.g. Which movie today?)"));if(n&&n.trim()){const id="sp_"+uid();spinSet(x=>{x.lists.push({id,i:"🎡",n:n.trim().slice(0,30),o:[]});x.cur=id});SPIN.res=null}return}
+ if(d.sprn){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur)||d2.lists[0];const n=prompt(X("नया नाम","New name"),l?l.n:"");if(n&&n.trim())spinSet((x,l)=>{l.n=n.trim().slice(0,30)});return}
  if(d.sprm){if(!isWork()||confirm(X("यह पहिया हटाएँ?","Delete this wheel?")))spinSet(x=>{x.lists=x.lists.filter(l=>l.id!==x.cur);if(!x.lists.length)x.lists=spinDefaults();x.cur=x.lists[0].id});SPIN.res=null;return}
  if(d.spfill){const df=spinDefaults()[0].o;spinSet((x,l)=>{l.o=[...new Set([...l.o,...df])].slice(0,16)});toast("✔");return}
- if(d.spsend){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur),r=l&&spinSl(l.o)[SPIN.res];if(r!=null){put("chat",{id:uid(),by:ME,text:"🎡 "+l.n+" → "+r,ts:Date.now()});toast("📤 "+X("चैट में भेज दिया","Sent to chat"))}return}
- if(d.spmeal){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur),r=l&&spinSl(l.o)[SPIN.res];if(r!=null){const id=TODAY+"_"+d.spmeal,m=S.meals.find(x=>x.id===id);put("meals",{...(m||{}),id,date:TODAY,slot:d.spmeal,dishes:m&&m.dishes?m.dishes+", "+r:r,by:m&&m.by||ME,ts:Date.now()});toast("✔ "+mealName(d.spmeal)+": "+r)}return}
+ if(d.spsend){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur)||d2.lists[0],r=l&&spinSl(l.o)[SPIN.res];if(r!=null){put("chat",{id:uid(),by:ME,text:"🎡 "+l.n+" → "+r,ts:Date.now()});toast("📤 "+X("चैट में भेज दिया","Sent to chat"))}return}
+ if(d.spmeal){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur)||d2.lists[0],r=l&&spinSl(l.o)[SPIN.res];if(r!=null){const id=TODAY+"_"+d.spmeal,m=S.meals.find(x=>x.id===id);put("meals",{...(m||{}),id,date:TODAY,slot:d.spmeal,dishes:m&&m.dishes?m.dishes+", "+r:r,by:m&&m.by||ME,ts:Date.now()});toast("✔ "+mealName(d.spmeal)+": "+r)}return}
  if(d.whoch!==undefined&&e.target.closest("[data-whoch]")){WHOCH=WHOCH===d.whoch?"":d.whoch;render();return}
  if(d.chatwith){CHATTO=d.chatwith;go("chat");return}
  if(d.saywho){const p=per(d.saywho),md=secVis("m",p.id)?S.meds.filter(m=>m.who===p.id&&medLive(m)):[],tk=S.tasks.filter(t=>tHas(t,p.id)&&!tDone(t,TODAY));speak(nmL(p)+". "+(tk.length?X("काम: ","Jobs: ")+tk.map(tT).join(", ")+". ":"")+(md.length?X("दवाई: ","Medicines: ")+md.map(m=>tx(m.name)).join(", "):""));return}
@@ -4650,7 +4654,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 outBack();if(SESS){pull();flush();setTimeout(pendGo,4000)}else loadMembers();
-const APPV="2027.01.39-l";
+const APPV="2027.01.39-m";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
