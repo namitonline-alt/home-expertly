@@ -4589,7 +4589,7 @@ if(d.helpf){if(d.helpf==="ward")try{sessionStorage.setItem("hx_wdb","1")}catch(x
  if(d.spgo){const x=spinData();if(x.lists.some(l=>l.id===d.spgo)){ls.set("spincur_"+ME,d.spgo)}SPIN.res=null;go("spin");return}
  if(d.spl){spinSet(x=>{x.cur=d.spl});SPIN.res=null;return}
  if(d.spdel!==undefined){spinOff(+d.spdel,0);return}
- if(d.spnew){const n=prompt(X("नए पहिये का नाम (जैसे: आज कौन सी मूवी?)","Name of the new wheel (e.g. Which movie today?)"));if(n&&n.trim()){const id="sp_"+uid();spinSet(x=>{x.lists.push({id,i:"🎡",n:n.trim().slice(0,30),o:[]});x.cur=id});SPIN.res=null}return}
+ if(d.spnew){const n=prompt(X("अपने ग्रुप का नाम लिखें","Write your group name"));if(n&&n.trim()){const id="sp_"+uid();spinSet(x=>{x.lists.push({id,i:"🎡",n:n.trim().slice(0,30),o:[]});x.cur=id});SPIN.res=null}return}
  if(d.sprn){const d2=spinData(),l=d2.lists.find(x=>x.id===d2.cur)||d2.lists[0];const n=prompt(X("नया नाम","New name"),l?l.n:"");if(n&&n.trim())spinSet((x,l)=>{l.n=n.trim().slice(0,30)});return}
  if(d.sprm){if(!isWork()||confirm(X("यह पहिया हटाएँ?","Delete this wheel?")))spinSet(x=>{x.lists=x.lists.filter(l=>l.id!==x.cur);if(!x.lists.length)x.lists=spinDefaults();x.cur=x.lists[0].id});SPIN.res=null;return}
  if(d.spfill){const df=spinDefaults()[0].o;spinSet((x,l)=>{l.o=[...new Set([...l.o,...df])].slice(0,16)});toast("✔");return}
@@ -4752,7 +4752,7 @@ new MutationObserver(()=>{const ov=document.getElementById("ov");if(!ov.innerHTM
 render();
 
 outBack();if(SESS){pull();flush();setTimeout(pendGo,4000)}else loadMembers();
-var APPV="2027.01.40-e";
+var APPV="2027.01.40-f";
 /* 26-k: silent problem report to Team HomeZy (max 2 a day per phone), so a stuck phone tells us what went wrong */
 window.hxReport=m=>{try{if(!SESS||!SESS.token||/hxswap/.test(m))return;const k="errrep_"+TODAY,n=ls.get(k,0);if(n>=2)return;ls.set(k,n+1);rpc("hx_feedback_add",{p_token:SESS.token,p_kind:"err",p_text:("v"+APPV+" "+VIEW+" | "+m+" | "+navigator.userAgent).slice(0,1900)}).catch(()=>{})}catch(e){}};
 addEventListener("error",e=>hxReport(String(e.message)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>hxReport("rej "+String((e.reason&&e.reason.message)||e.reason)));
