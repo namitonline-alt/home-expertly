@@ -62,7 +62,7 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.25}
 .dots i.on{background:var(--pri);width:20px;border-radius:5px}
 .lsel{display:flex;gap:6px;justify-content:flex-end;margin:0 0 10px}.lsel button{border:1.5px solid var(--pri);background:#fff;color:var(--pri);border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.lsel button.on{background:var(--pri);color:#fff}
 .note{font-size:13px;color:var(--mut);text-align:center;margin:14px 6px 0;line-height:1.5}
-[data-l],[data-t],[data-d]{cursor:pointer;touch-action:manipulation}
+[data-l],[data-all],[data-t],[data-d]{cursor:pointer;touch-action:manipulation}
 .end{text-align:center}
 .end .ic{font-size:64px}
 </style>
@@ -82,7 +82,10 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.25}
  <p class="note" id="note"></p>
 </div>
 <script>
-let L=(()=>{try{return localStorage.getItem("hxtut_lang")||"en"}catch(e){return"en"}})(),ASK=(()=>{try{return!localStorage.getItem("hxtut_lang")}catch(e){return false}})();
+/* the app's own language, never a question; the small buttons on top change it for this visit */
+let L=(()=>{try{return sessionStorage.getItem("hxtut_l")||((localStorage.getItem("hx3_lang")||"").replace(/"/g,"")==="hi"?"hi":"en")}catch(e){return"en"}})();
+/* opened from “How to use” in a folder (#f-...): only that folder, nothing else on top */
+let SOLO=(location.hash||"").startsWith("#f-");
 const X=(e,h)=>L==="hi"?h:e;
 const A=["#1B7F7A","#C98A55","#6A5ACD","#D96A6A"];
 const av=(l,i)=>`<span class="av" style="background:${A[i%4]}">${l}</span>`;
@@ -245,7 +248,7 @@ home:[
   ["✏️","Only you change yours","Everyone on the trip can add. Only the person who wrote an expense can change or delete it. Trip spending never goes into Home accounts.","अपना सिर्फ़ आप बदलें","यात्रा के सब लोग जोड़ सकते हैं। खर्च सिर्फ़ वही बदल या हटा सकता है जिसने लिखा। यात्रा का खर्च घर के हिसाब में नहीं जाता।"],
   ["🙏","No papers here","Please do not keep tickets, passport or ID photos here.","काग़ज़ यहाँ नहीं","टिकट, पासपोर्ट या ID की फ़ोटो यहाँ न रखें।"]]],
   ["ward","👗","My Wardrobe","मेरी अलमारी",[
-  ["👗","Your clothes","Open the 👗 My Wardrobe folder on the home page. Your clothes show as picture cards: up to 10 free. Only you can see them.","आपके कपड़े","होम पेज पर 👗 मेरी अलमारी फ़ोल्डर खोलिए। आपके कपड़े फ़ोटो कार्ड में दिखते हैं: 10 तक मुफ़्त। सिर्फ़ आप देख सकते हैं।"],
+  ["👗","Your clothes","Open the 👗 My Wardrobe folder on the home page. Your clothes show as picture cards. Only you can see them.","आपके कपड़े","होम पेज पर 👗 मेरी अलमारी फ़ोल्डर खोलिए। आपके कपड़े फ़ोटो कार्ड में दिखते हैं। सिर्फ़ आप देख सकते हैं।"],
   ["📷","Add clothes","Tap “Add your personal stuff”: photo, name and type (Clothes, Shoes, Watches, Accessories and more). It is for all your personal things. “Where is it kept?” is optional.","कपड़े जोड़ें","“अपनी चीज़ें जोड़ें” दबाएँ: फ़ोटो, नाम और किस्म (ड्रेस, साड़ी, कुर्ता, शर्ट/टॉप, पैंट, जैकेट)। “कहाँ रखा है?” चाहें तो।"],
   ["🗓️","Last worn","Each card shows when you last wore it, or “Not worn yet”.","आख़िरी बार कब पहना","हर कार्ड पर दिखता है आख़िरी बार कब पहना, या “अभी नहीं पहना”।"],
   ["🎉","Social gatherings","Add each social gathering with its date. A 🔔 comes 3 days before. Inside: “Already worn here” and “Not worn here yet”, so you never repeat.","सोशल गैदरिंग","हर सोशल गैदरिंग तारीख के साथ जोड़ें। 3 दिन पहले 🔔 आता है। अंदर: “यहाँ पहन चुकी” और “यहाँ अभी नहीं पहना” — कभी दोहराना नहीं पड़ेगा।"],
@@ -375,13 +378,12 @@ function stopTalk(){try{speechSynthesis.cancel()}catch(e){}TALKING=false;sayBtn(
 function sayBtn(){const b=$("say");if(b){b.textContent=TALKING?"⏹":"🔊";b.setAttribute("aria-label",TALKING?"stop":"listen")}const v=$("vt");if(v)v.textContent=AUTO?X("🔊 Voice: ON — tap to turn off","🔊 आवाज़: चालू — बंद करने के लिए दबाएँ"):X("🔇 Voice: OFF — tap to turn on","🔇 आवाज़: बंद — चालू करने के लिए दबाएँ")}
 function sayNow(force){if(!AUTO&&!force)return;const s=T[tab].steps[i];if(!s)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s[1]()+". "+s[2]());const v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=L==="hi"?"hi-IN":"en-IN";u.rate=L==="hi"?.88:.9;u.pitch=1.12;u.volume=.92;u.onend=u.onerror=()=>{TALKING=false;sayBtn()};TALKING=true;sayBtn();speechSynthesis.speak(u)}catch(e){}}
 function draw(){const S=T[tab].steps,s=S[i];document.documentElement.lang=L;
- if(ASK){$("lsel").innerHTML="";$("tabs").innerHTML="";$("dots").innerHTML="";$("prev").style.visibility="hidden";$("next").style.visibility="hidden";$("say").style.visibility="hidden";$("back").textContent="↩ Back to app";$("note").innerHTML="";$("vt").style.display="none";
-  $("step").innerHTML=`<div class="end" style="margin:auto 0"><div class="ic">🌐</div><h2>Which language do you want to hear?</h2><p class="txt">आप कौन सी भाषा में सुनना चाहते हैं?</p><button type="button" class="mb" data-l="en" style="font:inherit;font-weight:800;width:100%;border:0;font-size:20px;padding:16px">🇬🇧 English</button><button type="button" class="mb g" data-l="hi" style="font:inherit;font-weight:800;width:100%;font-size:20px;padding:16px">🇮🇳 हिंदी</button><p class="en" style="margin-top:10px">You can change it anytime at the top. · ऊपर से कभी भी बदल सकते हैं।</p></div>`;return}
  $("next").style.visibility="visible";$("say").style.visibility="visible";$("vt").style.display="block";
  $("lsel").innerHTML=[["en","English"],["hi","हिंदी"]].map(([k,n])=>`<button class="${L===k?"on":""}" data-l="${k}">🌐 ${n}</button>`).join("");
  $("lp").textContent=L==="hi"?"हिं":"EN";$("back").textContent=X("↩ Back to app","↩ ऐप पर वापस");
  $("note").innerHTML=X("👵👴 Made for everyone: one thing per screen, big letters, and the app explains each step aloud when you tap “Next”. You can swipe left or right too.<br><br>Watch again anytime: ☰ › App settings › 📖 Tutorial.","👵👴 सबके लिए: हर स्क्रीन पर एक ही चीज़, बड़े अक्षर, और “आगे” दबाते ही ऐप बोलकर समझाती है। उँगली से खिसकाकर भी आगे-पीछे जाएँ।<br><br>दोबारा देखें: ☰ › App settings › 📖 Tutorial।");
  $("tabs").innerHTML=Object.entries(T).filter(([k])=>k!=="biz").map(([k,v])=>`<button class="${k===tab?"on":""}" data-t="${k}"><span>${v.i}</span>${v.n()}</button>`).join("")+`<label style="grid-column:1/-1;display:block;margin-top:4px;font-weight:800;font-size:15px">📚 ${X("Learn one feature","एक फ़ीचर सीखें")}<select id="fsel" style="display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;padding:12px;border-radius:14px;border:2px solid var(--pri);background:${tab==="f"?"var(--pri)":"#fff"};color:${tab==="f"?"#fff":"var(--pri)"};font-weight:800"><option value="">${X("— Choose a feature —","— फ़ीचर चुनें —")}</option><optgroup label="🏠 HomeZy">${FT.home.map(x=>`<option value="${x[0]}" ${FK===x[0]&&tab==="f"?"selected":""}>${x[1]} ${X(x[2],x[3])}</option>`).join("")}</optgroup></select></label>`;
+ if(SOLO&&tab==="f")$("tabs").innerHTML=`<button data-all="1" style="grid-column:1/-1">📚 ${X("All topics","सारे विषय")}</button>`;
  {const sel=$("fsel");if(sel)sel.onchange=()=>{if(!sel.value)return;FK=sel.value;tab="f";i=0;stopTalk();draw();sayNow();scrollTo({top:0,behavior:"smooth"})}}
  if(i>=S.length&&tab==="f"){const v=VIEWOF[FK]!==undefined?VIEWOF[FK]:FK;$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>${X("Now try it yourself!","अब ख़ुद आज़माएँ!")}</h2><p class="txt">${X("Open "+T.f.n()+" and do it once. You can come back here anytime.","“"+T.f.n()+"” खोलें और एक बार करके देखें। यहाँ कभी भी वापस आ सकते हैं।")}</p><a class="mb" href="/${v?"#"+v:""}" style="text-decoration:none">👉 ${X("Try it now","अभी आज़माएँ")}</a><div class="mb g" data-t="start">📚 ${X("Choose another feature above","ऊपर से दूसरा फ़ीचर चुनें")}</div></div>`}
  else if(i>=S.length){$("step").innerHTML=`<div class="end"><div class="ic">🎉</div><h2>${X("That's it!","बस इतना ही!")}</h2><p class="txt">${X("Now you can use "+T[tab].n()+". Forgot something? Watch again from ☰ › App settings › Tutorial.","अब आप "+T[tab].n()+" चला सकते हैं। कुछ भूल जाएँ तो ☰ › App settings › Tutorial से दोबारा देखें।")}</p><a class="mb${tab==="biz"?"":" g"}" href="/" style="text-decoration:none">↩ ${X("Back to the app","ऐप पर वापस जाएँ")}</a>${tab==="start"?`<div class="mb" data-t="home">${X("Next","आगे")}: 🏠 ${X("All folders","सारे फ़ोल्डर")} ›</div>`:`<div class="mb g" data-t="start">🚀 ${X("Watch the start again","फिर से शुरुआत देखें")}</div>`}</div>`}
@@ -390,10 +392,11 @@ function draw(){const S=T[tab].steps,s=S[i];document.documentElement.lang=L;
  $("dots").innerHTML=S.map((_,k)=>`<i class="${k===i?"on":""}" data-d="${k}"></i>`).join("");
  $("prev").textContent=X("‹ Back","‹ पीछे");$("prev").style.visibility=i?"visible":"hidden";$("next").textContent=i>=S.length?X("↺ Again","↺ फिर से"):i===S.length-1?X("✔ Done","✔ पूरा"):X("Next ›","आगे ›");
 }
-document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l){const first=ASK;ASK=false;L=l.dataset.l;try{localStorage.setItem("hxtut_lang",L)}catch(x){}if(first){i=0;draw();sayNow();return}stopTalk();draw();return}
- const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;i=0;stopTalk();draw();scrollTo({top:0,behavior:"smooth"});return}
+document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l){L=l.dataset.l;try{sessionStorage.setItem("hxtut_l",L)}catch(x){}stopTalk();draw();return}
+ if(e.target.closest("[data-all]")){SOLO=false;tab="start";i=0;stopTalk();draw();return}
+ const t=e.target.closest("[data-t]");if(t){SOLO=false;tab=t.dataset.t;i=0;stopTalk();draw();scrollTo({top:0,behavior:"smooth"});return}
  const d=e.target.closest("[data-d]");if(d){i=+d.dataset.d;draw();sayNow();return}
- const bk=e.target.closest("#back,a.mb");if(bk)stopTalk();});
+ const bk=e.target.closest("#back,a.mb");if(bk){stopTalk();/* back to the folder the person came from */if(SOLO&&history.length>1&&(document.referrer||"").startsWith(location.origin)){e.preventDefault();history.back()}}});
 $("next").onclick=()=>{const n=T[tab].steps.length;i=i>=n?0:i+1;draw();sayNow()};
 $("prev").onclick=()=>{if(i>0)i--;draw();sayNow()};
 $("say").onclick=()=>{if(TALKING)stopTalk();else sayNow(true)};
