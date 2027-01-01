@@ -3,7 +3,7 @@
 let l="en";try{l=String(localStorage.getItem("hx3_lang")||"en").replace(/"/g,"")}catch(e){}
 const T=(en,hn,hi)=>l==="hi"?hi:l==="hn"||l==="gz"?hn:en;
 // the accent colour picked in the app (names as in HXCOLS of index.html)
-try{const k={pink:["#B04C6F","#F9D2DE"],lavender:["#7D69AC","#E0D9F2"],sky:["#2A7AAF","#CFE5F4"],green:["#1F6B4E","#CFE7D9"],cyan:["#16757B","#CBE8E9"],blue:["#2C4F94","#D2DDF3"],mocha:["#80604C","#ECDDCF"]}[localStorage.getItem("hx3_col")],e=document.documentElement.style;if(k){e.setProperty("--k",k[0]);e.setProperty("--kf",k[1])}}catch(e){}
+try{const k={pink:"#B04C6F",lavender:"#7D69AC",sky:"#2A7AAF",green:"#1F6B4E",cyan:"#16757B",blue:"#2C4F94",mocha:"#80604C"}[localStorage.getItem("hx3_col")];if(k)document.documentElement.style.setProperty("--k",k)}catch(e){}
 document.documentElement.lang=l==="hi"?"hi":l==="hn"?"hi-Latn":"en";
 const P={back:'M15 5l-7 7 7 7',on:'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',off:'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5',play:'M8 5l11 7-11 7z',pause:'M8 5v14M16 5v14',next:'M5 12h13M13 6l6 6-6 6',hint:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',undo:'M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H8',mix:'M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.400-1.600 4.600-3.500M13.500 10.400C14.700 8.500 16 7 18 7h3M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500',again:'M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4h-4'};
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
