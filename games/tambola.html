@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Tambola · HomeZy</title><link rel="stylesheet" href="g3.css">
+<style>
+#st{position:relative;height:186px;overflow:hidden;background:linear-gradient(180deg,#f1d7d600 60%,#dfbcbb88),var(--t1)}
+#st::before{content:"";position:absolute;inset:0;background:var(--wv);opacity:.5}
+.db{position:absolute;border-radius:50%;background:0 0/100% 100%;box-shadow:0 12px 10px -7px #3a0d1a66}
+#bw{position:absolute;left:50%;margin-left:-78px;top:14px;width:156px;height:156px}
+#bsh{position:absolute;left:8%;right:8%;bottom:-9px;height:24px;border-radius:50%;background:radial-gradient(closest-side,#3a0d1a88,#3a0d1a00)}
+#bl{position:absolute;inset:0;background:url(g3/ball.webp) 0 0/100% 100%;will-change:transform}
+#nd{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fffdf6,#f3e9d4 75%,#dccdb0);box-shadow:inset 0 1px 3px #5a3a2a66,0 0 0 2px #d9ab63;display:grid;place-items:center;font-weight:700;font-size:62px;letter-spacing:-.04em;line-height:1;color:#111;will-change:transform}
+#nd.w{font-size:17px;letter-spacing:0;text-align:center;line-height:1.2;font-weight:700}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;padding:8px 10px}
+.ct .seg button{font-size:15px;min-height:50px;flex:1 1 0;min-width:0;padding:4px 0}.ct .b{padding:6px 8px}
+.tp{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8px}#ps.on{background:var(--k);color:#fff;border-color:var(--k);opacity:1}
+#bd{background:linear-gradient(180deg,#26262a,#08080a);padding:7px;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0;box-shadow:inset 0 1px 0 #ffffff2e}
+#bd div{display:grid;place-items:center;height:var(--c,31px);font-size:17px;font-weight:700;color:#f6f2ea;border-radius:7px;background:linear-gradient(180deg,#45454b,#232327 55%,#18181b);box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 #000;padding:0;position:relative}
+#bd .on{color:#fff;font-weight:700;background:linear-gradient(180deg,#39b36c,#1a7a43 55%,#146236);box-shadow:inset 0 1px 0 #c9ffdd99,0 2px 0 #0a3a1f,0 0 9px #2fd07a88}
+#bd .now{outline:3px solid #fff;outline-offset:-1px;z-index:1}
+#bd .pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.sq{display:flex;align-items:center;padding:8px 10px 4px 12px;gap:8px}.sq b{font-size:17px;font-weight:700;flex:1}.sq button{font-size:16px;font-weight:700;min-height:44px;padding:0 6px;display:flex;align-items:center;gap:6px}.sq svg{width:21px;height:21px}
+#ls{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#ls span{min-width:40px;height:36px;display:grid;place-items:center;font-size:18px;font-weight:700;border:1px solid var(--ln);background:#fff}
+#ls span:first-child{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+#ls p{margin:4px 0;font-size:16px;color:var(--mut)}
+@media(max-height:760px){#st{height:150px}#bw{width:124px;height:124px;margin-left:-62px;top:12px}#nd{font-size:50px}#bd{--c:28px}header a,header button{height:42px}}
+@media(max-height:680px){#st{height:120px}#bw{width:100px;height:100px;margin-left:-50px;top:8px}#nd{font-size:41px}#nd.w{font-size:14px}#bd{--c:25px}.ct{padding:6px 10px;gap:6px}.ct .seg button,.ct .b{min-height:44px}.sq{padding-top:2px;padding-bottom:0}}
+@media(max-width:340px){#spd button{font-size:13px}.ct .b{font-size:16px}}
+@media(min-height:880px){#bd{--c:34px}}
+@media(prefers-reduced-motion:reduce){#bd .pop{animation:none}}
+</style></head><body>
+<header><a href="/#games" id="bk"></a><h1>Tambola</h1><button id="snd"></button></header>
+<div id="st"><i class="db" style="left:4%;bottom:16%;width:17%;aspect-ratio:1;background-image:url(g3/bg.webp)"></i><i class="db" style="left:16.500%;bottom:8%;width:12%;aspect-ratio:1;background-image:url(g3/by.webp)"></i><i class="db" style="right:4%;bottom:16%;width:17%;aspect-ratio:1;background-image:url(g3/by.webp)"></i><i class="db" style="right:16.500%;bottom:8%;width:12%;aspect-ratio:1;background-image:url(g3/bg.webp)"></i><div id="bw"><div id="bsh"></div><div id="bl"><div id="nd" aria-live="off"></div></div></div></div>
+<div class="ct"><div class="tp"><div class="seg" id="md"></div><button class="b" id="ps"></button></div><button class="b p" id="go"></button><div class="seg" id="spd"></div></div>
+<div id="bd"></div>
+<div class="sq"><b id="cn"></b><button id="nw"></button></div><div id="ls"></div>
+<script src="fx.js"></script><script src="g3.js"></script>
+<script>
+const $=i=>document.getElementById(i),{T,I,toast,sheet,snd}=G3,SP=[9,6,4];
+let S=G3.get("hz_tam",{c:[],m:0,s:1}),run=false,tm=0,busy=false,wl=null,gid=0;
+if(!Array.isArray(S.c))S={c:[],m:0,s:1};S.c=[...new Set(S.c)].filter(n=>n>0&&n<91);
+const save=()=>G3.set("hz_tam",S),left=()=>{const o=[];for(let n=1;n<91;n++)if(!S.c.includes(n))o.push(n);return o};
+const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+$("bk").innerHTML=I("back");$("bk").setAttribute("aria-label",T("Back to games","Games par wapas","गेम्स पर वापस"));
+G3.sndBtn($("snd"),on=>{if(!on)try{speechSynthesis.cancel()}catch(e){}});
+$("nw").innerHTML=I("again")+T("New game","Naya game","नया गेम");
+$("bd").innerHTML=Array.from({length:90},(_,i)=>`<div data-n="${i+1}">${i+1}</div>`).join("");
+function say(n){if(!snd()||!window.speechSynthesis)return;try{const h=G3.lang==="hi"||G3.lang==="hn",u=new SpeechSynthesisUtterance(n>9?(h?`${(n/10)|0} ${n%10}, ${n}`:`${(n/10)|0} and ${n%10}, ${n}`):(h?`अकेला नंबर ${n}`:`Only number ${n}`));u.lang=h?"hi-IN":"en-IN";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function face(n){const d=$("nd");d.style.transform="";$("bl").style.transform="";d.className=n?"":"w";d.textContent=n||T("Ready","Taiyaar","तैयार")}
+// the ball rolls in from the side: the number disc really travels round the ball
+function roll(n,done){if(G3.still){face(n);return done()}const d=$("nd"),b=$("bl"),W=$("bw").offsetWidth,t0=performance.now(),D=900,X=innerWidth*.62;d.className="";d.textContent=n;let end=false;const fin=()=>{if(end)return;end=true;face(n);done()};
+ (function f(t){if(end)return;const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3),a=-(1-e)*Math.PI*4,c=Math.cos(a),s=Math.sin(a),sc=.45+.55*e;b.style.transform=`translate(${-X*(1-e)}px,${-Math.abs(Math.sin(p*Math.PI*2))*16*(1-p)}px) scale(${sc})`;d.style.visibility=c>0.04?"":"hidden";d.style.transform=`translateX(${s*W*.375}px) scaleX(${Math.max(.05,c)})`;if(p<1)requestAnimationFrame(f);else fin()})(t0);setTimeout(()=>{d.style.visibility="";fin()},D+250)}
+function paint(pop){const L=S.c[S.c.length-1];document.querySelectorAll("#bd div").forEach(b=>{const n=+b.dataset.n,on=S.c.includes(n);b.className=(on?"on":"")+(n===L?" now":"")+(pop&&n===L?" pop":"");b.setAttribute("aria-label",n+(on?", "+T("called","aa chuka","आ चुका"):""))});
+ $("cn").textContent=S.c.length?T(`Number sequence: ${S.c.length} / 90`,`Number sequence: ${S.c.length} / 90`,`नंबर सीक्वेंस: ${S.c.length} / 90`):T("Number sequence","Number sequence","नंबर सीक्वेंस");
+ $("ls").innerHTML=S.c.length?S.c.slice().reverse().map(n=>`<span>${n}</span>`).join(""):`<p>${T("Called numbers will come here, newest first.","Aaye hue number yahan dikhenge, sabse naya pehle.","आए हुए नंबर यहाँ दिखेंगे, सबसे नया पहले।")}</p>`}
+function ctl(){$("md").innerHTML=[T("Automatic","Automatic","ऑटोमैटिक"),T("Manual","Manual","मैनुअल")].map((t,i)=>`<button class="${S.m===i?"on":""}" data-m="${i}" aria-pressed="${S.m===i}">${t}</button>`).join("");const g=$("go"),end=S.c.length>89;
+ g.disabled=end||(!S.m&&run);const q=$("ps"),ph=!S.m&&!run&&S.c.length>0&&!end;q.disabled=S.m||!run;q.className="b"+(ph?" on":"");q.innerHTML=I("pause")+(ph?T("Paused","Paused","रुका है"):T("Pause","Pause","पॉज़"));g.style.gridColumn=S.m?"span 2":"";$("spd").style.display=S.m?"none":"";
+ g.innerHTML=S.m?I("next")+T("Next number","Agla number","अगला नंबर"):I("play")+(run?T("Running","Chal raha hai","चल रहा है"):T("Start","Start","स्टार्ट"));
+ $("spd").innerHTML=[T("Slow","Dheere","धीरे"),T("Medium","Theek","ठीक"),T("Fast","Tez","तेज़")].map((t,i)=>`<button class="${S.s===i?"on":""}" data-s="${i}" aria-pressed="${S.s===i}">${t}</button>`).join("");if(!S.c.length&&!busy)face(0)}
+async function lock(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request("screen");wl.onrelease=()=>wl=null;if(!run){wl.release()}}else if(!on&&wl)wl.release()}catch(e){wl=null}}
+function call(n){if(busy||S.c.includes(n))return;busy=true;const g0=gid;S.c.push(n);save();FX.S.tap();roll(n,()=>{busy=false;if(g0!==gid){paint();face(0);ctl();return}paint(true);FX.vib(25);say(n);ctl();if(S.c.length>89){stop();FX.confetti(90);sheet(T("All 90 numbers are out","Saare 90 number aa gaye","सारे 90 नंबर आ गए"),"",[[T("Close","Band karo","बंद करें")],[T("New game","Naya game","नया गेम"),fresh,1]])}else if(run)wait()})}
+const draw=()=>{const L=left();if(L.length)call(L[rnd(L.length)])};
+function wait(){clearTimeout(tm);tm=setTimeout(()=>{if(run)draw()},SP[S.s]*1000-900)}
+function start(){run=true;lock(true);ctl();draw()}
+function stop(){run=false;clearTimeout(tm);lock(false);ctl()}
+function fresh(){stop();try{speechSynthesis.cancel()}catch(e){}S.c=[];gid++;save();paint();ctl()}
+$("go").onclick=()=>S.m?draw():run||busy?0:start();$("ps").onclick=()=>{if(run)stop()};
+$("md").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||+b.dataset.m===S.m)return;stop();S.m=+b.dataset.m;save();ctl();};
+$("spd").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;S.s=+b.dataset.s;save();ctl();if(run&&!busy)wait()};
+$("nw").onclick=()=>{if(!S.c.length)return;stop();sheet(T("Start a new game?","Naya game shuru karein?","नया गेम शुरू करें?"),T("All called numbers will be cleared.","Saare aaye hue number hat jayenge.","सारे आए हुए नंबर हट जाएँगे।"),[[T("No","Nahi","नहीं")],[T("New game","Naya game","नया गेम"),fresh,1]])};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&run)stop()});addEventListener("pagehide",()=>{stop();try{speechSynthesis.cancel()}catch(e){}});
+paint();ctl();face(S.c[S.c.length-1]||0);
+</script></body></html>
