@@ -1,0 +1,3 @@
+-- 063 (1 Jan 2027, their words 6:14 PM IST: a trip has at most 15 people). Applied as hx_063_trip_cap15.
+-- hx_cap_of, trip groups: coalesce(cap,50) became least(coalesce(cap,15),15). Only new people are stopped; nobody already inside is removed.
+-- Way back: reverse that replace.
