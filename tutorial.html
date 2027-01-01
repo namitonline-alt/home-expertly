@@ -63,6 +63,7 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.25}
 .dots i.on{background:var(--pri);width:20px;border-radius:5px}
 .lsel{display:flex;gap:6px;justify-content:flex-end;margin:0 0 10px}.lsel button{border:1.5px solid var(--pri);background:#fff;color:var(--pri);border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.lsel button.on{background:var(--pri);color:#fff}
 .note{font-size:13px;color:var(--mut);text-align:center;margin:14px 6px 0;line-height:1.5}
+[data-l],[data-t],[data-d]{cursor:pointer;touch-action:manipulation}
 .end{text-align:center}
 .end .ic{font-size:64px}
 </style>
@@ -377,6 +378,8 @@ function stopTalk(){try{speechSynthesis.cancel()}catch(e){}TALKING=false;sayBtn(
 function sayBtn(){const b=$("say");if(b){b.textContent=TALKING?"⏹":"🔊";b.setAttribute("aria-label",TALKING?"stop":"listen")}const v=$("vt");if(v)v.textContent=AUTO?X("🔊 Voice: ON — tap to turn off","🔊 आवाज़: चालू — बंद करने के लिए दबाएँ"):X("🔇 Voice: OFF — tap to turn on","🔇 आवाज़: बंद — चालू करने के लिए दबाएँ")}
 function sayNow(force){if(!AUTO&&!force)return;const s=T[tab].steps[i];if(!s)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s[1]()+". "+s[2]());const v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=L==="hi"?"hi-IN":"en-IN";u.rate=L==="hi"?.88:.9;u.pitch=1.12;u.volume=.92;u.onend=u.onerror=()=>{TALKING=false;sayBtn()};TALKING=true;sayBtn();speechSynthesis.speak(u)}catch(e){}}
 function draw(){const S=T[tab].steps,s=S[i];document.documentElement.lang=L;
+ if(ASK){$("lsel").innerHTML="";$("tabs").innerHTML="";$("dots").innerHTML="";$("prev").style.visibility="hidden";$("next").style.visibility="hidden";$("say").style.visibility="hidden";$("back").textContent="↩ Back to app";$("note").innerHTML="";$("vt").style.display="none";
+  $("step").innerHTML=`<div class="end" style="margin:auto 0"><div class="ic">🌐</div><h2>Which language do you want to hear?</h2><p class="txt">आप कौन सी भाषा में सुनना चाहते हैं?</p><button type="button" class="mb" data-l="en" style="font:inherit;font-weight:800;width:100%;border:0;font-size:20px;padding:16px">🇬🇧 English</button><button type="button" class="mb g" data-l="hi" style="font:inherit;font-weight:800;width:100%;font-size:20px;padding:16px">🇮🇳 हिंदी</button><p class="en" style="margin-top:10px">You can change it anytime at the top. · ऊपर से कभी भी बदल सकते हैं।</p></div>`;return}
  $("next").style.visibility="visible";$("say").style.visibility="visible";$("vt").style.display="block";
  $("lsel").innerHTML=[["en","English"],["hi","हिंदी"]].map(([k,n])=>`<button class="${L===k?"on":""}" data-l="${k}">🌐 ${n}</button>`).join("");
  $("lp").textContent=L==="hi"?"हिं":"EN";$("back").textContent=X("↩ Back to app","↩ ऐप पर वापस");
@@ -390,8 +393,8 @@ function draw(){const S=T[tab].steps,s=S[i];document.documentElement.lang=L;
  $("dots").innerHTML=S.map((_,k)=>`<i class="${k===i?"on":""}" data-d="${k}"></i>`).join("");
  $("prev").textContent=X("‹ Back","‹ पीछे");$("prev").style.visibility=i?"visible":"hidden";$("next").textContent=i>=S.length?X("↺ Again","↺ फिर से"):i===S.length-1?X("✔ Done","✔ पूरा"):X("Next ›","आगे ›");
 }
-document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l){L=l.dataset.l;try{localStorage.setItem("hxtut_lang",L)}catch(x){}stopTalk();draw();return}
- const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;i=0;speechSynthesis.cancel();draw();scrollTo({top:0,behavior:"smooth"});return}
+document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l){const first=ASK;ASK=false;L=l.dataset.l;try{localStorage.setItem("hxtut_lang",L)}catch(x){}if(first){i=0;draw();sayNow();return}stopTalk();draw();return}
+ const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;i=0;stopTalk();draw();scrollTo({top:0,behavior:"smooth"});return}
  const d=e.target.closest("[data-d]");if(d){i=+d.dataset.d;draw();sayNow();return}
  const bk=e.target.closest("#back,a.mb");if(bk)stopTalk();});
 $("next").onclick=()=>{const n=T[tab].steps.length;i=i>=n?0:i+1;draw();sayNow()};
