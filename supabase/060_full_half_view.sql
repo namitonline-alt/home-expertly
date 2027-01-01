@@ -1,4 +1,4 @@
--- 060 (written 1 Jan 2027, NOT APPLIED YET): Full view / Half view is kept by the server too, and a family group takes 15 people.
+-- 060 (1 Jan 2027, applied 1 Jan 2027): Full view / Half view is kept by the server too, and a family group takes 15 people.
 -- 1. hx_hid adds the key 'money' for a person who is not a head and is not in prefs "monshare" (= Half view). Work homes and homes without any head are not touched.
 -- 2. hx_hidden: with 'money' (or 'bills', a head set to Half view) other people's bills, spending, salary rows, bill photos and the income / month totals are not sent.
 --    A person's own entries always come. Nothing is deleted or changed in any saved entry.
