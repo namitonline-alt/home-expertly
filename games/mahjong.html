@@ -2,7 +2,7 @@
 <style>
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
 #lv{display:flex;align-items:center;gap:6px;height:46px;width:auto;padding:0 12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--fc);box-shadow:var(--up);font-size:16px;font-weight:700;margin-right:2px;white-space:nowrap}
-#md,#df{margin:4px 12px 0}#md button,#df button{font-size:16px;min-height:44px}#df{margin:6px 12px 8px}
+#md,#df{margin:4px 12px 0}#md button,#df button{font-size:16px;min-height:44px}#md .on,#df .on{font-size:17.5px}#df{margin:6px 12px 8px}
 #sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px}#sc:empty{display:none}#sc div{border-radius:var(--r);background:var(--fc);box-shadow:var(--up);display:flex;align-items:center;gap:8px;border:1px solid var(--ln);padding:6px 12px;min-height:54px;color:var(--mut)}#sc span{flex:1;font-size:16px;font-weight:700;line-height:1.2}#sc small{display:block;font-size:14px;font-weight:600}#sc b{font-size:28px;font-weight:700}#sc .on{background:linear-gradient(180deg,#F0F8EC,#CFE3CC);border:2px solid #7DBF95;color:var(--tx);padding:5px 11px}
 .t.gd::after{content:"2";position:absolute;left:55%;top:5%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3cd,#F0CB78 70%,#D3A548);box-shadow:0 1px 2px #0007;color:#2a1700;font-weight:700;font-size:var(--f);display:grid;place-items:center;pointer-events:none}
 .t.gd i{transform:translate(-5%,5%)}
@@ -21,7 +21,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;paddi
 .t.no{animation:no .3s}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .t.gone{opacity:0;pointer-events:none}
 .bar{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:var(--pg)}.bar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;font-size:15px;font-weight:700;min-height:62px}.bar button:disabled{opacity:.5}
-.ov h3{margin:14px 0 0;font-size:17px;font-weight:700}.ov>div{max-height:92vh;overflow:auto}.lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 0}.lvs button{min-height:62px;border-radius:var(--r);background:var(--fc);box-shadow:var(--up);border:1px solid var(--bd);font-size:22px;font-weight:700;position:relative}.lvs small{display:block;font-size:14px;font-weight:600}.lvs .dn{background:linear-gradient(180deg,#E9F3E4,#CFE3CC)}.lvs .on{background:var(--pf);border-color:var(--pe)}.lvs{row-gap:12px!important}
+.ov h3{margin:14px 0 0;font-size:17px;font-weight:700}.ov>div{max-height:92vh;overflow:auto}.lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 0}.lvs button{min-height:62px;border-radius:var(--r);background:var(--fc);box-shadow:var(--up);border:1px solid var(--bd);font-size:22px;font-weight:700;position:relative}.lvs small{display:block;font-size:14px;font-weight:600}.lvs .dn{background:linear-gradient(180deg,#E9F3E4,#CFE3CC)}.lvs .on{background:var(--pf);color:var(--on);border-color:var(--pe)}.lvs{row-gap:12px!important}
 @media(prefers-reduced-motion:reduce){.t,.t.hint,.t.no{animation:none;transition:none}}
 </style></head><body>
 <header><a href="/#games" id="bk"></a><h1>Mahjong Jodi</h1><button id="lv"></button><button id="snd"></button></header>
