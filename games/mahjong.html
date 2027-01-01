@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Mahjong Jodi · HomeZy</title><link rel="stylesheet" href="g3.css">
 <style>
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
-#lv{display:flex;align-items:center;gap:6px;height:46px;width:auto;padding:0 12px;border:1px solid var(--tx);font-size:16px;font-weight:600;margin-right:2px;white-space:nowrap}
+#lv{display:flex;align-items:center;gap:6px;height:46px;width:auto;padding:0 12px;border:1px solid var(--tx);font-size:16px;font-weight:700;margin-right:2px;white-space:nowrap}
 #md,#df{margin:4px 12px 0}#md button,#df button{font-size:16px;min-height:44px}#df{margin:6px 12px 8px}
-#sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px}#sc:empty{display:none}#sc div{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);padding:6px 12px;min-height:54px;color:var(--mut)}#sc span{flex:1;font-size:16px;font-weight:600;line-height:1.2}#sc small{display:block;font-size:14px;font-weight:400}#sc b{font-size:28px;font-weight:700}#sc .on{background:var(--t3);border:2px solid var(--g);color:#111;padding:5px 11px}
+#sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px}#sc:empty{display:none}#sc div{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);padding:6px 12px;min-height:54px;color:var(--mut)}#sc span{flex:1;font-size:16px;font-weight:700;line-height:1.2}#sc small{display:block;font-size:14px;font-weight:600}#sc b{font-size:28px;font-weight:700}#sc .on{background:var(--t3);border:2px solid var(--g);color:#111;padding:5px 11px}
 .t.gd::after{content:"2";position:absolute;left:55%;top:5%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9ab,#d79a25 70%,#a86c0e);box-shadow:0 1px 2px #0007;color:#2a1700;font-weight:700;font-size:var(--f);display:grid;place-items:center;pointer-events:none}
 .t.gd i{transform:translate(-5%,5%)}
 @media(max-height:680px){header h1{font-size:25px}#md button,#df button{min-height:38px;font-size:15px}#df{margin-bottom:6px}#sc div{min-height:44px}.bar button{min-height:54px;padding:6px 2px}.inf{padding-bottom:6px}}
@@ -20,8 +20,8 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;paddi
 .t.hint{animation:hn .8s ease-in-out 4}.t.hint u{opacity:1;background:#f2b84b33;box-shadow:0 0 0 4px #f2b84b}@keyframes hn{50%{transform:translateY(-7%) scale(1.08)}}
 .t.no{animation:no .3s}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .t.gone{opacity:0;pointer-events:none}
-.bar{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:#fff}.bar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;font-size:15px;font-weight:600;min-height:62px}.bar button:disabled{opacity:.35}
-.ov h3{margin:14px 0 0;font-size:17px;font-weight:600}.ov>div{max-height:92vh;overflow:auto}.lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 0}.lvs button{min-height:62px;border:1px solid var(--tx);font-size:22px;font-weight:600;position:relative}.lvs small{display:block;font-size:14px;font-weight:400}.lvs .dn{background:var(--t3)}.lvs .on{background:var(--k);color:#fff}
+.bar{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:#fff}.bar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;font-size:15px;font-weight:700;min-height:62px}.bar button:disabled{opacity:.5}
+.ov h3{margin:14px 0 0;font-size:17px;font-weight:700}.ov>div{max-height:92vh;overflow:auto}.lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 0}.lvs button{min-height:62px;border:1px solid var(--tx);font-size:22px;font-weight:700;position:relative}.lvs small{display:block;font-size:14px;font-weight:600}.lvs .dn{background:var(--t3)}.lvs .on{background:var(--k);color:#fff}
 @media(prefers-reduced-motion:reduce){.t,.t.hint,.t.no{animation:none;transition:none}}
 </style></head><body>
 <header><a href="/#games" id="bk"></a><h1>Mahjong Jodi</h1><button id="lv"></button><button id="snd"></button></header>
