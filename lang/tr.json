@@ -1089,4 +1089,10 @@
 "Open in {b}": "{b} ile aç",
 "This small window cannot keep the icon. Open HomeZy in {b}. If nothing happens, open {b} yourself and write myhomezy.vercel.app": "Bu küçük pencere simgeyi tutamaz. HomeZy'yi {b} ile açın. Bir şey olmazsa {b} uygulamasını kendiniz açıp myhomezy.vercel.app yazın",
 "This does not look like something to wear":"Bu giyilecek bir şeye benzemiyor",
-"Do you still want to add it?":"Yine de eklemek istiyor musunuz?"}
+"Do you still want to add it?":"Yine de eklemek istiyor musunuz?",
+"Save the HomeZy icon on your phone": "HomeZy simgesini telefonunuza kaydedin",
+"Which phone do you have?": "Hangi telefonu kullanıyorsunuz?",
+"Save icon": "Simgeyi kaydet",
+"Then tap Install": "Sonra Yükle'ye dokunun",
+"Tap Save icon, then tap Install.": "Simgeyi kaydet'e, sonra Yükle'ye dokunun."
+}

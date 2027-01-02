@@ -1089,4 +1089,10 @@
 "Open in {b}": "Apri in {b}",
 "This small window cannot keep the icon. Open HomeZy in {b}. If nothing happens, open {b} yourself and write myhomezy.vercel.app": "In questa piccola finestra l'icona non si può tenere. Apri HomeZy in {b}. Se non succede nulla, apri {b} tu stesso e scrivi myhomezy.vercel.app",
 "This does not look like something to wear":"Non sembra qualcosa da indossare",
-"Do you still want to add it?":"Vuole aggiungerlo lo stesso?"}
+"Do you still want to add it?":"Vuole aggiungerlo lo stesso?",
+"Save the HomeZy icon on your phone": "Salva l’icona di HomeZy sul telefono",
+"Which phone do you have?": "Che telefono hai?",
+"Save icon": "Salva icona",
+"Then tap Install": "Poi tocca Installa",
+"Tap Save icon, then tap Install.": "Tocca Salva icona, poi Installa."
+}

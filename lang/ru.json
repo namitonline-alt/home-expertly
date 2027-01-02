@@ -1089,4 +1089,10 @@
 "Open in {b}": "Открыть в {b}",
 "This small window cannot keep the icon. Open HomeZy in {b}. If nothing happens, open {b} yourself and write myhomezy.vercel.app": "В этом маленьком окне значок не сохранить. Откройте HomeZy в {b}. Если ничего не происходит, откройте {b} сами и напишите myhomezy.vercel.app",
 "This does not look like something to wear":"Это не похоже на то, что можно надеть",
-"Do you still want to add it?":"Всё равно добавить?"}
+"Do you still want to add it?":"Всё равно добавить?",
+"Save the HomeZy icon on your phone": "Сохраните значок HomeZy на телефоне",
+"Which phone do you have?": "Какой у вас телефон?",
+"Save icon": "Сохранить значок",
+"Then tap Install": "Затем нажмите «Установить»",
+"Tap Save icon, then tap Install.": "Нажмите «Сохранить значок», затем «Установить»."
+}
