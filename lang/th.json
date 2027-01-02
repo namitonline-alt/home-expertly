@@ -1181,5 +1181,8 @@
 "They get their own separate HomeZy. They see nothing of yours.": "เขาจะมี HomeZy ของตัวเองแยกต่างหาก และไม่เห็นข้อมูลของคุณ",
 "Give HomeZy to a friend": "ให้ HomeZy กับเพื่อน",
 "This link does not lead into any group. Your friend gets their own separate HomeZy.": "ลิงก์นี้ไม่เข้ากลุ่มใด เพื่อนของคุณจะมี HomeZy ของตัวเองแยกต่างหาก",
-"They join THIS group, only after you tap Allow.": "เขาจะเข้ากลุ่มนี้ได้หลังจากคุณกดอนุญาตเท่านั้น"
+"They join THIS group, only after you tap Allow.": "เขาจะเข้ากลุ่มนี้ได้หลังจากคุณกดอนุญาตเท่านั้น",
+"already in this Home": "อยู่ใน Home นี้แล้ว",
+"Someone with this name is already in the group": "มีคนชื่อนี้อยู่ในกลุ่มแล้ว",
+"From your list": "จากรายชื่อของคุณ"
 }

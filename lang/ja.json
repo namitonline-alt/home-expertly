@@ -1181,5 +1181,8 @@
 "They get their own separate HomeZy. They see nothing of yours.": "相手には別のHomeZyができます。あなたの内容は見えません。",
 "Give HomeZy to a friend": "友だちにHomeZyを贈る",
 "This link does not lead into any group. Your friend gets their own separate HomeZy.": "このリンクはどのグループにも入りません。友だちには別のHomeZyができます。",
-"They join THIS group, only after you tap Allow.": "あなたが「許可」を押したあとにだけ、このグループに入ります。"
+"They join THIS group, only after you tap Allow.": "あなたが「許可」を押したあとにだけ、このグループに入ります。",
+"already in this Home": "すでにこの Home にいます",
+"Someone with this name is already in the group": "この名前の人はすでにグループにいます",
+"From your list": "あなたのリストから"
 }
