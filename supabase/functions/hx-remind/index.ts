@@ -2,7 +2,7 @@
 // and Home 2 office reminders (cfg kind "orem") whose date + time has come, once per day.
 // At 7:30 in the morning, on a person's own page only: one Calendar message, only for what is on that very date.
 // Also, once a day each: medicines not taken yet (four fixed times) and vehicle dates two days ahead (9 in the morning).
-// Home 1 reminders go only to the person they are for (or everyone in that home when "all").
+// Home 1 reminders go only to the people they are for (or everyone in that home when "all").
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { MEDT, calDue, medDue, vehDue, type Msg } from "./due.ts";
@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
       if (x.kind === "orem" && x.done) continue;
       let q = sb.from("hx_push_subs").select("sub").eq("household_id", d.household_id);
       const to = x.kind === "orem" ? (x.by || "") : (x.for && x.for !== "all" ? x.for : "");
-      if (to) q = q.eq("member_id", to);
+      if (to) q = q.in("member_id", String(to).split(","));
       const { data: subs } = await q;
       const body = "⏰ " + String(x.text || "").slice(0, 150) + (x.kind === "orem" && x.who ? " · " + x.who : "");
       const url = x.kind === "orem" ? (x.ph ? waLink(x.ph, (x.msg || x.text || "") + (x.nofoot ? "" : "\n\n— ⏰ Reminder sent via HomeZy 🏡 · myhomezy.vercel.app")) : "/#orem") : "/#cal";
