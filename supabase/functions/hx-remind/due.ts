@@ -40,12 +40,12 @@ export function vehDue(vehicles: any[], today: string): Msg[] {
   return out;
 }
 
-// Calendar of a person's own page (never a group): one message at 7:30 in the morning with everything of today (with its time). Two days ahead only for a thing where the person ticked it (b2).
+// Calendar of a person's own page (never a group): one message at 7:30 in the morning with everything of today (with its time). Only that very date, never days before.
 // No amounts and no names of people or doctors, because it can show on a locked phone.
 // A thing with a time is in the morning message and also rings at its own time.
 // Left out because they already send by themselves: the doctor's note (hv), vehicles 2 days before.
 export function calDue(own: { hid: string; to: string }[], D: Record<string, any[]>, today: string): Msg[] {
-  const in2 = new Date(Date.parse(today + "T00:00:00Z") + 2 * 864e5).toISOString().slice(0, 10), out: Msg[] = [];
+  const out: Msg[] = [];
   const last = (d: string) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7), 0)).getUTCDate();
   const by: Record<string, Map<string, any[]>> = {};
   for (const c of Object.keys(D)) { const m = new Map<string, any[]>(); for (const r of D[c]) { const l = m.get(r.household_id); if (l) l.push(r); else m.set(r.household_id, [r]); } by[c] = m; }
@@ -65,8 +65,8 @@ export function calDue(own: { hid: string; to: string }[], D: Record<string, any
       const U = [...new Set(L.filter(Boolean))];
       return U.length > 8 ? U.slice(0, 8).join(", ") + " and " + (U.length - 8) + " more" : U.join(", ");
     };
-    const a = list(today), b = [...new Set(rems.filter((r) => r.b2 && r.dn !== in2 && (r.date === in2 || (r.yearly && String(r.date || "").slice(5) === in2.slice(5) && r.date <= in2))).map(nm))].join(", ");
-    if (a || b) out.push({ hid, to, body: "📅 " + [a && "Today: " + a, b && "In 2 days: " + b].filter(Boolean).join(". "), url: "/#cal", tag: "hx-cal" });
+    const a = list(today);
+    if (a) out.push({ hid, to, body: "📅 Today: " + a, url: "/#cal", tag: "hx-cal" });
   }
   return out;
 }
