@@ -1160,5 +1160,18 @@
 "Write a bill or a spend": "Viết hóa đơn hoặc khoản chi",
 "This is more than the bill.": "Số này nhiều hơn hóa đơn.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Phần này chỉ để bạn đỡ vất vả. Xin đừng để giấy tờ chính thức, số tài khoản hay mật khẩu ở đây.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "Chỉ cần viết số tiền, không cần ảnh. Ảnh đã lưu trước đây vẫn ở đây."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Chỉ cần viết số tiền, không cần ảnh. Ảnh đã lưu trước đây vẫn ở đây.",
+"Could not catch the number, please say it again": "Chưa nghe rõ con số, xin nói lại",
+"Deleted": "Đã xóa",
+"Edit name / date": "Sửa tên / ngày",
+"Folder name": "Tên thư mục",
+"How many guests? (if you wish)": "Bao nhiêu khách? (nếu muốn)",
+"How much did you set aside? (₹)": "Bạn đã để dành bao nhiêu? (₹)",
+"How much needed (₹)": "Cần bao nhiêu (₹)",
+"Set aside so far, in all (₹)": "Tổng đã để dành đến nay (₹)",
+"What for?": "Để làm gì?",
+"What's broken": "Cái gì hỏng",
+"Where": "Ở đâu",
+"Advance": "Tạm ứng",
+"For what": "Để làm gì"
 }

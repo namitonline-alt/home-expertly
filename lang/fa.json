@@ -1162,5 +1162,18 @@
 "Write a bill or a spend": "نوشتن قبض یا خرج",
 "This is more than the bill.": "این از مبلغ قبض بیشتر است.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "این فقط برای آسان‌تر شدن کار شماست. لطفاً مدارک رسمی، شماره حساب یا رمز را اینجا نگذارید.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "فقط مبلغ را بنویسید، عکس لازم نیست. عکس‌های قبلی همین‌جا می‌مانند."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "فقط مبلغ را بنویسید، عکس لازم نیست. عکس‌های قبلی همین‌جا می‌مانند.",
+"Could not catch the number, please say it again": "عدد مفهوم نشد، لطفاً دوباره بگویید",
+"Deleted": "حذف شد",
+"Edit name / date": "تغییر نام / تاریخ",
+"Folder name": "نام پوشه",
+"How many guests? (if you wish)": "چند مهمان؟ (اگر خواستید)",
+"How much did you set aside? (₹)": "چقدر کنار گذاشتید؟ (₹)",
+"How much needed (₹)": "چقدر لازم است (₹)",
+"Set aside so far, in all (₹)": "مجموع کنار گذاشته تا امروز (₹)",
+"What for?": "برای چه؟",
+"What's broken": "چه چیزی خراب است",
+"Where": "کجا",
+"Advance": "پیش‌پرداخت",
+"For what": "برای چه"
 }

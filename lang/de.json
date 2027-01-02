@@ -1160,5 +1160,18 @@
 "Write a bill or a spend": "Rechnung oder Ausgabe schreiben",
 "This is more than the bill.": "Das ist mehr als die Rechnung.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Das soll Ihnen nur die Arbeit erleichtern. Bitte hier keine amtlichen Dokumente, Kontonummern oder Passwörter eintragen.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "Schreiben Sie nur den Betrag, kein Foto nötig. Früher gespeicherte Fotos bleiben hier."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Schreiben Sie nur den Betrag, kein Foto nötig. Früher gespeicherte Fotos bleiben hier.",
+"Could not catch the number, please say it again": "Die Zahl wurde nicht verstanden, bitte noch einmal sagen",
+"Deleted": "Gelöscht",
+"Edit name / date": "Name / Datum ändern",
+"Folder name": "Name des Ordners",
+"How many guests? (if you wish)": "Wie viele Gäste? (wenn Sie möchten)",
+"How much did you set aside? (₹)": "Wie viel haben Sie zurückgelegt? (₹)",
+"How much needed (₹)": "Wie viel nötig ist (₹)",
+"Set aside so far, in all (₹)": "Bisher insgesamt zurückgelegt (₹)",
+"What for?": "Wofür?",
+"What's broken": "Was ist kaputt",
+"Where": "Wo",
+"Advance": "Vorschuss",
+"For what": "Wofür"
 }

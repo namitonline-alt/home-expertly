@@ -1162,5 +1162,18 @@
 "Write a bill or a spend": "כתיבת חשבון או הוצאה",
 "This is more than the bill.": "זה יותר מהחשבון.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "זה רק כדי להקל עליכם. אנא אל תכניסו לכאן מסמכים רשמיים, מספרי חשבון או סיסמאות.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "כתבו רק את הסכום, אין צורך בתמונה. תמונות שנשמרו קודם נשארות כאן."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "כתבו רק את הסכום, אין צורך בתמונה. תמונות שנשמרו קודם נשארות כאן.",
+"Could not catch the number, please say it again": "המספר לא נקלט, נא לומר שוב",
+"Deleted": "נמחק",
+"Edit name / date": "שינוי שם / תאריך",
+"Folder name": "שם התיקייה",
+"How many guests? (if you wish)": "כמה אורחים? (אם רוצים)",
+"How much did you set aside? (₹)": "כמה הופרש? (₹)",
+"How much needed (₹)": "כמה צריך (₹)",
+"Set aside so far, in all (₹)": "הופרש עד כה, בסך הכול (₹)",
+"What for?": "בשביל מה?",
+"What's broken": "מה התקלקל",
+"Where": "איפה",
+"Advance": "מקדמה",
+"For what": "בשביל מה"
 }

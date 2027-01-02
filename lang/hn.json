@@ -1869,5 +1869,15 @@
 "Write a bill or a spend": "Bill ya kharcha likhein",
 "This is more than the bill.": "Yeh rakam bill se zyada hai.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Yeh sirf aapka kaam aasaan karne ke liye hai. Kripya yahan official documents, account number ya password na daalein.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "Sirf rakam likhein, photo ki zaroorat nahi. Pehle save ki hui photo yahin rahengi."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Sirf rakam likhein, photo ki zaroorat nahi. Pehle save ki hui photo yahin rahengi.",
+"Could not catch the number, please say it again": "Number samajh nahi aaya, phir se boliye",
+"Deleted": "Hata diya",
+"Edit name / date": "Naam / tareekh badlein",
+"How many guests? (if you wish)": "Kitne mehmaan? (chahein to)",
+"How much did you set aside? (₹)": "Kitna alag rakha? (₹)",
+"How much needed (₹)": "Kitna chahiye (₹)",
+"Set aside so far, in all (₹)": "Ab tak kul alag rakha (₹)",
+"What for?": "Kis liye?",
+"What's broken": "Kya kharab hai",
+"Where": "Kahan"
 }

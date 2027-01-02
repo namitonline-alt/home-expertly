@@ -1160,5 +1160,18 @@
 "Write a bill or a spend": "Scrivi un conto o una spesa",
 "This is more than the bill.": "È più del conto.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Serve solo a semplificarti il lavoro. Per favore non inserire qui documenti ufficiali, numeri di conto o password.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "Scrivi solo l’importo, la foto non serve. Le foto salvate prima restano qui."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Scrivi solo l’importo, la foto non serve. Le foto salvate prima restano qui.",
+"Could not catch the number, please say it again": "Numero non capito, ripeta per favore",
+"Deleted": "Eliminato",
+"Edit name / date": "Cambia nome / data",
+"Folder name": "Nome della cartella",
+"How many guests? (if you wish)": "Quanti ospiti? (se vuole)",
+"How much did you set aside? (₹)": "Quanto ha messo da parte? (₹)",
+"How much needed (₹)": "Quanto serve (₹)",
+"Set aside so far, in all (₹)": "Messo da parte finora, in tutto (₹)",
+"What for?": "Per cosa?",
+"What's broken": "Cosa è rotto",
+"Where": "Dove",
+"Advance": "Anticipo",
+"For what": "Per cosa"
 }

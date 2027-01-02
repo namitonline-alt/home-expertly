@@ -1162,5 +1162,18 @@
 "Write a bill or a spend": "請求や支出を書く",
 "This is more than the bill.": "請求額より多いです。",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "これはお手伝いのためだけのものです。公的書類、口座番号、パスワードは入れないでください。",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "金額だけ書いてください。写真はいりません。前に保存した写真はここに残ります。"
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "金額だけ書いてください。写真はいりません。前に保存した写真はここに残ります。",
+"Could not catch the number, please say it again": "数字が聞き取れませんでした。もう一度お話しください",
+"Deleted": "削除しました",
+"Edit name / date": "名前・日付を変更",
+"Folder name": "フォルダーの名前",
+"How many guests? (if you wish)": "お客様は何人？（任意）",
+"How much did you set aside? (₹)": "いくら取り分けましたか？(₹)",
+"How much needed (₹)": "必要な金額 (₹)",
+"Set aside so far, in all (₹)": "これまでに取り分けた合計 (₹)",
+"What for?": "何のため？",
+"What's broken": "何が壊れていますか",
+"Where": "場所",
+"Advance": "前払い",
+"For what": "何のため"
 }

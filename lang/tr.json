@@ -1160,5 +1160,18 @@
 "Write a bill or a spend": "Fatura ya da harcama yaz",
 "This is more than the bill.": "Bu, faturadan fazla.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Bu yalnızca işinizi kolaylaştırmak içindir. Lütfen buraya resmî belge, hesap numarası veya şifre koymayın.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "Yalnızca tutarı yazın, fotoğraf gerekmez. Önceden kaydedilen fotoğraflar burada kalır."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Yalnızca tutarı yazın, fotoğraf gerekmez. Önceden kaydedilen fotoğraflar burada kalır.",
+"Could not catch the number, please say it again": "Sayı anlaşılamadı, lütfen tekrar söyleyin",
+"Deleted": "Silindi",
+"Edit name / date": "Adı / tarihi değiştir",
+"Folder name": "Klasörün adı",
+"How many guests? (if you wish)": "Kaç misafir? (isterseniz)",
+"How much did you set aside? (₹)": "Ne kadar ayırdınız? (₹)",
+"How much needed (₹)": "Ne kadar gerekli (₹)",
+"Set aside so far, in all (₹)": "Şimdiye kadar ayrılan toplam (₹)",
+"What for?": "Ne için?",
+"What's broken": "Ne bozuk",
+"Where": "Nerede",
+"Advance": "Avans",
+"For what": "Ne için"
 }

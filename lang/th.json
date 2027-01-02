@@ -1162,5 +1162,18 @@
 "Write a bill or a spend": "เขียนบิลหรือค่าใช้จ่าย",
 "This is more than the bill.": "มากกว่ายอดบิล",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "ส่วนนี้มีไว้ช่วยให้คุณสะดวกขึ้นเท่านั้น กรุณาอย่าใส่เอกสารราชการ เลขบัญชี หรือรหัสผ่านที่นี่",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "เขียนแค่ยอดเงิน ไม่ต้องมีรูป รูปที่เก็บไว้ก่อนหน้ายังอยู่ที่นี่"
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "เขียนแค่ยอดเงิน ไม่ต้องมีรูป รูปที่เก็บไว้ก่อนหน้ายังอยู่ที่นี่",
+"Could not catch the number, please say it again": "ฟังตัวเลขไม่ชัด กรุณาพูดอีกครั้ง",
+"Deleted": "ลบแล้ว",
+"Edit name / date": "แก้ชื่อ / วันที่",
+"Folder name": "ชื่อโฟลเดอร์",
+"How many guests? (if you wish)": "แขกกี่คน? (ถ้าต้องการ)",
+"How much did you set aside? (₹)": "เก็บไว้เท่าไร? (₹)",
+"How much needed (₹)": "ต้องใช้เท่าไร (₹)",
+"Set aside so far, in all (₹)": "เก็บไว้ทั้งหมดจนถึงตอนนี้ (₹)",
+"What for?": "เพื่ออะไร?",
+"What's broken": "อะไรเสีย",
+"Where": "ที่ไหน",
+"Advance": "เงินล่วงหน้า",
+"For what": "เพื่ออะไร"
 }

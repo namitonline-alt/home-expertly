@@ -1162,5 +1162,18 @@
 "Write a bill or a spend": "청구서나 지출 적기",
 "This is more than the bill.": "청구 금액보다 많아요.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "일을 쉽게 해 드리기 위한 것이에요. 공식 서류, 계좌 번호, 비밀번호는 넣지 말아 주세요.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "금액만 적으면 돼요. 사진은 필요 없어요. 전에 저장한 사진은 그대로 있어요."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "금액만 적으면 돼요. 사진은 필요 없어요. 전에 저장한 사진은 그대로 있어요.",
+"Could not catch the number, please say it again": "숫자를 알아듣지 못했어요. 다시 말씀해 주세요",
+"Deleted": "삭제했습니다",
+"Edit name / date": "이름 / 날짜 바꾸기",
+"Folder name": "폴더 이름",
+"How many guests? (if you wish)": "손님은 몇 분인가요? (원하시면)",
+"How much did you set aside? (₹)": "얼마를 따로 모으셨나요? (₹)",
+"How much needed (₹)": "필요한 금액 (₹)",
+"Set aside so far, in all (₹)": "지금까지 모은 총액 (₹)",
+"What for?": "무엇을 위해?",
+"What's broken": "무엇이 고장 났나요",
+"Where": "어디",
+"Advance": "선지급",
+"For what": "무엇을 위해"
 }

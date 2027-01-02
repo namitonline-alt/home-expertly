@@ -1160,5 +1160,18 @@
 "Write a bill or a spend": "Записать счёт или трату",
 "This is more than the bill.": "Это больше, чем счёт.",
 "This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Это только чтобы вам было легче. Пожалуйста, не вносите сюда официальные документы, номера счетов и пароли.",
-"Just write the amount, no photo needed. Photos saved earlier stay here.": "Просто запишите сумму, фото не нужно. Ранее сохранённые фото останутся здесь."
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Просто запишите сумму, фото не нужно. Ранее сохранённые фото останутся здесь.",
+"Could not catch the number, please say it again": "Число не расслышано, скажите ещё раз",
+"Deleted": "Удалено",
+"Edit name / date": "Изменить название / дату",
+"Folder name": "Название папки",
+"How many guests? (if you wish)": "Сколько гостей? (если хотите)",
+"How much did you set aside? (₹)": "Сколько вы отложили? (₹)",
+"How much needed (₹)": "Сколько нужно (₹)",
+"Set aside so far, in all (₹)": "Отложено всего на сегодня (₹)",
+"What for?": "Для чего?",
+"What's broken": "Что сломано",
+"Where": "Где",
+"Advance": "Аванс",
+"For what": "Для чего"
 }
