@@ -1190,5 +1190,7 @@
 "Only what you can see is counted here": "ここでは、あなたが見られるものだけを合計しています",
 "If not money, what thing? (book, utensil…)": "お金でなければ、何ですか？（本、食器など）",
 "Write how much ₹, or what thing": "いくら ₹ か、何かを書いてください",
-"Saved. There was no date, so no reminder is set.": "保存しました。日付がないため、リマインダーは設定されていません。"
+"Saved. There was no date, so no reminder is set.": "保存しました。日付がないため、リマインダーは設定されていません。",
+"From the family list: who can see it?": "家族リストから：だれが見られますか？",
+"Everyone with Full view": "「すべて表示」の人全員"
 }
