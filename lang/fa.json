@@ -1192,5 +1192,10 @@
 "Write how much ₹, or what thing": "بنویسید چند ₹ یا چه چیزی",
 "Saved. There was no date, so no reminder is set.": "ذخیره شد. تاریخ نداشت، پس یادآوری تنظیم نشد.",
 "From the family list: who can see it?": "از فهرست خانواده: چه کسی می‌تواند ببیند؟",
-"Everyone with Full view": "همهٔ کسانی که نمای کامل دارند"
+"Everyone with Full view": "همهٔ کسانی که نمای کامل دارند",
+"HomeZy's bell": "زنگ HomeZy",
+"This bell rings when a message comes while HomeZy is open.": "وقتی HomeZy باز است و پیامی می‌آید، این زنگ به صدا درمی‌آید.",
+"When HomeZy is closed, your phone chooses the sound.": "وقتی HomeZy بسته است، گوشی شما صدا را انتخاب می‌کند.",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "برای بلندتر شدن: در iPhone به Settings › Sounds & Haptics بروید، صدا را زیاد کنید و در Default Alerts یک صدای بلند انتخاب کنید.",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "برای استفاده از این زنگ: آن را ذخیره کنید، سپس در تنظیمات گوشی › برنامه‌ها › HomeZy (یا Chrome) › اعلان‌ها › صدا، «HomeZy-bell» را انتخاب کنید. صدای اعلان را تا آخر زیاد نگه دارید."
 }

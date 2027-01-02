@@ -1192,5 +1192,10 @@
 "Write how much ₹, or what thing": "เขียนว่ากี่ ₹ หรือของอะไร",
 "Saved. There was no date, so no reminder is set.": "บันทึกแล้ว ไม่มีวันที่ จึงไม่ได้ตั้งการเตือน",
 "From the family list: who can see it?": "จากรายชื่อครอบครัว: ใครเห็นได้บ้าง?",
-"Everyone with Full view": "ทุกคนที่เห็นทั้งหมด"
+"Everyone with Full view": "ทุกคนที่เห็นทั้งหมด",
+"HomeZy's bell": "เสียงกระดิ่งของ HomeZy",
+"This bell rings when a message comes while HomeZy is open.": "กระดิ่งนี้จะดังเมื่อมีข้อความเข้ามาขณะเปิด HomeZy อยู่",
+"When HomeZy is closed, your phone chooses the sound.": "เมื่อปิด HomeZy โทรศัพท์ของคุณจะเลือกเสียงเอง",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "ถ้าอยากให้ดังขึ้น: ใน iPhone ไปที่ การตั้งค่า › เสียงและการสั่น เพิ่มเสียง แล้วเลือกเสียงที่ดังในการเตือนเริ่มต้น",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "วิธีใช้กระดิ่งนี้: บันทึกไว้ แล้วเลือก ‘HomeZy-bell’ ในการตั้งค่าโทรศัพท์ › แอป › HomeZy (หรือ Chrome) › การแจ้งเตือน › เสียง และเปิดเสียงแจ้งเตือนให้ดังสุด"
 }

@@ -1192,5 +1192,10 @@
 "Write how much ₹, or what thing": "얼마 ₹인지, 또는 어떤 물건인지 적어 주세요",
 "Saved. There was no date, so no reminder is set.": "저장했어요. 날짜가 없어서 알림은 설정되지 않았어요.",
 "From the family list: who can see it?": "가족 목록에서: 누가 볼 수 있나요?",
-"Everyone with Full view": "전체 보기가 있는 모든 사람"
+"Everyone with Full view": "전체 보기가 있는 모든 사람",
+"HomeZy's bell": "HomeZy 벨소리",
+"This bell rings when a message comes while HomeZy is open.": "HomeZy가 열려 있을 때 메시지가 오면 이 벨이 울려요.",
+"When HomeZy is closed, your phone chooses the sound.": "HomeZy가 닫혀 있으면 휴대폰이 소리를 정해요.",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "더 크게 하려면: iPhone 설정 › 사운드 및 햅틱에서 음량을 올리고, 기본 알림에서 큰 소리를 고르세요.",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "이 벨을 쓰려면: 저장한 뒤 휴대폰 설정 › 앱 › HomeZy(또는 Chrome) › 알림 › 소리에서 ‘HomeZy-bell’을 고르세요. 알림 음량은 최대로 두세요."
 }

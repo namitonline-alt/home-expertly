@@ -1190,5 +1190,10 @@
 "Write how much ₹, or what thing": "Напишите, сколько ₹ или какая вещь",
 "Saved. There was no date, so no reminder is set.": "Сохранено. Даты не было, поэтому напоминание не поставлено.",
 "From the family list: who can see it?": "Из списка семьи: кто может это видеть?",
-"Everyone with Full view": "Все, у кого полный доступ"
+"Everyone with Full view": "Все, у кого полный доступ",
+"HomeZy's bell": "Звонок HomeZy",
+"This bell rings when a message comes while HomeZy is open.": "Этот звонок звучит, когда приходит сообщение, а HomeZy открыт.",
+"When HomeZy is closed, your phone chooses the sound.": "Когда HomeZy закрыт, звук выбирает сам телефон.",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Чтобы было громче: на iPhone откройте Настройки › Звуки, тактильные сигналы, прибавьте громкость и выберите громкий звук в стандартных оповещениях.",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Чтобы поставить этот звонок: сохраните его, затем выберите ‘HomeZy-bell’ в Настройках телефона › Приложения › HomeZy (или Chrome) › Уведомления › Звук. Держите громкость уведомлений на максимуме."
 }

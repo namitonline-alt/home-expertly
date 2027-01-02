@@ -1190,5 +1190,10 @@
 "Write how much ₹, or what thing": "Scrivi quanti ₹ o che cosa",
 "Saved. There was no date, so no reminder is set.": "Salvato. Non c'era una data, quindi nessun promemoria.",
 "From the family list: who can see it?": "Dalla lista di famiglia: chi può vederlo?",
-"Everyone with Full view": "Tutti quelli con Vista completa"
+"Everyone with Full view": "Tutti quelli con Vista completa",
+"HomeZy's bell": "La campanella di HomeZy",
+"This bell rings when a message comes while HomeZy is open.": "Questa campanella suona quando arriva un messaggio e HomeZy è aperto.",
+"When HomeZy is closed, your phone chooses the sound.": "Quando HomeZy è chiuso, è il telefono a scegliere il suono.",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Per un suono più forte: su iPhone, Impostazioni › Suoni e feedback aptico, alza il volume e scegli un suono forte in Avvisi di default.",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Per usare questa campanella: salvala, poi scegli ‘HomeZy-bell’ in Impostazioni del telefono › App › HomeZy (o Chrome) › Notifiche › Suono. Tieni al massimo il volume delle notifiche."
 }

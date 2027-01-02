@@ -1190,5 +1190,10 @@
 "Write how much ₹, or what thing": "Hãy ghi bao nhiêu ₹, hoặc đồ gì",
 "Saved. There was no date, so no reminder is set.": "Đã lưu. Không có ngày nên chưa đặt lời nhắc.",
 "From the family list: who can see it?": "Từ danh sách gia đình: ai được xem?",
-"Everyone with Full view": "Mọi người có Xem đầy đủ"
+"Everyone with Full view": "Mọi người có Xem đầy đủ",
+"HomeZy's bell": "Chuông HomeZy",
+"This bell rings when a message comes while HomeZy is open.": "Chuông này reo khi có tin nhắn đến lúc HomeZy đang mở.",
+"When HomeZy is closed, your phone chooses the sound.": "Khi HomeZy đóng, điện thoại sẽ tự chọn âm thanh.",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Để to hơn: trên iPhone, vào Cài đặt › Âm thanh & Haptic, tăng âm lượng, rồi chọn một âm to trong Cảnh báo mặc định.",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Để dùng chuông này: lưu lại, rồi chọn ‘HomeZy-bell’ trong Cài đặt điện thoại › Ứng dụng › HomeZy (hoặc Chrome) › Thông báo › Âm thanh. Để âm lượng thông báo ở mức cao nhất."
 }

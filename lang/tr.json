@@ -1190,5 +1190,10 @@
 "Write how much ₹, or what thing": "Kaç ₹ ya da hangi eşya olduğunu yazın",
 "Saved. There was no date, so no reminder is set.": "Kaydedildi. Tarih yoktu, bu yüzden hatırlatıcı kurulmadı.",
 "From the family list: who can see it?": "Aile listesinden: bunu kim görebilir?",
-"Everyone with Full view": "Tam görünümü olan herkes"
+"Everyone with Full view": "Tam görünümü olan herkes",
+"HomeZy's bell": "HomeZy'nin zili",
+"This bell rings when a message comes while HomeZy is open.": "Bu zil, HomeZy açıkken mesaj geldiğinde çalar.",
+"When HomeZy is closed, your phone chooses the sound.": "HomeZy kapalıyken sesi telefonunuz seçer.",
+"To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Daha yüksek olması için: iPhone'da Ayarlar › Ses ve Dokunuş bölümünde sesi açın, sonra Saptanmış Uyarılar'da yüksek bir ses seçin.",
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Bu zili kullanmak için: kaydedin, sonra telefon Ayarları › Uygulamalar › HomeZy (veya Chrome) › Bildirimler › Ses bölümünde ‘HomeZy-bell’ seçin. Bildirim sesini sonuna kadar açık tutun."
 }
