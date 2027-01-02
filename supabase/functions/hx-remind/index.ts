@@ -1,6 +1,6 @@
 // hx-remind: runs every minute (pg_cron + pg_net). Sends the push for calendar reminders (notes kind "rem")
 // and Home 2 office reminders (cfg kind "orem") whose date + time has come, once per day.
-// At 9 in the morning, on a person's own page only: one Calendar message for today and for 2 days ahead.
+// At 7:30 in the morning, on a person's own page only: one Calendar message for today, and for what was ticked to tell 2 days ahead.
 // Also, once a day each: medicines not taken yet (four fixed times) and vehicle dates two days ahead (9 in the morning).
 // Home 1 reminders go only to the person they are for (or everyone in that home when "all").
 import webpush from "npm:web-push@3.6.7";
@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
     const win = (t: string) => t <= now && (back > now || t >= back), msgs: Msg[] = [];
     for (const z of Object.keys(MEDT)) if (win(MEDT[z]) && await claim("med_" + z)) msgs.push(...medDue(await all("meds"), await all("prefs", "mnoti_%"), z, today));
     if (win("09:00") && await claim("veh")) msgs.push(...vehDue(await all("vehicles"), today));
-    if (win("09:00") && await claim("cal")) {
+    if (win("07:30") && await claim("cal")) {
       const own: { hid: string; to: string }[] = [], D: Record<string, any[]> = {};
       for (let i = 0; ; i += 1000) { const { data, error } = await sb.from("hx_households").select("id,hx_members(id)").not("personal_of", "is", null).order("id").range(i, i + 999); if (error) throw error; for (const h of (data || []) as any[]) for (const p of h.hx_members || []) own.push({ hid: h.id, to: p.id }); if (!data || data.length < 1000) break; }
       for (const c of ["notes", "bills", "cfg", "hcare", "vehicles"]) D[c] = await all(c);

@@ -40,9 +40,10 @@ export function vehDue(vehicles: any[], today: string): Msg[] {
   return out;
 }
 
-// Calendar of a person's own page (never a group): one message at 9 in the morning with what is due today and in 2 days.
+// Calendar of a person's own page (never a group): one message at 7:30 in the morning with everything of today (with its time). Two days ahead only for a thing where the person ticked it (b2).
 // No amounts and no names of people or doctors, because it can show on a locked phone.
-// Left out because they already send by themselves: reminders with a time (on the day), the doctor's note (hv), vehicles 2 days before.
+// A thing with a time is in the morning message and also rings at its own time.
+// Left out because they already send by themselves: the doctor's note (hv), vehicles 2 days before.
 export function calDue(own: { hid: string; to: string }[], D: Record<string, any[]>, today: string): Msg[] {
   const in2 = new Date(Date.parse(today + "T00:00:00Z") + 2 * 864e5).toISOString().slice(0, 10), out: Msg[] = [];
   const last = (d: string) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7), 0)).getUTCDate();
@@ -51,19 +52,20 @@ export function calDue(own: { hid: string; to: string }[], D: Record<string, any
   for (const { hid, to } of own) {
     const g = (c: string) => ((by[c] && by[c].get(hid)) || []).map((r) => ({ ...(r.data || {}), id: r.id }));
     const notes = g("notes"), rems = notes.filter((n) => n.kind === "rem" && !n.hv && !String(n.id).startsWith("hv_")), cfg = g("cfg");
+    const nm = (r: any): string => (r.cat === "doc" ? ({ dr: "Doctor", mt: "Meeting", wk: "Work visit", vs: "Visit" } as any)[r.ak] || "Appointment" : r.cat === "money" ? "Money to return" : String(r.text || "").slice(0, 40));
     const list = (day: string) => {
       const L: string[] = [], now = day === today, on = (x: any) => x.date === day || (x.yearly && String(x.date || "").slice(5) === day.slice(5) && x.date <= day);
-      const timed = (ref: string) => now && rems.some((r) => r.ref === ref && r.date === day && r.time);
-      for (const r of rems) if (on(r) && r.dn !== day && !(now && r.time) && !(r.ref && cfg.some((c) => c.id === r.ref && (c.due || c.date) === r.date))) L.push(r.cat === "doc" ? ({ dr: "Doctor", mt: "Meeting", wk: "Work visit", vs: "Visit" } as any)[r.ak] || "Appointment" : r.cat === "money" ? "Money to return" : String(r.text || "").slice(0, 40));
+      const at = (t: any) => { const [h, m] = String(t || "").split(":").map(Number); return now && t && h >= 0 ? " " + (h % 12 || 12) + ":" + String(m || 0).padStart(2, "0") + (h < 12 ? " AM" : " PM") : ""; };
+      for (const r of rems) if (on(r) && r.dn !== day && !(r.ref && cfg.some((c) => c.id === r.ref && (c.due || c.date) === r.date))) L.push(nm(r) + at(r.time));
       for (const b of g("bills")) if (+b.day && Math.min(+b.day, last(day)) === +day.slice(8) && !(b.paid || []).includes(day.slice(0, 7))) L.push(String(b.name || "Bill").slice(0, 40));
-      for (const x of cfg) { if (x.kind === "lend" && !x.back && x.due === day && !timed(x.id)) L.push(x.type === "took" ? "Money to return" : "Money to get back"); if (x.kind === "shagun" && x.g && x.date === day && !timed(x.id)) L.push(String(x.g).slice(0, 40)); }
+      for (const x of cfg) { if (x.kind === "lend" && !x.back && x.due === day) L.push(x.type === "took" ? "Money to return" : "Money to get back"); if (x.kind === "shagun" && x.g && x.date === day) L.push(String(x.g).slice(0, 40)); }
       for (const n of notes) if (n.kind === "day" && n.date && String(n.date).slice(5) === day.slice(5)) L.push(n.type === "a" ? "Anniversary" : n.type === "o" ? "Special day" : "Birthday");
-      if (now) for (const h of g("hcare")) if (h.kind === "doc" && h.nv === day && h.nvd !== day) L.push("Doctor");
+      if (now) for (const h of g("hcare")) if (h.kind === "doc" && h.nv === day && h.nvd !== day) L.push("Doctor" + at(h.nvt));
       if (now) for (const v of g("vehicles")) { if (v.arch) continue; const n = String(v.name || "Vehicle").slice(0, 30); if (v.puc === day) L.push(n + " PUC"); if (v.ins === day) L.push(n + " insurance"); if (v.svc === day) L.push(n + " service"); if (emiNext(v, day) === day && String(v.emiLast || "") < day.slice(0, 7)) L.push(n + " EMI"); for (const r of Array.isArray(v.rems) ? v.rems : []) if (r && r.d === day && r.n) L.push(n + ": " + String(r.n).slice(0, 30)); }
       const U = [...new Set(L.filter(Boolean))];
-      return U.length > 4 ? U.slice(0, 4).join(", ") + " and " + (U.length - 4) + " more" : U.join(", ");
+      return U.length > 8 ? U.slice(0, 8).join(", ") + " and " + (U.length - 8) + " more" : U.join(", ");
     };
-    const a = list(today), b = list(in2);
+    const a = list(today), b = [...new Set(rems.filter((r) => r.b2 && r.dn !== in2 && (r.date === in2 || (r.yearly && String(r.date || "").slice(5) === in2.slice(5) && r.date <= in2))).map(nm))].join(", ");
     if (a || b) out.push({ hid, to, body: "📅 " + [a && "Today: " + a, b && "In 2 days: " + b].filter(Boolean).join(". "), url: "/#cal", tag: "hx-cal" });
   }
   return out;
