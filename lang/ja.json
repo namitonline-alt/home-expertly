@@ -1150,5 +1150,17 @@
 "This date is over. Please choose today or a coming date.": "この日付は過ぎています。今日か、これからの日付を選んでください。",
 "You have a doctor's visit today": "今日は診察があります",
 "in {n} days": "{n}日後",
-"we remind you that morning": "当日の朝にお知らせします"
+"we remind you that morning": "当日の朝にお知らせします",
+"by {n}": "{n}さんが追加",
+"No bills yet. Tap ✍️ above to write one.": "請求書はまだありません。上の ✍️ を押して書いてください。",
+"Paid so far this month (₹)": "今月これまでに払った額（₹）",
+"Fully paid": "全額支払い済み",
+"Left to pay": "残りの支払い",
+"Write a bill amount": "請求額を書く",
+"Only the bill amount is kept, not its photo": "保存されるのは金額だけで、写真は保存されません",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "請求や支出（例：現金 ₹300）を ✍️ で書いてください。家族に届きます。",
+"Write a bill or a spend": "請求や支出を書く",
+"This is more than the bill.": "請求額より多いです。",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "これはお手伝いのためだけのものです。公的書類、口座番号、パスワードは入れないでください。",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "金額だけ書いてください。写真はいりません。前に保存した写真はここに残ります。"
 }

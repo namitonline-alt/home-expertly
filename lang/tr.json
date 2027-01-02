@@ -1148,5 +1148,17 @@
 "This date is over. Please choose today or a coming date.": "Bu tarih geçti. Bugünü veya ileri bir tarihi seçin.",
 "You have a doctor's visit today": "Bugün doktor ziyaretiniz var",
 "in {n} days": "{n} gün sonra",
-"we remind you that morning": "o sabah hatırlatırız"
+"we remind you that morning": "o sabah hatırlatırız",
+"by {n}": "{n} ekledi",
+"No bills yet. Tap ✍️ above to write one.": "Henüz fatura yok. Yazmak için yukarıdaki ✍️ simgesine basın.",
+"Paid so far this month (₹)": "Bu ay şimdiye kadar ödenen (₹)",
+"Fully paid": "Tamamı ödendi",
+"Left to pay": "Kalan ödeme",
+"Write a bill amount": "Fatura tutarını yaz",
+"Only the bill amount is kept, not its photo": "Yalnızca fatura tutarı saklanır, fotoğrafı değil",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "Bir faturayı ya da harcamayı (ör. ₹300 nakit) ✍️ ile yazın. Aileye ulaşır.",
+"Write a bill or a spend": "Fatura ya da harcama yaz",
+"This is more than the bill.": "Bu, faturadan fazla.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Bu yalnızca işinizi kolaylaştırmak içindir. Lütfen buraya resmî belge, hesap numarası veya şifre koymayın.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Yalnızca tutarı yazın, fotoğraf gerekmez. Önceden kaydedilen fotoğraflar burada kalır."
 }

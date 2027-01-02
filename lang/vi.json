@@ -1148,5 +1148,17 @@
 "This date is over. Please choose today or a coming date.": "Ngày này đã qua. Hãy chọn hôm nay hoặc ngày sắp tới.",
 "You have a doctor's visit today": "Hôm nay bạn có lịch khám bác sĩ",
 "in {n} days": "sau {n} ngày",
-"we remind you that morning": "chúng tôi nhắc bạn sáng hôm đó"
+"we remind you that morning": "chúng tôi nhắc bạn sáng hôm đó",
+"by {n}": "{n} thêm",
+"No bills yet. Tap ✍️ above to write one.": "Chưa có hóa đơn. Nhấn ✍️ ở trên để viết.",
+"Paid so far this month (₹)": "Đã trả tháng này (₹)",
+"Fully paid": "Đã trả đủ",
+"Left to pay": "Còn phải trả",
+"Write a bill amount": "Viết số tiền hóa đơn",
+"Only the bill amount is kept, not its photo": "Chỉ lưu số tiền hóa đơn, không lưu ảnh",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "Viết hóa đơn hoặc khoản chi (vd. ₹300 tiền mặt) bằng ✍️. Gia đình sẽ nhận được.",
+"Write a bill or a spend": "Viết hóa đơn hoặc khoản chi",
+"This is more than the bill.": "Số này nhiều hơn hóa đơn.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Phần này chỉ để bạn đỡ vất vả. Xin đừng để giấy tờ chính thức, số tài khoản hay mật khẩu ở đây.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Chỉ cần viết số tiền, không cần ảnh. Ảnh đã lưu trước đây vẫn ở đây."
 }

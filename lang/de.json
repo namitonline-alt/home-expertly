@@ -1148,5 +1148,17 @@
 "This date is over. Please choose today or a coming date.": "Dieses Datum ist vorbei. Bitte heute oder ein kommendes Datum wählen.",
 "You have a doctor's visit today": "Sie haben heute einen Arzttermin",
 "in {n} days": "in {n} Tagen",
-"we remind you that morning": "wir erinnern Sie an diesem Morgen"
+"we remind you that morning": "wir erinnern Sie an diesem Morgen",
+"by {n}": "von {n}",
+"No bills yet. Tap ✍️ above to write one.": "Noch keine Rechnungen. Tippen Sie oben auf ✍️, um eine zu schreiben.",
+"Paid so far this month (₹)": "Diesen Monat bisher bezahlt (₹)",
+"Fully paid": "Ganz bezahlt",
+"Left to pay": "Noch zu zahlen",
+"Write a bill amount": "Rechnungsbetrag schreiben",
+"Only the bill amount is kept, not its photo": "Nur der Betrag wird gespeichert, nicht das Foto",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "Schreiben Sie eine Rechnung oder Ausgabe (z. B. ₹300 bar) mit ✍️. Die Familie sieht sie.",
+"Write a bill or a spend": "Rechnung oder Ausgabe schreiben",
+"This is more than the bill.": "Das ist mehr als die Rechnung.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Das soll Ihnen nur die Arbeit erleichtern. Bitte hier keine amtlichen Dokumente, Kontonummern oder Passwörter eintragen.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Schreiben Sie nur den Betrag, kein Foto nötig. Früher gespeicherte Fotos bleiben hier."
 }

@@ -1148,5 +1148,17 @@
 "This date is over. Please choose today or a coming date.": "Эта дата уже прошла. Выберите сегодня или будущую дату.",
 "You have a doctor's visit today": "Сегодня у вас визит к врачу",
 "in {n} days": "через {n} дн.",
-"we remind you that morning": "напомним утром в этот день"
+"we remind you that morning": "напомним утром в этот день",
+"by {n}": "добавил(а) {n}",
+"No bills yet. Tap ✍️ above to write one.": "Счетов пока нет. Нажмите ✍️ вверху, чтобы записать.",
+"Paid so far this month (₹)": "Оплачено в этом месяце (₹)",
+"Fully paid": "Оплачено полностью",
+"Left to pay": "Осталось оплатить",
+"Write a bill amount": "Записать сумму счёта",
+"Only the bill amount is kept, not its photo": "Сохраняется только сумма счёта, без фото",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "Запишите счёт или любую трату (например, ₹300 наличными) через ✍️. Семья её увидит.",
+"Write a bill or a spend": "Записать счёт или трату",
+"This is more than the bill.": "Это больше, чем счёт.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Это только чтобы вам было легче. Пожалуйста, не вносите сюда официальные документы, номера счетов и пароли.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Просто запишите сумму, фото не нужно. Ранее сохранённые фото останутся здесь."
 }

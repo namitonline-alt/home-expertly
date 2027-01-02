@@ -1150,5 +1150,17 @@
 "This date is over. Please choose today or a coming date.": "วันที่นี้ผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันข้างหน้า",
 "You have a doctor's visit today": "วันนี้คุณมีนัดพบแพทย์",
 "in {n} days": "อีก {n} วัน",
-"we remind you that morning": "เราจะเตือนในเช้าวันนั้น"
+"we remind you that morning": "เราจะเตือนในเช้าวันนั้น",
+"by {n}": "เพิ่มโดย {n}",
+"No bills yet. Tap ✍️ above to write one.": "ยังไม่มีบิล กด ✍️ ด้านบนเพื่อเขียน",
+"Paid so far this month (₹)": "จ่ายแล้วเดือนนี้ (₹)",
+"Fully paid": "จ่ายครบแล้ว",
+"Left to pay": "เหลือต้องจ่าย",
+"Write a bill amount": "เขียนยอดบิล",
+"Only the bill amount is kept, not its photo": "เก็บเฉพาะยอดบิล ไม่เก็บรูป",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "เขียนบิลหรือค่าใช้จ่าย (เช่น เงินสด ₹300) ด้วย ✍️ ครอบครัวจะได้เห็น",
+"Write a bill or a spend": "เขียนบิลหรือค่าใช้จ่าย",
+"This is more than the bill.": "มากกว่ายอดบิล",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "ส่วนนี้มีไว้ช่วยให้คุณสะดวกขึ้นเท่านั้น กรุณาอย่าใส่เอกสารราชการ เลขบัญชี หรือรหัสผ่านที่นี่",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "เขียนแค่ยอดเงิน ไม่ต้องมีรูป รูปที่เก็บไว้ก่อนหน้ายังอยู่ที่นี่"
 }

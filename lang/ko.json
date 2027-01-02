@@ -1150,5 +1150,17 @@
 "This date is over. Please choose today or a coming date.": "지난 날짜예요. 오늘이나 앞으로의 날짜를 골라 주세요.",
 "You have a doctor's visit today": "오늘 병원 진료가 있어요",
 "in {n} days": "{n}일 후",
-"we remind you that morning": "그날 아침에 알려 드려요"
+"we remind you that morning": "그날 아침에 알려 드려요",
+"by {n}": "{n} 님이 추가",
+"No bills yet. Tap ✍️ above to write one.": "아직 청구서가 없어요. 위의 ✍️ 를 눌러 적어 주세요.",
+"Paid so far this month (₹)": "이번 달 지금까지 낸 금액 (₹)",
+"Fully paid": "모두 냈어요",
+"Left to pay": "남은 금액",
+"Write a bill amount": "청구 금액 적기",
+"Only the bill amount is kept, not its photo": "청구 금액만 저장되고 사진은 저장되지 않아요",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "청구서나 지출(예: 현금 ₹300)을 ✍️ 로 적으세요. 가족에게 전달돼요.",
+"Write a bill or a spend": "청구서나 지출 적기",
+"This is more than the bill.": "청구 금액보다 많아요.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "일을 쉽게 해 드리기 위한 것이에요. 공식 서류, 계좌 번호, 비밀번호는 넣지 말아 주세요.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "금액만 적으면 돼요. 사진은 필요 없어요. 전에 저장한 사진은 그대로 있어요."
 }

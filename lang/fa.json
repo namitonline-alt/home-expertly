@@ -1150,5 +1150,17 @@
 "This date is over. Please choose today or a coming date.": "این تاریخ گذشته است. امروز یا تاریخی در آینده را انتخاب کنید.",
 "You have a doctor's visit today": "امروز ویزیت دکتر دارید",
 "in {n} days": "{n} روز دیگر",
-"we remind you that morning": "صبح همان روز یادآوری می‌کنیم"
+"we remind you that morning": "صبح همان روز یادآوری می‌کنیم",
+"by {n}": "{n} افزود",
+"No bills yet. Tap ✍️ above to write one.": "هنوز قبضی نیست. برای نوشتن، ✍️ بالا را بزنید.",
+"Paid so far this month (₹)": "پرداخت‌شدهٔ این ماه تا حالا (₹)",
+"Fully paid": "کامل پرداخت شد",
+"Left to pay": "ماندهٔ پرداخت",
+"Write a bill amount": "نوشتن مبلغ قبض",
+"Only the bill amount is kept, not its photo": "فقط مبلغ قبض نگه داشته می‌شود، نه عکس آن",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "قبض یا هر خرجی (مثلاً ₹300 نقد) را با ✍️ بنویسید. به خانواده می‌رسد.",
+"Write a bill or a spend": "نوشتن قبض یا خرج",
+"This is more than the bill.": "این از مبلغ قبض بیشتر است.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "این فقط برای آسان‌تر شدن کار شماست. لطفاً مدارک رسمی، شماره حساب یا رمز را اینجا نگذارید.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "فقط مبلغ را بنویسید، عکس لازم نیست. عکس‌های قبلی همین‌جا می‌مانند."
 }

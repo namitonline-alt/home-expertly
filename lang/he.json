@@ -1150,5 +1150,17 @@
 "This date is over. Please choose today or a coming date.": "התאריך הזה עבר. בחרו היום או תאריך עתידי.",
 "You have a doctor's visit today": "יש לכם היום ביקור אצל הרופא",
 "in {n} days": "בעוד {n} ימים",
-"we remind you that morning": "נזכיר לכם באותו בוקר"
+"we remind you that morning": "נזכיר לכם באותו בוקר",
+"by {n}": "הוסיפו: {n}",
+"No bills yet. Tap ✍️ above to write one.": "עדיין אין חשבונות. הקישו ✍️ למעלה כדי לכתוב.",
+"Paid so far this month (₹)": "שולם החודש עד כה (₹)",
+"Fully paid": "שולם במלואו",
+"Left to pay": "נותר לשלם",
+"Write a bill amount": "כתיבת סכום חשבון",
+"Only the bill amount is kept, not its photo": "נשמר רק סכום החשבון, לא התמונה",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "כתבו חשבון או הוצאה (למשל ₹300 במזומן) עם ✍️. זה מגיע למשפחה.",
+"Write a bill or a spend": "כתיבת חשבון או הוצאה",
+"This is more than the bill.": "זה יותר מהחשבון.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "זה רק כדי להקל עליכם. אנא אל תכניסו לכאן מסמכים רשמיים, מספרי חשבון או סיסמאות.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "כתבו רק את הסכום, אין צורך בתמונה. תמונות שנשמרו קודם נשארות כאן."
 }

@@ -1857,5 +1857,17 @@
 "Your phone reminds you that morning.": "Usi din subah aapke phone par yaad aayegi.",
 "You have a doctor's visit today": "Aaj doctor se milna hai",
 "in {n} days": "{n} din baad",
-"we remind you that morning": "usi din subah yaad dilayenge"
+"we remind you that morning": "usi din subah yaad dilayenge",
+"by {n}": "{n} ne joda",
+"No bills yet. Tap ✍️ above to write one.": "Abhi koi bill nahi. Upar ✍️ dabakar likhein.",
+"Paid so far this month (₹)": "Is mahine ab tak kitna diya (₹)",
+"Fully paid": "Poora de diya",
+"Left to pay": "Baaki",
+"Write a bill amount": "Bill ki rakam likhein",
+"Only the bill amount is kept, not its photo": "Bill ki sirf rakam likhein, photo save nahi hoti",
+"Write a bill or any spend (e.g. ₹300 cash) with ✍️. It reaches the family.": "Bill ya koi bhi kharcha (jaise ₹300 cash) ✍️ se likhein. Yeh family tak pahunch jaayega.",
+"Write a bill or a spend": "Bill ya kharcha likhein",
+"This is more than the bill.": "Yeh rakam bill se zyada hai.",
+"This is only to make your work easier. Please don't add official documents, account numbers or passwords here.": "Yeh sirf aapka kaam aasaan karne ke liye hai. Kripya yahan official documents, account number ya password na daalein.",
+"Just write the amount, no photo needed. Photos saved earlier stay here.": "Sirf rakam likhein, photo ki zaroorat nahi. Pehle save ki hui photo yahin rahengi."
 }
