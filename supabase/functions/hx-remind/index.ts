@@ -24,7 +24,8 @@ Deno.serve(async (req) => {
     let sent = 0;
     for (const d of docs || []) {
       const x: any = d.data || {}; if (!x.time || x.sent === today || (x.kind === "rem" && x.dn === today)) continue;
-      const dayOk = x.date === today || (x.kind === "rem" && x.yearly && String(x.date || "").slice(5) === today.slice(5));
+      const last = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7), 0)).getUTCDate();
+      const dayOk = x.date === today || (x.kind === "rem" && x.mon && String(x.date || "") <= today && Math.min(+String(x.date).slice(8), last) === +today.slice(8)) || (x.kind === "rem" && x.yearly && String(x.date || "").slice(5) === today.slice(5));
       if (!dayOk || !inWin(String(x.time))) continue;
       if (x.kind === "orem" && x.done) continue;
       let q = sb.from("hx_push_subs").select("sub").eq("household_id", d.household_id);

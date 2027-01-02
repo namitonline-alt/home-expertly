@@ -54,7 +54,7 @@ export function calDue(own: { hid: string; to: string }[], D: Record<string, any
     const notes = g("notes"), rems = notes.filter((n) => n.kind === "rem" && !n.hv && !String(n.id).startsWith("hv_")), cfg = g("cfg");
     const nm = (r: any): string => (r.cat === "doc" ? ({ dr: "Doctor", mt: "Meeting", wk: "Work visit", vs: "Visit" } as any)[r.ak] || "Appointment" : r.cat === "money" ? "Money to return" : String(r.text || "").slice(0, 40));
     const list = (day: string) => {
-      const L: string[] = [], now = day === today, on = (x: any) => x.date === day || (x.yearly && String(x.date || "").slice(5) === day.slice(5) && x.date <= day);
+      const L: string[] = [], now = day === today, on = (x: any) => x.date === day || (x.mon && String(x.date || "") <= day && Math.min(+String(x.date).slice(8), last(day)) === +day.slice(8)) || (x.yearly && String(x.date || "").slice(5) === day.slice(5) && x.date <= day);
       const at = (t: any) => { const [h, m] = String(t || "").split(":").map(Number); return now && t && h >= 0 ? " " + (h % 12 || 12) + ":" + String(m || 0).padStart(2, "0") + (h < 12 ? " AM" : " PM") : ""; };
       for (const r of rems) if (on(r) && r.dn !== day && !(r.ref && cfg.some((c) => c.id === r.ref && (c.due || c.date) === r.date))) L.push(nm(r) + at(r.time));
       for (const b of g("bills")) if (+b.day && Math.min(+b.day, last(day)) === +day.slice(8) && !(b.paid || []).includes(day.slice(0, 7))) L.push(String(b.name || "Bill").slice(0, 40));
