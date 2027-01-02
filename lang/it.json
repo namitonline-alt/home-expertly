@@ -1138,5 +1138,14 @@
 "Bills added this month": "Scontrini e fatture di questo mese",
 "See the other bills": "Vedi gli altri scontrini",
 "Add ₹": "Scrivi ₹",
-"Other spending": "Altre spese"
+"Other spending": "Altre spese",
+"Next visit": "Prossima visita",
+"Time (optional)": "Ora (facoltativa)",
+"Add the next visit": "Aggiungi la prossima visita",
+"Doctor's visit": "Visita dal medico",
+"Your phone reminds you that morning.": "Il telefono te lo ricorda quella mattina.",
+"This date is over. Please choose today or a coming date.": "Questa data è passata. Scegli oggi o una data futura.",
+"You have a doctor's visit today": "Oggi hai una visita dal medico",
+"in {n} days": "tra {n} giorni",
+"we remind you that morning": "te lo ricordiamo quella mattina"
 }

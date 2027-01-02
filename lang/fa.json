@@ -1140,5 +1140,14 @@
 "Bills added this month": "قبض‌های اضافه‌شدهٔ این ماه",
 "See the other bills": "دیدن قبض‌های دیگر",
 "Add ₹": "نوشتن ₹",
-"Other spending": "خرج‌های دیگر"
+"Other spending": "خرج‌های دیگر",
+"Next visit": "ویزیت بعدی",
+"Time (optional)": "ساعت (اختیاری)",
+"Add the next visit": "افزودن ویزیت بعدی",
+"Doctor's visit": "ویزیت دکتر",
+"Your phone reminds you that morning.": "گوشی شما صبح همان روز یادآوری می‌کند.",
+"This date is over. Please choose today or a coming date.": "این تاریخ گذشته است. امروز یا تاریخی در آینده را انتخاب کنید.",
+"You have a doctor's visit today": "امروز ویزیت دکتر دارید",
+"in {n} days": "{n} روز دیگر",
+"we remind you that morning": "صبح همان روز یادآوری می‌کنیم"
 }

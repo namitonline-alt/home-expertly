@@ -1140,5 +1140,14 @@
 "Bills added this month": "บิลที่เพิ่มเดือนนี้",
 "See the other bills": "ดูบิลอื่น ๆ",
 "Add ₹": "ใส่ ₹",
-"Other spending": "ค่าใช้จ่ายอื่น"
+"Other spending": "ค่าใช้จ่ายอื่น",
+"Next visit": "นัดครั้งต่อไป",
+"Time (optional)": "เวลา (ไม่บังคับ)",
+"Add the next visit": "เพิ่มนัดครั้งต่อไป",
+"Doctor's visit": "นัดพบแพทย์",
+"Your phone reminds you that morning.": "โทรศัพท์จะเตือนคุณในเช้าวันนั้น",
+"This date is over. Please choose today or a coming date.": "วันที่นี้ผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันข้างหน้า",
+"You have a doctor's visit today": "วันนี้คุณมีนัดพบแพทย์",
+"in {n} days": "อีก {n} วัน",
+"we remind you that morning": "เราจะเตือนในเช้าวันนั้น"
 }

@@ -1138,5 +1138,14 @@
 "Bills added this month": "Rechnungen in diesem Monat",
 "See the other bills": "Weitere Rechnungen ansehen",
 "Add ₹": "₹ eintragen",
-"Other spending": "Andere Ausgaben"
+"Other spending": "Andere Ausgaben",
+"Next visit": "Nächster Besuch",
+"Time (optional)": "Uhrzeit (optional)",
+"Add the next visit": "Nächsten Besuch hinzufügen",
+"Doctor's visit": "Arzttermin",
+"Your phone reminds you that morning.": "Ihr Telefon erinnert Sie an diesem Morgen.",
+"This date is over. Please choose today or a coming date.": "Dieses Datum ist vorbei. Bitte heute oder ein kommendes Datum wählen.",
+"You have a doctor's visit today": "Sie haben heute einen Arzttermin",
+"in {n} days": "in {n} Tagen",
+"we remind you that morning": "wir erinnern Sie an diesem Morgen"
 }

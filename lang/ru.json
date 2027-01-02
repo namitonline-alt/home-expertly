@@ -1138,5 +1138,14 @@
 "Bills added this month": "Счета, добавленные в этом месяце",
 "See the other bills": "Показать остальные счета",
 "Add ₹": "Указать ₹",
-"Other spending": "Другие расходы"
+"Other spending": "Другие расходы",
+"Next visit": "Следующий визит",
+"Time (optional)": "Время (необязательно)",
+"Add the next visit": "Добавить следующий визит",
+"Doctor's visit": "Визит к врачу",
+"Your phone reminds you that morning.": "Телефон напомнит утром в этот день.",
+"This date is over. Please choose today or a coming date.": "Эта дата уже прошла. Выберите сегодня или будущую дату.",
+"You have a doctor's visit today": "Сегодня у вас визит к врачу",
+"in {n} days": "через {n} дн.",
+"we remind you that morning": "напомним утром в этот день"
 }

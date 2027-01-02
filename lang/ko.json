@@ -1140,5 +1140,14 @@
 "Bills added this month": "이번 달에 추가한 청구서",
 "See the other bills": "다른 청구서 보기",
 "Add ₹": "₹ 입력",
-"Other spending": "기타 지출"
+"Other spending": "기타 지출",
+"Next visit": "다음 진료",
+"Time (optional)": "시간 (선택)",
+"Add the next visit": "다음 진료 추가",
+"Doctor's visit": "병원 진료",
+"Your phone reminds you that morning.": "그날 아침 휴대폰으로 알려 드려요.",
+"This date is over. Please choose today or a coming date.": "지난 날짜예요. 오늘이나 앞으로의 날짜를 골라 주세요.",
+"You have a doctor's visit today": "오늘 병원 진료가 있어요",
+"in {n} days": "{n}일 후",
+"we remind you that morning": "그날 아침에 알려 드려요"
 }

@@ -1140,5 +1140,14 @@
 "Bills added this month": "今月追加した請求書",
 "See the other bills": "ほかの請求書を見る",
 "Add ₹": "₹ を入力",
-"Other spending": "そのほかの支出"
+"Other spending": "そのほかの支出",
+"Next visit": "次の診察",
+"Time (optional)": "時間（任意）",
+"Add the next visit": "次の診察を追加",
+"Doctor's visit": "診察",
+"Your phone reminds you that morning.": "当日の朝、スマホでお知らせします。",
+"This date is over. Please choose today or a coming date.": "この日付は過ぎています。今日か、これからの日付を選んでください。",
+"You have a doctor's visit today": "今日は診察があります",
+"in {n} days": "{n}日後",
+"we remind you that morning": "当日の朝にお知らせします"
 }

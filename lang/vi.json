@@ -1138,5 +1138,14 @@
 "Bills added this month": "Hóa đơn thêm trong tháng này",
 "See the other bills": "Xem các hóa đơn khác",
 "Add ₹": "Nhập ₹",
-"Other spending": "Chi tiêu khác"
+"Other spending": "Chi tiêu khác",
+"Next visit": "Lần khám tới",
+"Time (optional)": "Giờ (không bắt buộc)",
+"Add the next visit": "Thêm lần khám tới",
+"Doctor's visit": "Đi khám bác sĩ",
+"Your phone reminds you that morning.": "Điện thoại nhắc bạn vào sáng hôm đó.",
+"This date is over. Please choose today or a coming date.": "Ngày này đã qua. Hãy chọn hôm nay hoặc ngày sắp tới.",
+"You have a doctor's visit today": "Hôm nay bạn có lịch khám bác sĩ",
+"in {n} days": "sau {n} ngày",
+"we remind you that morning": "chúng tôi nhắc bạn sáng hôm đó"
 }

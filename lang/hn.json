@@ -1849,5 +1849,13 @@
 "Bills added this month": "Is mahine daale gaye bill",
 "See the other bills": "Baaki bill dekhein",
 "Add ₹": "Rakam likhein",
-"Other spending": "Baaki kharcha"
+"Other spending": "Baaki kharcha",
+"Next visit": "Agli baar kab dikhana hai",
+"Time (optional)": "Samay (chahein to)",
+"Add the next visit": "Agli baar ki tareekh daalein",
+"Doctor's visit": "Doctor se milna",
+"Your phone reminds you that morning.": "Usi din subah aapke phone par yaad aayegi.",
+"You have a doctor's visit today": "Aaj doctor se milna hai",
+"in {n} days": "{n} din baad",
+"we remind you that morning": "usi din subah yaad dilayenge"
 }

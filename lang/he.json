@@ -1140,5 +1140,14 @@
 "Bills added this month": "חשבונות שנוספו החודש",
 "See the other bills": "הצגת שאר החשבונות",
 "Add ₹": "הוספת ₹",
-"Other spending": "הוצאות אחרות"
+"Other spending": "הוצאות אחרות",
+"Next visit": "הביקור הבא",
+"Time (optional)": "שעה (לא חובה)",
+"Add the next visit": "הוספת הביקור הבא",
+"Doctor's visit": "ביקור אצל הרופא",
+"Your phone reminds you that morning.": "הטלפון יזכיר לכם באותו בוקר.",
+"This date is over. Please choose today or a coming date.": "התאריך הזה עבר. בחרו היום או תאריך עתידי.",
+"You have a doctor's visit today": "יש לכם היום ביקור אצל הרופא",
+"in {n} days": "בעוד {n} ימים",
+"we remind you that morning": "נזכיר לכם באותו בוקר"
 }

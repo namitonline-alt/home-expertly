@@ -1138,5 +1138,14 @@
 "Bills added this month": "Bu ay eklenen faturalar",
 "See the other bills": "Diğer faturaları gör",
 "Add ₹": "₹ yaz",
-"Other spending": "Diğer harcamalar"
+"Other spending": "Diğer harcamalar",
+"Next visit": "Sonraki ziyaret",
+"Time (optional)": "Saat (isteğe bağlı)",
+"Add the next visit": "Sonraki ziyareti ekle",
+"Doctor's visit": "Doktor ziyareti",
+"Your phone reminds you that morning.": "Telefonunuz o sabah hatırlatır.",
+"This date is over. Please choose today or a coming date.": "Bu tarih geçti. Bugünü veya ileri bir tarihi seçin.",
+"You have a doctor's visit today": "Bugün doktor ziyaretiniz var",
+"in {n} days": "{n} gün sonra",
+"we remind you that morning": "o sabah hatırlatırız"
 }
