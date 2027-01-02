@@ -1185,5 +1185,8 @@
 "From your list": "Из вашего списка",
 "Everyone in Home accounts": "Все, у кого есть домашние счета",
 "You choose who can see each entry": "Вы выбираете, кто видит каждую запись",
-"Only what you can see is counted here": "Здесь учтено только то, что видите вы"
+"Only what you can see is counted here": "Здесь учтено только то, что видите вы",
+"If not money, what thing? (book, utensil…)": "Если не деньги, то какая вещь? (книга, посуда…)",
+"Write how much ₹, or what thing": "Напишите, сколько ₹ или какая вещь",
+"Saved. There was no date, so no reminder is set.": "Сохранено. Даты не было, поэтому напоминание не поставлено."
 }

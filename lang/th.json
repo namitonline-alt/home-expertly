@@ -1187,5 +1187,8 @@
 "From your list": "จากรายชื่อของคุณ",
 "Everyone in Home accounts": "ทุกคนในบัญชีบ้าน",
 "You choose who can see each entry": "คุณเลือกว่าใครดูแต่ละรายการได้",
-"Only what you can see is counted here": "ที่นี่นับเฉพาะสิ่งที่คุณดูได้"
+"Only what you can see is counted here": "ที่นี่นับเฉพาะสิ่งที่คุณดูได้",
+"If not money, what thing? (book, utensil…)": "ถ้าไม่ใช่เงิน เป็นของอะไร (หนังสือ ภาชนะ…)",
+"Write how much ₹, or what thing": "เขียนว่ากี่ ₹ หรือของอะไร",
+"Saved. There was no date, so no reminder is set.": "บันทึกแล้ว ไม่มีวันที่ จึงไม่ได้ตั้งการเตือน"
 }

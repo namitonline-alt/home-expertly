@@ -1187,5 +1187,8 @@
 "From your list": "از فهرست شما",
 "Everyone in Home accounts": "همهٔ افراد حساب‌های خانه",
 "You choose who can see each entry": "شما انتخاب می‌کنید چه کسی هر مورد را ببیند",
-"Only what you can see is counted here": "اینجا فقط آنچه شما می‌بینید حساب شده است"
+"Only what you can see is counted here": "اینجا فقط آنچه شما می‌بینید حساب شده است",
+"If not money, what thing? (book, utensil…)": "اگر پول نیست، چه چیزی؟ (کتاب، ظرف…)",
+"Write how much ₹, or what thing": "بنویسید چند ₹ یا چه چیزی",
+"Saved. There was no date, so no reminder is set.": "ذخیره شد. تاریخ نداشت، پس یادآوری تنظیم نشد."
 }

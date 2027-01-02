@@ -1891,5 +1891,9 @@
 "From your list": "Aapki list se",
 "Everyone in Home accounts": "Hisaab wale sab",
 "You choose who can see each entry": "Har entry par aap chunein ki kaun dekhe",
-"Only what you can see is counted here": "Isme wahi juda hai jo aap dekh sakte hain"
+"Only what you can see is counted here": "Isme wahi juda hai jo aap dekh sakte hain",
+"How much ₹": "Kitne ₹",
+"If not money, what thing? (book, utensil…)": "Paise nahi, to kya cheez? (kitaab, bartan…)",
+"Write how much ₹, or what thing": "Kitne ₹ ya kya cheez, ek baat likhein",
+"Saved. There was no date, so no reminder is set.": "Save ho gaya. Tareekh nahi thi, isliye reminder nahi laga."
 }
