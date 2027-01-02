@@ -1184,5 +1184,8 @@
 "They join THIS group, only after you tap Allow.": "あなたが「許可」を押したあとにだけ、このグループに入ります。",
 "already in this Home": "すでにこの Home にいます",
 "Someone with this name is already in the group": "この名前の人はすでにグループにいます",
-"From your list": "あなたのリストから"
+"From your list": "あなたのリストから",
+"Everyone in Home accounts": "家計を見られる全員",
+"You choose who can see each entry": "記録ごとに、だれが見られるかを選べます",
+"Only what you can see is counted here": "ここでは、あなたが見られるものだけを合計しています"
 }

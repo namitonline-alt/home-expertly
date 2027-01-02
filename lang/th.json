@@ -1184,5 +1184,8 @@
 "They join THIS group, only after you tap Allow.": "เขาจะเข้ากลุ่มนี้ได้หลังจากคุณกดอนุญาตเท่านั้น",
 "already in this Home": "อยู่ใน Home นี้แล้ว",
 "Someone with this name is already in the group": "มีคนชื่อนี้อยู่ในกลุ่มแล้ว",
-"From your list": "จากรายชื่อของคุณ"
+"From your list": "จากรายชื่อของคุณ",
+"Everyone in Home accounts": "ทุกคนในบัญชีบ้าน",
+"You choose who can see each entry": "คุณเลือกว่าใครดูแต่ละรายการได้",
+"Only what you can see is counted here": "ที่นี่นับเฉพาะสิ่งที่คุณดูได้"
 }
