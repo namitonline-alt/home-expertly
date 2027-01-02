@@ -1132,5 +1132,8 @@
 "Voice does not work on this phone. Please write it here.": "เสียงใช้ไม่ได้ในโทรศัพท์นี้ กรุณาเขียนที่นี่",
 "Meeting tomorrow at 3 pm": "ประชุมพรุ่งนี้บ่าย 3 โมง",
 "Electricity bill on the 5th": "ค่าไฟวันที่ 5",
-"Kitty on Saturday at 7 pm": "สังสรรค์วันเสาร์ 1 ทุ่ม"
+"Kitty on Saturday at 7 pm": "สังสรรค์วันเสาร์ 1 ทุ่ม",
+"Written. Press the arrow to send.": "เขียนแล้ว กดลูกศรเพื่อส่ง",
+"Read it, correct it here if needed, then press ➤": "อ่านดู แก้ตรงนี้ถ้าจำเป็น แล้วกด ➤",
+"Write something, or press 🎤 and speak": "พิมพ์ข้อความ หรือกด 🎤 แล้วพูด"
 }
