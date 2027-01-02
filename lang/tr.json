@@ -1195,5 +1195,8 @@
 "This bell rings when a message comes while HomeZy is open.": "Bu zil, HomeZy açıkken mesaj geldiğinde çalar.",
 "When HomeZy is closed, your phone chooses the sound.": "HomeZy kapalıyken sesi telefonunuz seçer.",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Daha yüksek olması için: iPhone'da Ayarlar › Ses ve Dokunuş bölümünde sesi açın, sonra Saptanmış Uyarılar'da yüksek bir ses seçin.",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Bu zili kullanmak için: kaydedin, sonra telefon Ayarları › Uygulamalar › HomeZy (veya Chrome) › Bildirimler › Ses bölümünde ‘HomeZy-bell’ seçin. Bildirim sesini sonuna kadar açık tutun."
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Bu zili kullanmak için: kaydedin, sonra telefon Ayarları › Uygulamalar › HomeZy (veya Chrome) › Bildirimler › Ses bölümünde ‘HomeZy-bell’ seçin. Bildirim sesini sonuna kadar açık tutun.",
+"This photo or PDF is not saved yet.": "Bu fotoğraf veya PDF henüz kaydedilmedi.",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "Güvenliğiniz için HomeZy önce bakar ve ilk seferde internet gerekir. İnternet gelince lütfen tekrar ekleyin.",
+"Getting the photo check ready, only this first time. One moment…": "Fotoğraf kontrolü hazırlanıyor, yalnızca bu ilk sefer. Bir dakika…"
 }

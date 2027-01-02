@@ -1197,5 +1197,8 @@
 "This bell rings when a message comes while HomeZy is open.": "הפעמון הזה מצלצל כשמגיעה הודעה ו-HomeZy פתוח.",
 "When HomeZy is closed, your phone chooses the sound.": "כש-HomeZy סגור, הטלפון בוחר את הצליל.",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "כדי שיהיה חזק יותר: באייפון, הגדרות › צלילים ומשוב מישושי, הגבירו את עוצמת הקול ובחרו צליל חזק בהתראות ברירת המחדל.",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "כדי להשתמש בפעמון הזה: שמרו אותו, ואז בחרו ‘HomeZy-bell’ בהגדרות הטלפון › אפליקציות › HomeZy (או Chrome) › התראות › צליל. השאירו את עוצמת ההתראות במקסימום."
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "כדי להשתמש בפעמון הזה: שמרו אותו, ואז בחרו ‘HomeZy-bell’ בהגדרות הטלפון › אפליקציות › HomeZy (או Chrome) › התראות › צליל. השאירו את עוצמת ההתראות במקסימום.",
+"This photo or PDF is not saved yet.": "התמונה או ה-PDF עדיין לא נשמרו.",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "לביטחונכם HomeZy בודק קודם, ובפעם הראשונה צריך לכך אינטרנט. הוסיפו שוב כשהאינטרנט יחזור.",
+"Getting the photo check ready, only this first time. One moment…": "מכינים את בדיקת התמונות, רק בפעם הראשונה. רגע אחד…"
 }

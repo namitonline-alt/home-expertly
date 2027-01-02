@@ -1197,5 +1197,8 @@
 "This bell rings when a message comes while HomeZy is open.": "وقتی HomeZy باز است و پیامی می‌آید، این زنگ به صدا درمی‌آید.",
 "When HomeZy is closed, your phone chooses the sound.": "وقتی HomeZy بسته است، گوشی شما صدا را انتخاب می‌کند.",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "برای بلندتر شدن: در iPhone به Settings › Sounds & Haptics بروید، صدا را زیاد کنید و در Default Alerts یک صدای بلند انتخاب کنید.",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "برای استفاده از این زنگ: آن را ذخیره کنید، سپس در تنظیمات گوشی › برنامه‌ها › HomeZy (یا Chrome) › اعلان‌ها › صدا، «HomeZy-bell» را انتخاب کنید. صدای اعلان را تا آخر زیاد نگه دارید."
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "برای استفاده از این زنگ: آن را ذخیره کنید، سپس در تنظیمات گوشی › برنامه‌ها › HomeZy (یا Chrome) › اعلان‌ها › صدا، «HomeZy-bell» را انتخاب کنید. صدای اعلان را تا آخر زیاد نگه دارید.",
+"This photo or PDF is not saved yet.": "این عکس یا PDF هنوز ذخیره نشده است.",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "برای امنیت شما HomeZy اول آن را نگاه می‌کند و بار اول به اینترنت نیاز دارد. وقتی اینترنت برگشت دوباره اضافه کنید.",
+"Getting the photo check ready, only this first time. One moment…": "بررسی عکس آماده می‌شود، فقط همین بار اول. یک لحظه…"
 }

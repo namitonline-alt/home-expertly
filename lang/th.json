@@ -1197,5 +1197,8 @@
 "This bell rings when a message comes while HomeZy is open.": "กระดิ่งนี้จะดังเมื่อมีข้อความเข้ามาขณะเปิด HomeZy อยู่",
 "When HomeZy is closed, your phone chooses the sound.": "เมื่อปิด HomeZy โทรศัพท์ของคุณจะเลือกเสียงเอง",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "ถ้าอยากให้ดังขึ้น: ใน iPhone ไปที่ การตั้งค่า › เสียงและการสั่น เพิ่มเสียง แล้วเลือกเสียงที่ดังในการเตือนเริ่มต้น",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "วิธีใช้กระดิ่งนี้: บันทึกไว้ แล้วเลือก ‘HomeZy-bell’ ในการตั้งค่าโทรศัพท์ › แอป › HomeZy (หรือ Chrome) › การแจ้งเตือน › เสียง และเปิดเสียงแจ้งเตือนให้ดังสุด"
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "วิธีใช้กระดิ่งนี้: บันทึกไว้ แล้วเลือก ‘HomeZy-bell’ ในการตั้งค่าโทรศัพท์ › แอป › HomeZy (หรือ Chrome) › การแจ้งเตือน › เสียง และเปิดเสียงแจ้งเตือนให้ดังสุด",
+"This photo or PDF is not saved yet.": "รูปหรือ PDF นี้ยังไม่ได้บันทึก",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "เพื่อความปลอดภัยของคุณ HomeZy จะดูก่อน และครั้งแรกต้องใช้อินเทอร์เน็ต โปรดเพิ่มอีกครั้งเมื่อมีอินเทอร์เน็ต",
+"Getting the photo check ready, only this first time. One moment…": "กำลังเตรียมการตรวจรูป เฉพาะครั้งแรกนี้เท่านั้น รอสักครู่…"
 }

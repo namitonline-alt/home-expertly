@@ -1197,5 +1197,8 @@
 "This bell rings when a message comes while HomeZy is open.": "HomeZy を開いているときにメッセージが届くと、このベルが鳴ります。",
 "When HomeZy is closed, your phone chooses the sound.": "HomeZy を閉じているときは、スマホが音を決めます。",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "音を大きくするには：iPhone の「設定」›「サウンドと触覚」で音量を上げ、デフォルトの通知音で大きな音を選びます。",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "このベルを使うには：保存してから、スマホの設定 › アプリ › HomeZy（または Chrome）› 通知 › 音 で「HomeZy-bell」を選びます。通知の音量は最大にしてください。"
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "このベルを使うには：保存してから、スマホの設定 › アプリ › HomeZy（または Chrome）› 通知 › 音 で「HomeZy-bell」を選びます。通知の音量は最大にしてください。",
+"This photo or PDF is not saved yet.": "この写真または PDF はまだ保存されていません。",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "安全のため HomeZy が先に確認します。最初の一回はインターネットが必要です。つながったら、もう一度追加してください。",
+"Getting the photo check ready, only this first time. One moment…": "写真の確認を準備しています。最初の一回だけです。少しお待ちください…"
 }

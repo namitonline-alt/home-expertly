@@ -1195,5 +1195,8 @@
 "This bell rings when a message comes while HomeZy is open.": "Diese Glocke klingelt, wenn eine Nachricht kommt und HomeZy offen ist.",
 "When HomeZy is closed, your phone chooses the sound.": "Wenn HomeZy geschlossen ist, wählt Ihr Telefon den Ton.",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Lauter stellen: auf dem iPhone unter Einstellungen › Töne & Haptik die Lautstärke erhöhen, dann bei den Standardhinweisen einen lauten Ton wählen.",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "So nutzen Sie diese Glocke: speichern, dann in den Telefon-Einstellungen › Apps › HomeZy (oder Chrome) › Benachrichtigungen › Ton ‘HomeZy-bell’ wählen. Die Lautstärke für Benachrichtigungen ganz hoch lassen."
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "So nutzen Sie diese Glocke: speichern, dann in den Telefon-Einstellungen › Apps › HomeZy (oder Chrome) › Benachrichtigungen › Ton ‘HomeZy-bell’ wählen. Die Lautstärke für Benachrichtigungen ganz hoch lassen.",
+"This photo or PDF is not saved yet.": "Dieses Foto oder PDF ist noch nicht gespeichert.",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "Zu Ihrer Sicherheit sieht HomeZy es zuerst an, und beim ersten Mal braucht das Internet. Bitte fügen Sie es wieder hinzu, wenn das Internet da ist.",
+"Getting the photo check ready, only this first time. One moment…": "Die Fotoprüfung wird vorbereitet, nur dieses erste Mal. Einen Moment…"
 }

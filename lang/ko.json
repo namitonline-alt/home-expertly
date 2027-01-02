@@ -1197,5 +1197,8 @@
 "This bell rings when a message comes while HomeZy is open.": "HomeZy가 열려 있을 때 메시지가 오면 이 벨이 울려요.",
 "When HomeZy is closed, your phone chooses the sound.": "HomeZy가 닫혀 있으면 휴대폰이 소리를 정해요.",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "더 크게 하려면: iPhone 설정 › 사운드 및 햅틱에서 음량을 올리고, 기본 알림에서 큰 소리를 고르세요.",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "이 벨을 쓰려면: 저장한 뒤 휴대폰 설정 › 앱 › HomeZy(또는 Chrome) › 알림 › 소리에서 ‘HomeZy-bell’을 고르세요. 알림 음량은 최대로 두세요."
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "이 벨을 쓰려면: 저장한 뒤 휴대폰 설정 › 앱 › HomeZy(또는 Chrome) › 알림 › 소리에서 ‘HomeZy-bell’을 고르세요. 알림 음량은 최대로 두세요.",
+"This photo or PDF is not saved yet.": "이 사진이나 PDF는 아직 저장되지 않았어요.",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "안전을 위해 HomeZy가 먼저 확인하며, 처음 한 번은 인터넷이 필요해요. 인터넷이 연결되면 다시 추가해 주세요.",
+"Getting the photo check ready, only this first time. One moment…": "사진 확인을 준비하고 있어요. 처음 한 번만이에요. 잠시만요…"
 }

@@ -1195,5 +1195,8 @@
 "This bell rings when a message comes while HomeZy is open.": "Chuông này reo khi có tin nhắn đến lúc HomeZy đang mở.",
 "When HomeZy is closed, your phone chooses the sound.": "Khi HomeZy đóng, điện thoại sẽ tự chọn âm thanh.",
 "To make it louder: in iPhone Settings › Sounds & Haptics, slide the volume up, then pick a loud sound in Default Alerts.": "Để to hơn: trên iPhone, vào Cài đặt › Âm thanh & Haptic, tăng âm lượng, rồi chọn một âm to trong Cảnh báo mặc định.",
-"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Để dùng chuông này: lưu lại, rồi chọn ‘HomeZy-bell’ trong Cài đặt điện thoại › Ứng dụng › HomeZy (hoặc Chrome) › Thông báo › Âm thanh. Để âm lượng thông báo ở mức cao nhất."
+"To use this bell: save it, then pick ‘HomeZy-bell’ in phone Settings › Apps › HomeZy (or Chrome) › Notifications › Sound. Keep the notification volume full.": "Để dùng chuông này: lưu lại, rồi chọn ‘HomeZy-bell’ trong Cài đặt điện thoại › Ứng dụng › HomeZy (hoặc Chrome) › Thông báo › Âm thanh. Để âm lượng thông báo ở mức cao nhất.",
+"This photo or PDF is not saved yet.": "Ảnh hoặc PDF này chưa được lưu.",
+"For your safety HomeZy looks at it first, and the first time that needs the internet. Please add it again when the internet is back.": "Để an toàn cho bạn, HomeZy xem trước, và lần đầu cần có internet. Hãy thêm lại khi có internet.",
+"Getting the photo check ready, only this first time. One moment…": "Đang chuẩn bị kiểm tra ảnh, chỉ lần đầu này thôi. Xin chờ một chút…"
 }
